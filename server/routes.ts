@@ -1,16 +1,126 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertActivitySchema, insertRestaurantSchema } from "@shared/schema";
+import { ZodError } from "zod";
+
+function handleZodError(res: any, error: unknown) {
+  if (error instanceof ZodError) {
+    return res.status(400).json({ message: "Validation error", errors: error.errors });
+  }
+  throw error;
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/hotels", async (_req, res) => {
+    const allHotels = await storage.getAllHotels();
+    res.json(allHotels);
+  });
+
+  app.get("/api/hotels/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid hotel ID" });
+    const hotel = await storage.getHotel(id);
+    if (!hotel) return res.status(404).json({ message: "Hotel not found" });
+    res.json(hotel);
+  });
+
+  app.patch("/api/hotels/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid hotel ID" });
+    const updated = await storage.updateHotel(id, req.body);
+    if (!updated) return res.status(404).json({ message: "Hotel not found" });
+    res.json(updated);
+  });
+
+  app.get("/api/days", async (_req, res) => {
+    const allDays = await storage.getAllDays();
+    res.json(allDays);
+  });
+
+  app.get("/api/days/:dayNumber", async (req, res) => {
+    const dayNumber = parseInt(req.params.dayNumber);
+    if (isNaN(dayNumber)) return res.status(400).json({ message: "Invalid day number" });
+    const day = await storage.getDayByNumber(dayNumber);
+    if (!day) return res.status(404).json({ message: "Day not found" });
+    res.json(day);
+  });
+
+  app.patch("/api/days/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid day ID" });
+    const updated = await storage.updateDay(id, req.body);
+    if (!updated) return res.status(404).json({ message: "Day not found" });
+    res.json(updated);
+  });
+
+  app.get("/api/days/:dayId/activities", async (req, res) => {
+    const dayId = parseInt(req.params.dayId);
+    if (isNaN(dayId)) return res.status(400).json({ message: "Invalid day ID" });
+    const dayActivities = await storage.getActivitiesByDay(dayId);
+    res.json(dayActivities);
+  });
+
+  app.post("/api/activities", async (req, res) => {
+    try {
+      const validated = insertActivitySchema.parse(req.body);
+      const activity = await storage.createActivity(validated);
+      res.status(201).json(activity);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
+  app.patch("/api/activities/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid activity ID" });
+    const updated = await storage.updateActivity(id, req.body);
+    if (!updated) return res.status(404).json({ message: "Activity not found" });
+    res.json(updated);
+  });
+
+  app.delete("/api/activities/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid activity ID" });
+    await storage.deleteActivity(id);
+    res.status(204).send();
+  });
+
+  app.get("/api/days/:dayId/restaurants", async (req, res) => {
+    const dayId = parseInt(req.params.dayId);
+    if (isNaN(dayId)) return res.status(400).json({ message: "Invalid day ID" });
+    const dayRestaurants = await storage.getRestaurantsByDay(dayId);
+    res.json(dayRestaurants);
+  });
+
+  app.post("/api/restaurants", async (req, res) => {
+    try {
+      const validated = insertRestaurantSchema.parse(req.body);
+      const restaurant = await storage.createRestaurant(validated);
+      res.status(201).json(restaurant);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
+  app.patch("/api/restaurants/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid restaurant ID" });
+    const updated = await storage.updateRestaurant(id, req.body);
+    if (!updated) return res.status(404).json({ message: "Restaurant not found" });
+    res.json(updated);
+  });
+
+  app.delete("/api/restaurants/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid restaurant ID" });
+    await storage.deleteRestaurant(id);
+    res.status(204).send();
+  });
 
   return httpServer;
 }

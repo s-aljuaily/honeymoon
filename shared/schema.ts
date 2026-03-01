@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, boolean, date, serial, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -9,10 +9,81 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
 });
 
+export const hotels = pgTable("hotels", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  city: text("city").notNull(),
+  cityAr: text("city_ar").notNull(),
+  description: text("description").notNull(),
+  mapUrl: text("map_url"),
+  checkIn: text("check_in"),
+  checkOut: text("check_out"),
+  bookingRef: text("booking_ref"),
+  notes: text("notes"),
+  imageUrl: text("image_url"),
+});
+
+export const days = pgTable("days", {
+  id: serial("id").primaryKey(),
+  dayNumber: integer("day_number").notNull(),
+  dateStr: text("date_str").notNull(),
+  city: text("city").notNull(),
+  cityAr: text("city_ar").notNull(),
+  theme: text("theme").notNull(),
+  themeAr: text("theme_ar").notNull(),
+  status: text("status").notNull().default("planned"),
+  hotelId: integer("hotel_id"),
+  sortOrder: integer("sort_order").notNull(),
+});
+
+export const activities = pgTable("activities", {
+  id: serial("id").primaryKey(),
+  dayId: integer("day_id").notNull(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  icon: text("icon"),
+  location: text("location"),
+  duration: text("duration"),
+  time: text("time"),
+  priority: text("priority").default("medium"),
+  completed: boolean("completed").default(false),
+  mapUrl: text("map_url"),
+  notes: text("notes"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const restaurants = pgTable("restaurants", {
+  id: serial("id").primaryKey(),
+  dayId: integer("day_id").notNull(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  type: text("type"),
+  typeAr: text("type_ar"),
+  location: text("location"),
+  mapUrl: text("map_url"),
+  rating: integer("rating").default(0),
+  notes: text("notes"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
 });
 
+export const insertHotelSchema = createInsertSchema(hotels).omit({ id: true });
+export const insertDaySchema = createInsertSchema(days).omit({ id: true });
+export const insertActivitySchema = createInsertSchema(activities).omit({ id: true });
+export const insertRestaurantSchema = createInsertSchema(restaurants).omit({ id: true });
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type Hotel = typeof hotels.$inferSelect;
+export type InsertHotel = z.infer<typeof insertHotelSchema>;
+export type Day = typeof days.$inferSelect;
+export type InsertDay = z.infer<typeof insertDaySchema>;
+export type Activity = typeof activities.$inferSelect;
+export type InsertActivity = z.infer<typeof insertActivitySchema>;
+export type Restaurant = typeof restaurants.$inferSelect;
+export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
