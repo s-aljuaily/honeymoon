@@ -17,14 +17,12 @@ interface FlightLeg {
 
 const departureFlights: FlightLeg[] = [
   { from: "الرياض", to: "الدوحة", departTime: "08:50pm", arriveTime: "09:50pm", duration: "1h25", date: "20 April 2026" },
-  { from: "مطار حمد الدولي", to: "الدوحة", departTime: "02:30am", arriveTime: "09:50pm", duration: "4h50", date: "21 April 2026" },
-  { from: "الدوحة", to: "كيب تاون", departTime: "11:30am", arriveTime: "02:50am", duration: "9h50", date: "21 April 2026" },
+  { from: "الدوحة", to: "كيب تاون", departTime: "02:30am", arriveTime: "02:50pm", duration: "9h50", date: "21 April 2026" },
 ];
 
 const returnFlights: FlightLeg[] = [
   { from: "كيب تاون", to: "الدوحة", departTime: "01:00pm", arriveTime: "11:35pm", duration: "9h35", date: "02 May 2026" },
-  { from: "مطار حمد الدولي", to: "الدوحة", departTime: "02:10am", arriveTime: "11:35pm", duration: "2h35", date: "03 May 2026" },
-  { from: "الدوحة", to: "كيب تاون", departTime: "03:40am", arriveTime: "02:10am", duration: "1h30", date: "03 May 2026" },
+  { from: "الدوحة", to: "الرياض", departTime: "03:40am", arriveTime: "05:10am", duration: "1h30", date: "03 May 2026" },
 ];
 
 function FlightCard({ leg, index }: { leg: FlightLeg; index: number }) {
@@ -49,7 +47,7 @@ function FlightCard({ leg, index }: { leg: FlightLeg; index: number }) {
                 {leg.duration}
               </div>
               <div className="w-full h-px bg-[#2a7f8f]/30 relative">
-                <Plane className="w-4 h-4 text-[#2a7f8f] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-90deg]" />
+                <Plane className="w-4 h-4 text-[#2a7f8f] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[90deg]" />
               </div>
             </div>
             <div className="text-center">
@@ -90,7 +88,7 @@ export default function Flights() {
         <div>
           <div className="flex items-center gap-3 mb-4">
             <Badge className="bg-[#2a7f8f] text-white border-[#2a7f8f]">الذهاب</Badge>
-            <span className="text-sm text-muted-foreground">الرياض → الدوحة → كيب تاون</span>
+            <span className="text-sm text-muted-foreground">الرياض ← الدوحة ← كيب تاون</span>
           </div>
           <div className="space-y-3">
             {departureFlights.map((f, i) => (
@@ -102,7 +100,7 @@ export default function Flights() {
         <div>
           <div className="flex items-center gap-3 mb-4">
             <Badge className="bg-[#8f6f4a] text-white border-[#8f6f4a]">العودة</Badge>
-            <span className="text-sm text-muted-foreground">كيب تاون → الدوحة → الرياض</span>
+            <span className="text-sm text-muted-foreground">كيب تاون ← الدوحة ← الرياض</span>
           </div>
           <div className="space-y-3">
             {returnFlights.map((f, i) => (

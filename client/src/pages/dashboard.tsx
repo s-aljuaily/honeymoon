@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronRight, ChevronLeft, MapPin, Clock, Hotel, Check,
   Trash2, Star, ArrowRight, Home, Utensils, Activity,
-  Mountain, Waves, TreePine, Building2, Coffee, User
+  Mountain, Waves, TreePine, Building2, Coffee, User, ExternalLink
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +33,37 @@ const themeColors: Record<string, string> = {
   "Chilling": "from-[#8f6f4a] to-[#6f4f2a]",
   "Exploring": "from-[#5a4a8f] to-[#3a2a6f]",
 };
+
+function LinkifyText({ text }: { text: string }) {
+  const urlRegex = /https?:\/\/[^\s]+/g;
+  const parts = text.split(urlRegex);
+  const urls = text.match(urlRegex) || [];
+
+  if (urls.length === 0) return <span>{text}</span>;
+
+  return (
+    <span>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {urls[i] && (
+            <a
+              href={urls[i]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 text-[#2a7f8f] hover:underline"
+              onClick={(e) => e.stopPropagation()}
+              data-testid={`note-link-${i}`}
+            >
+              <ExternalLink className="w-3 h-3 inline" />
+              <span className="text-xs">رابط</span>
+            </a>
+          )}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType; onToggle: () => void; onDelete: () => void }) {
   return (
@@ -63,7 +94,11 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
                     {activity.duration && <span className="mr-2">({activity.duration})</span>}
                   </div>
                 )}
-                {activity.notes && <p className="text-sm text-muted-foreground mt-1">{activity.notes}</p>}
+                {activity.notes && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    <LinkifyText text={activity.notes} />
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
@@ -95,22 +130,26 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
   );
 }
 
-function RestaurantCard({ restaurant, onDelete }: { restaurant: Restaurant; onDelete: () => void }) {
+function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restaurant; onToggle: () => void; onDelete: () => void }) {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="hover-elevate">
-      <Card data-testid={`restaurant-card-${restaurant.id}`}>
+      <Card className={`transition-all ${restaurant.completed ? "opacity-70" : ""}`} data-testid={`restaurant-card-${restaurant.id}`}>
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1">
-              <div className="w-10 h-10 rounded-lg bg-[#fef3e8] flex items-center justify-center shrink-0">
-                <Utensils className="w-5 h-5 text-[#c07830]" />
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${restaurant.completed ? "bg-green-100" : "bg-[#fef3e8]"}`}>
+                <Utensils className={`w-5 h-5 ${restaurant.completed ? "text-green-600" : "text-[#c07830]"}`} />
               </div>
               <div className="flex-1">
-                <h4 className="font-bold text-[#2a5a6e]" data-testid={`text-restaurant-name-${restaurant.id}`}>
+                <h4 className={`font-bold text-[#2a5a6e] ${restaurant.completed ? "line-through" : ""}`} data-testid={`text-restaurant-name-${restaurant.id}`}>
                   {restaurant.nameAr}
                 </h4>
                 {restaurant.typeAr && <span className="text-sm text-muted-foreground">{restaurant.typeAr}</span>}
-                {restaurant.notes && <p className="text-sm text-muted-foreground mt-1">{restaurant.notes}</p>}
+                {restaurant.notes && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    <LinkifyText text={restaurant.notes} />
+                  </p>
+                )}
                 {restaurant.rating && restaurant.rating > 0 && (
                   <div className="flex items-center gap-0.5 mt-2">
                     {[1, 2, 3, 4, 5].map((s) => (
@@ -128,6 +167,9 @@ function RestaurantCard({ restaurant, onDelete }: { restaurant: Restaurant; onDe
                   </Button>
                 </a>
               )}
+              <Button size="icon" variant="ghost" onClick={onToggle} data-testid={`button-toggle-restaurant-${restaurant.id}`}>
+                <Check className={`w-4 h-4 ${restaurant.completed ? "text-green-600" : "text-muted-foreground"}`} />
+              </Button>
               <Button size="icon" variant="ghost" onClick={onDelete} data-testid={`button-delete-restaurant-${restaurant.id}`}>
                 <Trash2 className="w-4 h-4 text-destructive" />
               </Button>
@@ -286,6 +328,16 @@ export default function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(day?.id), "activities"] });
       queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
       toast({ title: "تم الحذف" });
+    },
+  });
+
+  const toggleRestaurant = useMutation({
+    mutationFn: async (restaurant: Restaurant) => {
+      await apiRequest("PATCH", `/api/restaurants/${restaurant.id}`, { completed: !restaurant.completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", String(day?.id), "restaurants"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
     },
   });
 
@@ -483,10 +535,15 @@ export default function Dashboard() {
             <div className="flex items-center gap-2 mb-4">
               <Coffee className="w-5 h-5 text-[#c07830]" />
               <h2 className="text-xl font-bold text-[#2a5a6e]">المطاعم</h2>
+              {restaurants && restaurants.length > 0 && (
+                <Badge variant="secondary" className="text-xs">
+                  {restaurants.filter((r) => r.completed).length}/{restaurants.length}
+                </Badge>
+              )}
             </div>
             <div className="space-y-3">
               {restaurants?.map((r) => (
-                <RestaurantCard key={r.id} restaurant={r} onDelete={() => deleteRestaurant.mutate(r.id)} />
+                <RestaurantCard key={r.id} restaurant={r} onToggle={() => toggleRestaurant.mutate(r)} onDelete={() => deleteRestaurant.mutate(r.id)} />
               ))}
               {(!restaurants || restaurants.length === 0) && (
                 <div className="text-center py-8 text-muted-foreground">لا توجد مطاعم بعد</div>

@@ -68,6 +68,7 @@ export const restaurants = pgTable("restaurants", {
   rating: integer("rating").default(0),
   notes: text("notes"),
   sortOrder: integer("sort_order").notNull().default(0),
+  completed: boolean("completed").default(false),
 });
 
 export const loveMessages = pgTable("love_messages", {
