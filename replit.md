@@ -28,7 +28,7 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 - **love_messages**: Chat messages between partners with author, content, likes, likedBy array
 
 ## Pages
-1. `/` - Home: Scrollable creative showcase with parallax hero, animated stats, romantic message, full trip map (Leaflet with all activities), station cards with highlights, daily schedule links, flight info, footer
+1. `/` - Home: Scrollable creative showcase with parallax hero, animated stats from API, romantic message, full trip map (Leaflet with all activities), interactive station cards (click activity = toggle completion, click restaurant = open map), expandable daily schedule accordion with hotels, flight info, footer
 2. `/dashboard` or `/dashboard/:dayNumber` - Dashboard/Planning mode: Day-by-day management with hotel info, per-day interactive map, activities with user identity badges, restaurants, CRUD operations
 3. `/flights` - Flight information (Riyadh → Doha → Cape Town)
 4. `/weather` - Weather forecast
@@ -36,7 +36,8 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 
 ## API Endpoints
 - `GET /api/days`, `GET /api/days/:dayNumber`
-- `GET /api/activities` (all activities for full map)
+- `GET /api/activities` (all activities for home page map + stations)
+- `GET /api/restaurants` (all restaurants for home page stations)
 - `GET /api/days/:dayId/activities`, `GET /api/days/:dayId/restaurants`
 - `GET /api/hotels`, `GET /api/hotels/:id`
 - `POST/PATCH/DELETE /api/activities/:id`
@@ -44,11 +45,25 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 - `GET /api/love-messages`, `POST /api/love-messages`, `PATCH /api/love-messages/:id/like`
 
 ## Design
-- Color palette: Deep marine (#0f1f28), teal (#2a7f8f), light teal (#7dd3e8), sandy beige, soft white
+- Color palette: Dark bg (#0c1a22), teal (#0e9aa7), light teal accent (#5ec6d4), gradients between sections
 - Logo: Sulaiman_and_Esraa-02.png (black calligraphy heart, transparent bg, use CSS invert on dark bg)
 - Background: Beach table image (سفرة_الاحلام) for hero section only
 - Font: Tajawal (Arabic)
-- Theme colors per trip phase: Adventure (teal #2a7f8f), Nature (green #4a8f5f), Chilling (amber #c2884d), Exploring (purple #6b5acd)
+- Theme colors per trip phase: Adventure (teal #0e9aa7), Nature (green #3da35d), Chilling (amber #d4a24e), Exploring (purple #7c5cbf)
 - Activities show who added them (سليمان or إسراء) with badge
 - Map popups use DOM elements (not HTML strings) to prevent XSS
 - Map pins use CSS class `.map-pin-hover` for hover scale effect
+
+## Data Sync Architecture
+- `staleTime: Infinity` in queryClient means cache never auto-refetches
+- Dashboard mutations invalidate both per-day keys (`/api/days/:dayId/activities`) and global keys (`/api/activities`, `/api/restaurants`) to keep home page in sync
+- Home page toggle mutations also invalidate both global and per-day keys
+- Query keys: `["/api/activities"]` (all), `["/api/restaurants"]` (all), `["/api/days", String(dayId), "activities"]` (per day)
+
+## Station Configs (Home Page)
+- Groups days by hotelId: hotelId 1→days 1-4 (Adventure), hotelId 2→day 5 (Nature), hotelId 3→days 6-9 (Chilling), hotelId 4→days 10-12 (Exploring)
+- Station cards show interactive activities (toggle completion) and restaurants (open map)
+- Expandable daily schedule shows hotel + activities + restaurants per day
+
+## Seed Data
+- Does NOT re-run if DB already has data; to reset: drop tables then run db:push

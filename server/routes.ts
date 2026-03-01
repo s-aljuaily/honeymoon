@@ -95,6 +95,11 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  app.get("/api/restaurants", async (_req, res) => {
+    const allRestaurants = await storage.getAllRestaurants();
+    res.json(allRestaurants);
+  });
+
   app.get("/api/days/:dayId/restaurants", async (req, res) => {
     const dayId = parseInt(req.params.dayId);
     if (isNaN(dayId)) return res.status(400).json({ message: "Invalid day ID" });

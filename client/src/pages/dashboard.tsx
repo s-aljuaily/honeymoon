@@ -150,6 +150,7 @@ function AddActivityDialog({ dayId }: { dayId: number }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(dayId), "activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
       setOpen(false);
       setForm({ nameAr: "", name: "", time: "", duration: "", mapUrl: "", notes: "", priority: "medium", addedBy: "سليمان" });
       toast({ title: "تمت الإضافة بنجاح" });
@@ -214,6 +215,7 @@ function AddRestaurantDialog({ dayId }: { dayId: number }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(dayId), "restaurants"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
       setOpen(false);
       setForm({ nameAr: "", name: "", typeAr: "", type: "", mapUrl: "", notes: "" });
       toast({ title: "تمت الإضافة بنجاح" });
@@ -272,6 +274,7 @@ export default function Dashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(day?.id), "activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
     },
   });
 
@@ -281,6 +284,7 @@ export default function Dashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(day?.id), "activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
       toast({ title: "تم الحذف" });
     },
   });
@@ -291,6 +295,7 @@ export default function Dashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days", String(day?.id), "restaurants"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
       toast({ title: "تم الحذف" });
     },
   });

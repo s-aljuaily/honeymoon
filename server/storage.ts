@@ -39,6 +39,7 @@ export interface IStorage {
   updateActivity(id: number, data: Partial<InsertActivity>): Promise<Activity | undefined>;
   deleteActivity(id: number): Promise<void>;
 
+  getAllRestaurants(): Promise<Restaurant[]>;
   getRestaurantsByDay(dayId: number): Promise<Restaurant[]>;
   createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
   updateRestaurant(id: number, data: Partial<InsertRestaurant>): Promise<Restaurant | undefined>;
@@ -123,6 +124,10 @@ export class DatabaseStorage implements IStorage {
 
   async deleteActivity(id: number): Promise<void> {
     await db.delete(activities).where(eq(activities.id, id));
+  }
+
+  async getAllRestaurants(): Promise<Restaurant[]> {
+    return db.select().from(restaurants).orderBy(asc(restaurants.sortOrder));
   }
 
   async getRestaurantsByDay(dayId: number): Promise<Restaurant[]> {
