@@ -33,6 +33,7 @@ export interface IStorage {
   createDay(day: InsertDay): Promise<Day>;
   updateDay(id: number, data: Partial<InsertDay>): Promise<Day | undefined>;
 
+  getAllActivities(): Promise<Activity[]>;
   getActivitiesByDay(dayId: number): Promise<Activity[]>;
   createActivity(activity: InsertActivity): Promise<Activity>;
   updateActivity(id: number, data: Partial<InsertActivity>): Promise<Activity | undefined>;
@@ -100,6 +101,10 @@ export class DatabaseStorage implements IStorage {
   async updateDay(id: number, data: Partial<InsertDay>): Promise<Day | undefined> {
     const [updated] = await db.update(days).set(data).where(eq(days.id, id)).returning();
     return updated;
+  }
+
+  async getAllActivities(): Promise<Activity[]> {
+    return db.select().from(activities).orderBy(asc(activities.sortOrder));
   }
 
   async getActivitiesByDay(dayId: number): Promise<Activity[]> {

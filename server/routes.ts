@@ -58,6 +58,11 @@ export async function registerRoutes(
     res.json(updated);
   });
 
+  app.get("/api/activities", async (_req, res) => {
+    const allActivities = await storage.getAllActivities();
+    res.json(allActivities);
+  });
+
   app.get("/api/days/:dayId/activities", async (req, res) => {
     const dayId = parseInt(req.params.dayId);
     if (isNaN(dayId)) return res.status(400).json({ message: "Invalid day ID" });

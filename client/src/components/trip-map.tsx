@@ -68,7 +68,19 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
       activitiesWithCoords.forEach((activity) => {
         const icon = activity.completed ? completedIcon : customIcon;
         const marker = leaflet.marker([activity.latitude!, activity.longitude!], { icon }).addTo(map);
-        marker.bindPopup(`<div style="text-align:center;direction:rtl;font-family:Tajawal,sans-serif;"><strong>${activity.nameAr}</strong>${activity.time ? `<br/><span style="color:#666">${activity.time}</span>` : ""}</div>`);
+        const popupEl = document.createElement("div");
+        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;";
+        const strong = document.createElement("strong");
+        strong.textContent = activity.nameAr;
+        popupEl.appendChild(strong);
+        if (activity.time) {
+          popupEl.appendChild(document.createElement("br"));
+          const timeSpan = document.createElement("span");
+          timeSpan.style.color = "#666";
+          timeSpan.textContent = activity.time;
+          popupEl.appendChild(timeSpan);
+        }
+        marker.bindPopup(popupEl);
       });
 
       if (bounds.length > 1) {
