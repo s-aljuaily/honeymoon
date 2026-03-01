@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, boolean, date, serial, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, boolean, serial, timestamp, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -51,6 +51,9 @@ export const activities = pgTable("activities", {
   mapUrl: text("map_url"),
   notes: text("notes"),
   sortOrder: integer("sort_order").notNull().default(0),
+  addedBy: text("added_by").default("سليمان"),
+  latitude: real("latitude"),
+  longitude: real("longitude"),
 });
 
 export const restaurants = pgTable("restaurants", {
@@ -67,6 +70,15 @@ export const restaurants = pgTable("restaurants", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
+export const loveMessages = pgTable("love_messages", {
+  id: serial("id").primaryKey(),
+  author: text("author").notNull(),
+  content: text("content").notNull(),
+  likes: integer("likes").notNull().default(0),
+  likedBy: text("liked_by").array().default(sql`'{}'::text[]`),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -76,6 +88,7 @@ export const insertHotelSchema = createInsertSchema(hotels).omit({ id: true });
 export const insertDaySchema = createInsertSchema(days).omit({ id: true });
 export const insertActivitySchema = createInsertSchema(activities).omit({ id: true });
 export const insertRestaurantSchema = createInsertSchema(restaurants).omit({ id: true });
+export const insertLoveMessageSchema = createInsertSchema(loveMessages).omit({ id: true, likes: true, likedBy: true, createdAt: true });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -87,3 +100,5 @@ export type Activity = typeof activities.$inferSelect;
 export type InsertActivity = z.infer<typeof insertActivitySchema>;
 export type Restaurant = typeof restaurants.$inferSelect;
 export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
+export type LoveMessage = typeof loveMessages.$inferSelect;
+export type InsertLoveMessage = z.infer<typeof insertLoveMessageSchema>;

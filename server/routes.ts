@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertActivitySchema, insertRestaurantSchema } from "@shared/schema";
+import { insertActivitySchema, insertRestaurantSchema, insertLoveMessageSchema } from "@shared/schema";
 import { ZodError } from "zod";
 
 function handleZodError(res: any, error: unknown) {
@@ -120,6 +120,31 @@ export async function registerRoutes(
     if (isNaN(id)) return res.status(400).json({ message: "Invalid restaurant ID" });
     await storage.deleteRestaurant(id);
     res.status(204).send();
+  });
+
+  app.get("/api/love-messages", async (_req, res) => {
+    const messages = await storage.getAllLoveMessages();
+    res.json(messages);
+  });
+
+  app.post("/api/love-messages", async (req, res) => {
+    try {
+      const validated = insertLoveMessageSchema.parse(req.body);
+      const message = await storage.createLoveMessage(validated);
+      res.status(201).json(message);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
+  app.patch("/api/love-messages/:id/like", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid message ID" });
+    const { author } = req.body;
+    if (!author) return res.status(400).json({ message: "Author is required" });
+    const updated = await storage.likeLoveMessage(id, author);
+    if (!updated) return res.status(404).json({ message: "Message not found" });
+    res.json(updated);
   });
 
   return httpServer;

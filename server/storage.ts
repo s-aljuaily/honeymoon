@@ -4,10 +4,11 @@ import {
   type Day, type InsertDay,
   type Activity, type InsertActivity,
   type Restaurant, type InsertRestaurant,
-  users, hotels, days, activities, restaurants,
+  type LoveMessage, type InsertLoveMessage,
+  users, hotels, days, activities, restaurants, loveMessages,
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { eq, asc } from "drizzle-orm";
+import { eq, asc, desc, sql } from "drizzle-orm";
 import pg from "pg";
 
 if (!process.env.DATABASE_URL) {
@@ -41,6 +42,10 @@ export interface IStorage {
   createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
   updateRestaurant(id: number, data: Partial<InsertRestaurant>): Promise<Restaurant | undefined>;
   deleteRestaurant(id: number): Promise<void>;
+
+  getAllLoveMessages(): Promise<LoveMessage[]>;
+  createLoveMessage(message: InsertLoveMessage): Promise<LoveMessage>;
+  likeLoveMessage(id: number, author: string): Promise<LoveMessage | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -131,6 +136,39 @@ export class DatabaseStorage implements IStorage {
 
   async deleteRestaurant(id: number): Promise<void> {
     await db.delete(restaurants).where(eq(restaurants.id, id));
+  }
+
+  async getAllLoveMessages(): Promise<LoveMessage[]> {
+    return db.select().from(loveMessages).orderBy(asc(loveMessages.createdAt));
+  }
+
+  async createLoveMessage(message: InsertLoveMessage): Promise<LoveMessage> {
+    const [created] = await db.insert(loveMessages).values(message).returning();
+    return created;
+  }
+
+  async likeLoveMessage(id: number, author: string): Promise<LoveMessage | undefined> {
+    const [msg] = await db.select().from(loveMessages).where(eq(loveMessages.id, id));
+    if (!msg) return undefined;
+
+    const currentLikedBy = msg.likedBy || [];
+    const alreadyLiked = currentLikedBy.includes(author);
+
+    if (alreadyLiked) {
+      const newLikedBy = currentLikedBy.filter(a => a !== author);
+      const [updated] = await db.update(loveMessages)
+        .set({ likes: Math.max(0, msg.likes - 1), likedBy: newLikedBy })
+        .where(eq(loveMessages.id, id))
+        .returning();
+      return updated;
+    } else {
+      const newLikedBy = [...currentLikedBy, author];
+      const [updated] = await db.update(loveMessages)
+        .set({ likes: msg.likes + 1, likedBy: newLikedBy })
+        .where(eq(loveMessages.id, id))
+        .returning();
+      return updated;
+    }
   }
 }
 
