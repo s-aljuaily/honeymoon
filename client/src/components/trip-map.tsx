@@ -38,45 +38,47 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
       const map = leaflet.map(mapRef.current, {
         center: [centerLat, centerLng],
         zoom: 11,
-        scrollWheelZoom: false,
+        scrollWheelZoom: true,
       });
 
-      leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; OpenStreetMap contributors',
+      leaflet.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; OSM &copy; CARTO',
+        maxZoom: 19,
       }).addTo(map);
 
-      const customIcon = leaflet.divIcon({
-        className: "custom-marker",
-        html: `<div style="background:#2a7f8f;width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#2a7f8f"/></svg>
-        </div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14],
-      });
-
-      const completedIcon = leaflet.divIcon({
-        className: "custom-marker",
-        html: `<div style="background:#22c55e;width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none"/></svg>
-        </div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14],
-      });
-
       activitiesWithCoords.forEach((activity) => {
-        const icon = activity.completed ? completedIcon : customIcon;
+        const completed = activity.completed;
+        const icon = leaflet.divIcon({
+          className: "map-pin-hover",
+          html: `<div style="background:${completed ? '#22c55e' : '#14b8a6'};width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;${completed ? 'box-shadow:0 0 12px rgba(34,197,94,0.4);' : ''}">
+            ${completed
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none"/></svg>'
+              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#14b8a6"/></svg>'
+            }
+          </div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14],
+        });
+
         const marker = leaflet.marker([activity.latitude!, activity.longitude!], { icon }).addTo(map);
         const popupEl = document.createElement("div");
-        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;";
+        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:4px 0;min-width:100px;";
+        if (completed) {
+          const badge = document.createElement("div");
+          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;";
+          badge.textContent = "✓ تمت الزيارة";
+          popupEl.appendChild(badge);
+          popupEl.appendChild(document.createElement("br"));
+        }
         const strong = document.createElement("strong");
+        strong.style.cssText = "font-size:14px;color:#1e293b;";
         strong.textContent = activity.nameAr;
         popupEl.appendChild(strong);
         if (activity.time) {
           popupEl.appendChild(document.createElement("br"));
           const timeSpan = document.createElement("span");
-          timeSpan.style.color = "#666";
+          timeSpan.style.cssText = "color:#64748b;font-size:12px;";
           timeSpan.textContent = activity.time;
           popupEl.appendChild(timeSpan);
         }

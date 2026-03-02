@@ -28,10 +28,10 @@ const themeIcons: Record<string, typeof Mountain> = {
 };
 
 const themeColors: Record<string, string> = {
-  "Adventure": "from-[#2a7f8f] to-[#1a5f6f]",
-  "Nature": "from-[#4a8f5f] to-[#2a6f3f]",
-  "Chilling": "from-[#8f6f4a] to-[#6f4f2a]",
-  "Exploring": "from-[#5a4a8f] to-[#3a2a6f]",
+  "Adventure": "from-[#14b8a6] to-[#0d9488]",
+  "Nature": "from-[#22c55e] to-[#16a34a]",
+  "Chilling": "from-[#f59e0b] to-[#d97706]",
+  "Exploring": "from-[#8b5cf6] to-[#7c3aed]",
 };
 
 function LinkifyText({ text }: { text: string }) {
@@ -51,7 +51,7 @@ function LinkifyText({ text }: { text: string }) {
               href={urls[i]}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 text-[#2a7f8f] hover:underline"
+              className="inline-flex items-center gap-0.5 text-[#14b8a6] hover:underline"
               onClick={(e) => e.stopPropagation()}
               data-testid={`note-link-${i}`}
             >
@@ -72,8 +72,8 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1">
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${activity.completed ? "bg-green-100" : "bg-[#e8f4f8]"}`}>
-                <Activity className={`w-5 h-5 ${activity.completed ? "text-green-600" : "text-[#2a7f8f]"}`} />
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${activity.completed ? "bg-green-100" : "bg-[#e8f6f4]"}`}>
+                <Activity className={`w-5 h-5 ${activity.completed ? "text-green-600" : "text-[#14b8a6]"}`} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -105,7 +105,7 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
               {activity.mapUrl && (
                 <a href={activity.mapUrl} target="_blank" rel="noopener noreferrer">
                   <Button size="icon" variant="ghost" data-testid={`button-map-activity-${activity.id}`}>
-                    <MapPin className="w-4 h-4 text-[#2a7f8f]" />
+                    <MapPin className="w-4 h-4 text-[#14b8a6]" />
                   </Button>
                 </a>
               )}
@@ -133,17 +133,26 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
 function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restaurant; onToggle: () => void; onDelete: () => void }) {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="hover-elevate">
-      <Card className={`transition-all ${restaurant.completed ? "opacity-70" : ""}`} data-testid={`restaurant-card-${restaurant.id}`}>
+      <Card className={`transition-all ${restaurant.completed ? "border-green-200 bg-green-50/50" : ""}`} data-testid={`restaurant-card-${restaurant.id}`}>
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1">
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${restaurant.completed ? "bg-green-100" : "bg-[#fef3e8]"}`}>
-                <Utensils className={`w-5 h-5 ${restaurant.completed ? "text-green-600" : "text-[#c07830]"}`} />
+                {restaurant.completed ? (
+                  <Check className="w-5 h-5 text-green-600" />
+                ) : (
+                  <Utensils className="w-5 h-5 text-[#c07830]" />
+                )}
               </div>
               <div className="flex-1">
-                <h4 className={`font-bold text-[#2a5a6e] ${restaurant.completed ? "line-through" : ""}`} data-testid={`text-restaurant-name-${restaurant.id}`}>
-                  {restaurant.nameAr}
-                </h4>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className={`font-bold text-[#2a5a6e] ${restaurant.completed ? "line-through text-green-700" : ""}`} data-testid={`text-restaurant-name-${restaurant.id}`}>
+                    {restaurant.nameAr}
+                  </h4>
+                  {restaurant.completed && (
+                    <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">تمت الزيارة ✓</span>
+                  )}
+                </div>
                 {restaurant.typeAr && <span className="text-sm text-muted-foreground">{restaurant.typeAr}</span>}
                 {restaurant.notes && (
                   <p className="text-sm text-muted-foreground mt-1">
@@ -163,11 +172,11 @@ function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restau
               {restaurant.mapUrl && (
                 <a href={restaurant.mapUrl} target="_blank" rel="noopener noreferrer">
                   <Button size="icon" variant="ghost" data-testid={`button-map-restaurant-${restaurant.id}`}>
-                    <MapPin className="w-4 h-4 text-[#2a7f8f]" />
+                    <MapPin className="w-4 h-4 text-[#14b8a6]" />
                   </Button>
                 </a>
               )}
-              <Button size="icon" variant="ghost" onClick={onToggle} data-testid={`button-toggle-restaurant-${restaurant.id}`}>
+              <Button size="icon" variant="ghost" onClick={onToggle} className={restaurant.completed ? "bg-green-100 hover:bg-green-200" : ""} data-testid={`button-toggle-restaurant-${restaurant.id}`}>
                 <Check className={`w-4 h-4 ${restaurant.completed ? "text-green-600" : "text-muted-foreground"}`} />
               </Button>
               <Button size="icon" variant="ghost" onClick={onDelete} data-testid={`button-delete-restaurant-${restaurant.id}`}>
@@ -362,7 +371,7 @@ export default function Dashboard() {
   if (dayLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]">
-        <div className="animate-pulse text-[#2a7f8f] text-xl">جاري التحميل...</div>
+        <div className="animate-pulse text-[#14b8a6] text-xl">جاري التحميل...</div>
       </div>
     );
   }
@@ -371,7 +380,7 @@ export default function Dashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]" dir="rtl">
         <div className="text-center space-y-4">
-          <div className="text-6xl text-[#2a7f8f]">404</div>
+          <div className="text-6xl text-[#14b8a6]">404</div>
           <p className="text-xl text-[#5a7a8a]">هذا اليوم غير موجود</p>
           <Link href="/dashboard">
             <Button data-testid="button-back-dashboard">العودة للوحة التخطيط</Button>
@@ -401,7 +410,7 @@ export default function Dashboard() {
               <Link key={d} href={`/dashboard/${d}`}>
                 <button
                   className={`min-w-[36px] h-9 rounded-full text-sm font-medium transition-all ${d === dayNumber
-                    ? "bg-[#2a7f8f] text-white"
+                    ? "bg-[#14b8a6] text-white"
                     : "bg-white/60 text-[#5a7a8a]"
                   }`}
                   data-testid={`button-day-nav-${d}`}
@@ -456,7 +465,7 @@ export default function Dashboard() {
             <Card className="border-0 bg-white/80 backdrop-blur-sm" data-testid="hotel-section">
               <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                 <div className="flex items-center gap-2">
-                  <Hotel className="w-5 h-5 text-[#2a7f8f]" />
+                  <Hotel className="w-5 h-5 text-[#14b8a6]" />
                   <h2 className="text-xl font-bold text-[#2a5a6e]">الفندق</h2>
                   <Badge variant="secondary" className="text-xs">ثابت</Badge>
                 </div>
@@ -496,7 +505,7 @@ export default function Dashboard() {
           {activities && activities.length > 0 && (
             <div data-testid="map-section">
               <div className="flex items-center gap-2 mb-4">
-                <MapPin className="w-5 h-5 text-[#2a7f8f]" />
+                <MapPin className="w-5 h-5 text-[#14b8a6]" />
                 <h2 className="text-xl font-bold text-[#2a5a6e]">الخريطة</h2>
               </div>
               <TripMap activities={activities} dayId={day?.id} />
@@ -505,7 +514,7 @@ export default function Dashboard() {
 
           <div data-testid="activities-section">
             <div className="flex items-center gap-2 mb-4">
-              <Activity className="w-5 h-5 text-[#2a7f8f]" />
+              <Activity className="w-5 h-5 text-[#14b8a6]" />
               <h2 className="text-xl font-bold text-[#2a5a6e]">الفعاليات</h2>
               {activities && activities.length > 0 && (
                 <Badge variant="secondary" className="text-xs">

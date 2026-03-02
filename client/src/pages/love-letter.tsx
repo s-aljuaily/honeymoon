@@ -74,9 +74,9 @@ function MessageBubble({ message, currentUser }: { message: LoveMessage; current
       className={`flex ${isOwn ? "justify-start" : "justify-end"} mb-4`}
     >
       <div className={`max-w-[80%] ${isOwn ? "order-1" : "order-1"}`}>
-        <div className={`rounded-2xl px-4 py-3 ${isSulaiman ? "bg-[#2a7f8f]/10 border border-[#2a7f8f]/20" : "bg-rose-50 border border-rose-200"}`}>
+        <div className={`rounded-2xl px-4 py-3 ${isSulaiman ? "bg-[#14b8a6]/10 border border-[#14b8a6]/20" : "bg-rose-50 border border-rose-200"}`}>
           <div className="flex items-center gap-2 mb-2">
-            <Badge variant="secondary" className={`text-xs gap-1 ${isSulaiman ? "bg-[#2a7f8f]/20 text-[#2a5a6e]" : "bg-rose-100 text-rose-700"}`}>
+            <Badge variant="secondary" className={`text-xs gap-1 ${isSulaiman ? "bg-[#14b8a6]/20 text-[#0d7268]" : "bg-rose-100 text-rose-700"}`}>
               <User className="w-3 h-3" />
               {message.author}
             </Badge>
@@ -182,7 +182,7 @@ export default function LoveLetter() {
                   className={`leading-loose ${
                     i === 0 ? "text-2xl md:text-3xl font-bold text-rose-600 mb-4" :
                     line === "" ? "h-3" :
-                    line.startsWith('"') ? "text-xl md:text-2xl font-bold text-[#2a7f8f] mt-4" :
+                    line.startsWith('"') ? "text-xl md:text-2xl font-bold text-[#14b8a6] mt-4" :
                     "text-lg md:text-xl text-[#2a5a6e]"
                   }`}
                 >
@@ -195,9 +195,9 @@ export default function LoveLetter() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2 }}
-              className="border-t border-[#2a7f8f]/20 pt-6 mt-8"
+              className="border-t border-[#14b8a6]/20 pt-6 mt-8"
             >
-              <p className="text-[#2a7f8f] font-bold text-lg">زوجك وشريكك المحب</p>
+              <p className="text-[#14b8a6] font-bold text-lg">زوجك وشريكك المحب</p>
               <p className="text-muted-foreground text-sm mt-1">سليمان</p>
             </motion.div>
           </motion.div>
@@ -268,7 +268,7 @@ export default function LoveLetter() {
               <Button
                 onClick={() => sendMessage.mutate()}
                 disabled={!newMessage.trim() || sendMessage.isPending}
-                className="bg-[#2a7f8f] shrink-0"
+                className="bg-[#14b8a6] hover:bg-[#0d9488] shrink-0"
                 data-testid="button-send-message"
               >
                 <Send className="w-4 h-4" />
