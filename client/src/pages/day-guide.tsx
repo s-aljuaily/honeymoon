@@ -41,6 +41,7 @@ interface TimelineItem {
   officialWebsite: string | null;
   bookingRequired: boolean | null;
   bookingStatus: string | null;
+  bookingUrl: string | null;
   notes: string | null;
   typeAr?: string | null;
 }
@@ -128,8 +129,8 @@ function TimelineEntry({ item, accentColor }: { item: TimelineItem; accentColor:
               </Button>
             </a>
           )}
-          {item.bookingRequired && item.bookingStatus !== "booked" && (item as any).bookingUrl && (
-            <a href={(item as any).bookingUrl} target="_blank" rel="noreferrer">
+          {item.bookingRequired && item.bookingStatus !== "booked" && item.bookingUrl && (
+            <a href={item.bookingUrl} target="_blank" rel="noreferrer">
               <Button size="sm" variant="outline" className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10 h-10 text-sm gap-1">
                 <ExternalLink className="w-3.5 h-3.5" />
                 احجز
