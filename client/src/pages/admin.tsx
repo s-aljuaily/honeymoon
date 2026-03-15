@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
-  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home
+  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter
 } from "@/components/ui/dialog";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow
@@ -51,12 +51,28 @@ function AdminBreadcrumb() {
 
 function DaysTab() {
   const { data: days, isLoading } = useQuery<Day[]>({ queryKey: ["/api/days"] });
+  const { data: allHotels } = useQuery<HotelType[]>({ queryKey: ["/api/hotels"] });
   const { toast } = useToast();
   const [editingDay, setEditingDay] = useState<Day | null>(null);
-  const [summaryText, setSummaryText] = useState("");
+  const [showAddDay, setShowAddDay] = useState(false);
+  const emptyDayForm = { dayNumber: 0, dateStr: "", city: "", cityAr: "", theme: "", themeAr: "", status: "planned", sortOrder: 0, summaryAr: "", titleAr: "", hotelId: "" };
+  const [dayForm, setDayForm] = useState(emptyDayForm);
+
+  const createDay = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/days", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days"] });
+      setShowAddDay(false);
+      setDayForm(emptyDayForm);
+      toast({ title: "تمت الإضافة" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
 
   const updateDay = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Record<string, string | null> }) => {
+    mutationFn: async ({ id, data }: { id: number; data: Record<string, unknown> }) => {
       await apiRequest("PATCH", `/api/days/${id}`, data);
     },
     onSuccess: () => {
@@ -67,10 +83,147 @@ function DaysTab() {
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
 
+  const deleteDay = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/days/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days"] });
+      toast({ title: "تم الحذف" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const openEdit = (day: Day) => {
+    setEditingDay(day);
+    setDayForm({
+      dayNumber: day.dayNumber,
+      dateStr: day.dateStr,
+      city: day.city,
+      cityAr: day.cityAr,
+      theme: day.theme,
+      themeAr: day.themeAr,
+      status: day.status,
+      sortOrder: day.sortOrder,
+      summaryAr: day.summaryAr || "",
+      titleAr: day.titleAr || "",
+      hotelId: day.hotelId ? String(day.hotelId) : "",
+    });
+  };
+
+  const saveDayData = () => {
+    const payload: Record<string, unknown> = {
+      dayNumber: Number(dayForm.dayNumber),
+      dateStr: dayForm.dateStr,
+      city: dayForm.city,
+      cityAr: dayForm.cityAr,
+      theme: dayForm.theme,
+      themeAr: dayForm.themeAr,
+      status: dayForm.status,
+      sortOrder: Number(dayForm.sortOrder),
+      summaryAr: dayForm.summaryAr || null,
+      titleAr: dayForm.titleAr || null,
+      hotelId: dayForm.hotelId && dayForm.hotelId !== "none" ? Number(dayForm.hotelId) : null,
+    };
+    if (editingDay) {
+      updateDay.mutate({ id: editingDay.id, data: payload });
+    } else {
+      createDay.mutate(payload);
+    }
+  };
+
   if (isLoading) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
+
+  const dayFormDialog = (
+    <Dialog open={!!editingDay || showAddDay} onOpenChange={() => { setEditingDay(null); setShowAddDay(false); }}>
+      <DialogContent dir="rtl" className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{editingDay ? `تعديل يوم ${editingDay.dayNumber}` : "إضافة يوم جديد"}</DialogTitle>
+          <DialogDescription>
+            {editingDay ? "تعديل بيانات اليوم" : "إضافة يوم جديد للرحلة"}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">رقم اليوم</label>
+              <Input type="number" value={dayForm.dayNumber} onChange={(e) => setDayForm(p => ({ ...p, dayNumber: Number(e.target.value) }))} data-testid="input-day-number" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">التاريخ</label>
+              <Input value={dayForm.dateStr} onChange={(e) => setDayForm(p => ({ ...p, dateStr: e.target.value }))} placeholder="20 أبريل" data-testid="input-day-date" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">المدينة بالعربي</label>
+              <Input value={dayForm.cityAr} onChange={(e) => setDayForm(p => ({ ...p, cityAr: e.target.value }))} data-testid="input-day-cityAr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">المدينة بالإنجليزي</label>
+              <Input value={dayForm.city} onChange={(e) => setDayForm(p => ({ ...p, city: e.target.value }))} dir="ltr" data-testid="input-day-city" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الثيم بالعربي</label>
+              <Input value={dayForm.themeAr} onChange={(e) => setDayForm(p => ({ ...p, themeAr: e.target.value }))} data-testid="input-day-themeAr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الثيم بالإنجليزي</label>
+              <Input value={dayForm.theme} onChange={(e) => setDayForm(p => ({ ...p, theme: e.target.value }))} dir="ltr" data-testid="input-day-theme" />
+            </div>
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">الفندق</label>
+            <Select value={dayForm.hotelId} onValueChange={(v) => setDayForm(p => ({ ...p, hotelId: v }))}>
+              <SelectTrigger data-testid="select-day-hotel">
+                <SelectValue placeholder="اختر فندق (اختياري)" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">بدون فندق</SelectItem>
+                {allHotels?.map(h => (
+                  <SelectItem key={h.id} value={String(h.id)}>{h.nameAr}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">العنوان</label>
+            <Input value={dayForm.titleAr} onChange={(e) => setDayForm(p => ({ ...p, titleAr: e.target.value }))} data-testid="input-day-titleAr" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">الملخص</label>
+            <Textarea value={dayForm.summaryAr} onChange={(e) => setDayForm(p => ({ ...p, summaryAr: e.target.value }))} className="min-h-[80px]" data-testid="input-day-summary" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">ترتيب العرض</label>
+            <Input type="number" value={dayForm.sortOrder} onChange={(e) => setDayForm(p => ({ ...p, sortOrder: Number(e.target.value) }))} data-testid="input-day-sortOrder" />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => { setEditingDay(null); setShowAddDay(false); }}>إلغاء</Button>
+          <Button
+            onClick={saveDayData}
+            disabled={updateDay.isPending || createDay.isPending}
+            data-testid="button-save-day"
+          >
+            <Save className="w-4 h-4 ml-1" />
+            حفظ
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 
   return (
     <div className="space-y-3" data-testid="days-tab">
+      <div className="flex justify-end">
+        <Button onClick={() => { setDayForm(emptyDayForm); setShowAddDay(true); }} data-testid="button-add-day">
+          <Plus className="w-4 h-4 ml-1" />
+          إضافة يوم
+        </Button>
+      </div>
       {days?.map((day) => (
         <Card key={day.id} className="border border-gray-200" data-testid={`admin-day-${day.dayNumber}`}>
           <CardContent className="p-4">
@@ -84,15 +237,15 @@ function DaysTab() {
                   <p className="text-sm text-gray-500">{day.themeAr}</p>
                 </div>
               </div>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => { setEditingDay(day); setSummaryText(day.summaryAr || ""); }}
-                data-testid={`edit-day-${day.dayNumber}`}
-              >
-                <Pencil className="w-3.5 h-3.5 ml-1" />
-                تعديل الملخص
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button size="sm" variant="outline" onClick={() => openEdit(day)} data-testid={`edit-day-${day.dayNumber}`}>
+                  <Pencil className="w-3.5 h-3.5 ml-1" />
+                  تعديل
+                </Button>
+                <Button size="sm" variant="destructive" onClick={() => deleteDay.mutate(day.id)} disabled={deleteDay.isPending} data-testid={`delete-day-${day.dayNumber}`}>
+                  <Trash2 className="w-3.5 h-3.5" />
+                </Button>
+              </div>
             </div>
             {day.summaryAr && (
               <p className="mt-3 text-sm text-gray-600 bg-gray-50 rounded-lg p-3">{day.summaryAr}</p>
@@ -100,31 +253,7 @@ function DaysTab() {
           </CardContent>
         </Card>
       ))}
-      <Dialog open={!!editingDay} onOpenChange={() => setEditingDay(null)}>
-        <DialogContent dir="rtl">
-          <DialogHeader>
-            <DialogTitle>تعديل ملخص يوم {editingDay?.dayNumber}</DialogTitle>
-          </DialogHeader>
-          <Textarea
-            value={summaryText}
-            onChange={(e) => setSummaryText(e.target.value)}
-            placeholder="ملخص اليوم بالعربي..."
-            className="min-h-[120px]"
-            data-testid="input-day-summary"
-          />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditingDay(null)}>إلغاء</Button>
-            <Button
-              onClick={() => editingDay && updateDay.mutate({ id: editingDay.id, data: { summaryAr: summaryText || null } })}
-              disabled={updateDay.isPending}
-              data-testid="button-save-day"
-            >
-              <Save className="w-4 h-4 ml-1" />
-              حفظ
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {dayFormDialog}
     </div>
   );
 }
@@ -141,37 +270,36 @@ interface EditFormData {
   bookingRequired: boolean;
 }
 
-function ItineraryTab() {
+function ActivitiesTab() {
   const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
-  const { data: allActivities, isLoading: loadingAct } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
-  const { data: allRestaurants, isLoading: loadingRest } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
+  const { data: allActivities, isLoading } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
   const { toast } = useToast();
-  const [editItem, setEditItem] = useState<{ type: "activity" | "restaurant"; item: Activity | Restaurant } | null>(null);
+  const [editItem, setEditItem] = useState<Activity | null>(null);
+  const [isNew, setIsNew] = useState(false);
   const [formData, setFormData] = useState<EditFormData>({
     nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false,
   });
+  const [newDayId, setNewDayId] = useState<string>("");
 
-  const updateBookingStatus = useMutation({
-    mutationFn: async ({ type, id, status }: { type: string; id: number; status: string }) => {
-      const endpoint = type === "activity" ? `/api/activities/${id}` : `/api/restaurants/${id}`;
-      await apiRequest("PATCH", endpoint, { bookingStatus: status });
+  const createActivity = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/activities", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
-      toast({ title: "تم تحديث حالة الحجز" });
+      setEditItem(null);
+      setIsNew(false);
+      toast({ title: "تم إضافة الفعالية" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
 
   const updateItem = useMutation({
-    mutationFn: async ({ type, id, data }: { type: string; id: number; data: Record<string, unknown> }) => {
-      const endpoint = type === "activity" ? `/api/activities/${id}` : `/api/restaurants/${id}`;
-      await apiRequest("PATCH", endpoint, data);
+    mutationFn: async ({ id, data }: { id: number; data: Record<string, unknown> }) => {
+      await apiRequest("PATCH", `/api/activities/${id}`, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
       setEditItem(null);
       toast({ title: "تم الحفظ" });
     },
@@ -179,118 +307,90 @@ function ItineraryTab() {
   });
 
   const deleteItem = useMutation({
-    mutationFn: async ({ type, id }: { type: string; id: number }) => {
-      const endpoint = type === "activity" ? `/api/activities/${id}` : `/api/restaurants/${id}`;
-      await apiRequest("DELETE", endpoint);
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/activities/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
       toast({ title: "تم الحذف" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
 
-  const openEdit = (type: "activity" | "restaurant", item: Activity | Restaurant) => {
-    setEditItem({ type, item });
+  const openEdit = (item: Activity) => {
+    setEditItem(item);
+    setIsNew(false);
     setFormData({
-      nameAr: item.nameAr,
-      name: item.name,
-      time: (item as Activity).time || "",
-      notes: item.notes || "",
-      mapUrl: item.mapUrl || "",
-      directionsUrl: item.directionsUrl || "",
-      officialWebsite: item.officialWebsite || "",
-      bookingUrl: item.bookingUrl || "",
-      bookingRequired: item.bookingRequired || false,
+      nameAr: item.nameAr, name: item.name, time: item.time || "",
+      notes: item.notes || "", mapUrl: item.mapUrl || "", directionsUrl: item.directionsUrl || "",
+      officialWebsite: item.officialWebsite || "", bookingUrl: item.bookingUrl || "", bookingRequired: item.bookingRequired || false,
     });
   };
 
-  if (loadingAct || loadingRest) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
+  const openNew = () => {
+    setEditItem({} as Activity);
+    setIsNew(true);
+    setNewDayId(days?.[0]?.id?.toString() || "");
+    setFormData({ nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false });
+  };
+
+  if (isLoading) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
 
   const getDayInfo = (dayId: number) => days?.find(d => d.id === dayId);
-
-  type ItineraryRow = { type: "activity" | "restaurant"; item: Activity | Restaurant };
-  const allItems: ItineraryRow[] = [
-    ...(allActivities?.map(a => ({ type: "activity" as const, item: a })) || []),
-    ...(allRestaurants?.map(r => ({ type: "restaurant" as const, item: r })) || []),
-  ].sort((a, b) => {
-    const dayA = getDayInfo(a.item.dayId);
-    const dayB = getDayInfo(b.item.dayId);
-    return (dayA?.dayNumber || 0) - (dayB?.dayNumber || 0);
+  const sorted = [...(allActivities || [])].sort((a, b) => {
+    const dayA = getDayInfo(a.dayId);
+    const dayB = getDayInfo(b.dayId);
+    return (dayA?.dayNumber || 0) - (dayB?.dayNumber || 0) || a.sortOrder - b.sortOrder;
   });
 
   return (
-    <div data-testid="itinerary-tab">
+    <div data-testid="activities-tab">
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-sm text-gray-500">إجمالي: {sorted.length} فعالية</span>
+        <Button size="sm" onClick={openNew} data-testid="button-add-activity">
+          <Plus className="w-4 h-4 ml-1" />
+          إضافة فعالية
+        </Button>
+      </div>
       <div className="rounded-lg border border-gray-200 overflow-hidden">
         <Table>
           <TableHeader>
             <TableRow className="bg-gray-50">
-              <TableHead className="text-right w-16">اليوم</TableHead>
+              <TableHead className="text-right w-14">اليوم</TableHead>
               <TableHead className="text-right">الاسم</TableHead>
-              <TableHead className="text-right w-20">النوع</TableHead>
-              <TableHead className="text-right w-20">يحتاج حجز</TableHead>
-              <TableHead className="text-right w-32">حالة الحجز</TableHead>
+              <TableHead className="text-right w-20">الوقت</TableHead>
+              <TableHead className="text-right w-20">الأولوية</TableHead>
+              <TableHead className="text-right w-20">حجز</TableHead>
               <TableHead className="text-right w-20">الحالة</TableHead>
               <TableHead className="text-right w-24">إجراءات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {allItems.map(({ type, item }) => {
+            {sorted.map((item) => {
               const dayInfo = getDayInfo(item.dayId);
               return (
-                <TableRow key={`${type}-${item.id}`} data-testid={`itinerary-row-${type}-${item.id}`}>
+                <TableRow key={item.id} data-testid={`activity-row-${item.id}`}>
+                  <TableCell><Badge variant="outline" className="text-xs">{dayInfo?.dayNumber || "?"}</Badge></TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="text-xs">{dayInfo?.dayNumber || "?"}</Badge>
+                    <p className="font-medium text-gray-900 text-sm">{item.nameAr}</p>
+                    <p className="text-xs text-gray-400">{item.name}</p>
                   </TableCell>
+                  <TableCell className="text-xs text-gray-600">{item.time || "-"}</TableCell>
                   <TableCell>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">{item.nameAr}</p>
-                      <p className="text-xs text-gray-400">{item.name}</p>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <Badge className={`text-[10px] ${type === "activity" ? "bg-teal-100 text-teal-700" : "bg-amber-100 text-amber-700"}`}>
-                      {type === "activity" ? "فعالية" : "مطعم"}
+                    <Badge className={`text-[10px] ${item.priority === "high" ? "bg-red-100 text-red-700" : item.priority === "medium" ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-600"}`}>
+                      {item.priority === "high" ? "عالية" : item.priority === "medium" ? "متوسطة" : "منخفضة"}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    {item.bookingRequired ? (
-                      <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge>
-                    ) : (
-                      <span className="text-xs text-gray-400">لا</span>
-                    )}
+                    {item.bookingRequired ? <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge> : <span className="text-xs text-gray-400">لا</span>}
                   </TableCell>
                   <TableCell>
-                    <Select
-                      value={item.bookingStatus || "none"}
-                      onValueChange={(val) => updateBookingStatus.mutate({ type, id: item.id, status: val })}
-                    >
-                      <SelectTrigger className={`h-8 text-xs ${bookingStatusColors[item.bookingStatus || "none"]}`} data-testid={`booking-status-${type}-${item.id}`}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="none">لا يحتاج</SelectItem>
-                        <SelectItem value="pending">بانتظار الحجز</SelectItem>
-                        <SelectItem value="booked">تم الحجز</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                  <TableCell>
-                    {item.completed ? (
-                      <Badge className="bg-green-100 text-green-700 text-[10px]"><Check className="w-3 h-3 ml-0.5" />مكتمل</Badge>
-                    ) : (
-                      <Badge variant="outline" className="text-[10px] text-gray-400">قيد التنفيذ</Badge>
-                    )}
+                    {item.completed ? <Badge className="bg-green-100 text-green-700 text-[10px]"><Check className="w-3 h-3 ml-0.5" />مكتمل</Badge> : <Badge variant="outline" className="text-[10px] text-gray-400">قيد التنفيذ</Badge>}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => openEdit(type, item)} data-testid={`edit-item-${type}-${item.id}`}>
-                        <Pencil className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-red-500 hover:text-red-700" onClick={() => deleteItem.mutate({ type, id: item.id })} data-testid={`delete-item-${type}-${item.id}`}>
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => openEdit(item)} data-testid={`edit-activity-${item.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-red-500 hover:text-red-700" onClick={() => deleteItem.mutate(item.id)} data-testid={`delete-activity-${item.id}`}><Trash2 className="w-3.5 h-3.5" /></Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -300,12 +400,23 @@ function ItineraryTab() {
         </Table>
       </div>
 
-      <Dialog open={!!editItem} onOpenChange={() => setEditItem(null)}>
+      <Dialog open={!!editItem} onOpenChange={() => { setEditItem(null); setIsNew(false); }}>
         <DialogContent dir="rtl" className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>تعديل {editItem?.type === "activity" ? "فعالية" : "مطعم"}</DialogTitle>
+            <DialogTitle>{isNew ? "إضافة فعالية جديدة" : "تعديل فعالية"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+            {isNew && (
+              <div>
+                <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+                <Select value={newDayId} onValueChange={setNewDayId}>
+                  <SelectTrigger><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                  <SelectContent>
+                    {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.cityAr}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
               <Input value={formData.nameAr} onChange={(e) => setFormData(p => ({ ...p, nameAr: e.target.value }))} data-testid="input-edit-nameAr" />
@@ -314,68 +425,265 @@ function ItineraryTab() {
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالإنجليزي</label>
               <Input value={formData.name} onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))} data-testid="input-edit-name" />
             </div>
-            {editItem?.type === "activity" && (
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">الوقت</label>
-                <Input value={formData.time} onChange={(e) => setFormData(p => ({ ...p, time: e.target.value }))} placeholder="09:00 AM" data-testid="input-edit-time" />
-              </div>
-            )}
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الوقت</label>
+              <Input value={formData.time} onChange={(e) => setFormData(p => ({ ...p, time: e.target.value }))} placeholder="09:00 AM" data-testid="input-edit-time" />
+            </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">ملاحظات</label>
               <Textarea value={formData.notes} onChange={(e) => setFormData(p => ({ ...p, notes: e.target.value }))} data-testid="input-edit-notes" />
             </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
-              <Input value={formData.mapUrl} onChange={(e) => setFormData(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" data-testid="input-edit-mapUrl" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">رابط الاتجاهات</label>
-              <Input value={formData.directionsUrl} onChange={(e) => setFormData(p => ({ ...p, directionsUrl: e.target.value }))} dir="ltr" data-testid="input-edit-directionsUrl" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">الموقع الرسمي</label>
-              <Input value={formData.officialWebsite} onChange={(e) => setFormData(p => ({ ...p, officialWebsite: e.target.value }))} dir="ltr" data-testid="input-edit-officialWebsite" />
+              <Input value={formData.mapUrl} onChange={(e) => setFormData(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" />
             </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
-              <Input value={formData.bookingUrl} onChange={(e) => setFormData(p => ({ ...p, bookingUrl: e.target.value }))} dir="ltr" data-testid="input-edit-bookingUrl" />
+              <Input value={formData.bookingUrl} onChange={(e) => setFormData(p => ({ ...p, bookingUrl: e.target.value }))} dir="ltr" />
             </div>
             <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={formData.bookingRequired}
-                onChange={(e) => setFormData(p => ({ ...p, bookingRequired: e.target.checked }))}
-                className="rounded"
-                data-testid="input-edit-bookingRequired"
-              />
+              <input type="checkbox" checked={formData.bookingRequired} onChange={(e) => setFormData(p => ({ ...p, bookingRequired: e.target.checked }))} className="rounded" data-testid="input-edit-bookingRequired" />
               <label className="text-sm text-gray-600">يتطلب حجز مسبق</label>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditItem(null)}>إلغاء</Button>
+            <Button variant="outline" onClick={() => { setEditItem(null); setIsNew(false); }}>إلغاء</Button>
             <Button
               onClick={() => {
-                if (!editItem) return;
                 const data: Record<string, unknown> = {
-                  nameAr: formData.nameAr,
-                  name: formData.name,
-                  notes: formData.notes || null,
-                  mapUrl: formData.mapUrl || null,
-                  directionsUrl: formData.directionsUrl || null,
-                  officialWebsite: formData.officialWebsite || null,
-                  bookingUrl: formData.bookingUrl || null,
+                  nameAr: formData.nameAr, name: formData.name || formData.nameAr,
+                  time: formData.time || null, notes: formData.notes || null,
+                  mapUrl: formData.mapUrl || null, directionsUrl: formData.directionsUrl || null,
+                  officialWebsite: formData.officialWebsite || null, bookingUrl: formData.bookingUrl || null,
                   bookingRequired: formData.bookingRequired,
                 };
-                if (editItem.type === "activity") {
-                  data.time = formData.time || null;
+                if (isNew) {
+                  data.dayId = parseInt(newDayId);
+                  data.sortOrder = (allActivities?.filter(a => a.dayId === parseInt(newDayId)).length || 0) + 1;
+                  data.addedBy = "سليمان";
+                  createActivity.mutate(data);
+                } else if (editItem) {
+                  updateItem.mutate({ id: editItem.id, data });
                 }
-                updateItem.mutate({ type: editItem.type, id: editItem.item.id, data });
               }}
-              disabled={updateItem.isPending}
-              data-testid="button-save-item"
+              disabled={createActivity.isPending || updateItem.isPending}
+              data-testid="button-save-activity"
             >
               <Save className="w-4 h-4 ml-1" />
-              حفظ
+              {isNew ? "إضافة" : "حفظ"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function RestaurantsTab() {
+  const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
+  const { data: allRestaurants, isLoading } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
+  const { toast } = useToast();
+  const [editItem, setEditItem] = useState<Restaurant | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [formData, setFormData] = useState<EditFormData>({
+    nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false,
+  });
+  const [newDayId, setNewDayId] = useState<string>("");
+  const [restType, setRestType] = useState("");
+  const [restTypeAr, setRestTypeAr] = useState("");
+
+  const createRestaurant = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/restaurants", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      setEditItem(null);
+      setIsNew(false);
+      toast({ title: "تم إضافة المطعم" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const updateItem = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Record<string, unknown> }) => {
+      await apiRequest("PATCH", `/api/restaurants/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      setEditItem(null);
+      toast({ title: "تم الحفظ" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const deleteItem = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/restaurants/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      toast({ title: "تم الحذف" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const openEdit = (item: Restaurant) => {
+    setEditItem(item);
+    setIsNew(false);
+    setRestType(item.type || "");
+    setRestTypeAr(item.typeAr || "");
+    setFormData({
+      nameAr: item.nameAr, name: item.name, time: "",
+      notes: item.notes || "", mapUrl: item.mapUrl || "", directionsUrl: item.directionsUrl || "",
+      officialWebsite: item.officialWebsite || "", bookingUrl: item.bookingUrl || "", bookingRequired: item.bookingRequired || false,
+    });
+  };
+
+  const openNew = () => {
+    setEditItem({} as Restaurant);
+    setIsNew(true);
+    setNewDayId(days?.[0]?.id?.toString() || "");
+    setRestType(""); setRestTypeAr("");
+    setFormData({ nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false });
+  };
+
+  if (isLoading) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
+
+  const getDayInfo = (dayId: number) => days?.find(d => d.id === dayId);
+  const sorted = [...(allRestaurants || [])].sort((a, b) => {
+    const dayA = getDayInfo(a.dayId);
+    const dayB = getDayInfo(b.dayId);
+    return (dayA?.dayNumber || 0) - (dayB?.dayNumber || 0) || a.sortOrder - b.sortOrder;
+  });
+
+  return (
+    <div data-testid="restaurants-tab">
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-sm text-gray-500">إجمالي: {sorted.length} مطعم</span>
+        <Button size="sm" onClick={openNew} data-testid="button-add-restaurant">
+          <Plus className="w-4 h-4 ml-1" />
+          إضافة مطعم
+        </Button>
+      </div>
+      <div className="rounded-lg border border-gray-200 overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="bg-gray-50">
+              <TableHead className="text-right w-14">اليوم</TableHead>
+              <TableHead className="text-right">الاسم</TableHead>
+              <TableHead className="text-right w-24">النوع</TableHead>
+              <TableHead className="text-right w-20">حجز</TableHead>
+              <TableHead className="text-right w-20">الحالة</TableHead>
+              <TableHead className="text-right w-24">إجراءات</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {sorted.map((item) => {
+              const dayInfo = getDayInfo(item.dayId);
+              return (
+                <TableRow key={item.id} data-testid={`restaurant-row-${item.id}`}>
+                  <TableCell><Badge variant="outline" className="text-xs">{dayInfo?.dayNumber || "?"}</Badge></TableCell>
+                  <TableCell>
+                    <p className="font-medium text-gray-900 text-sm">{item.nameAr}</p>
+                    <p className="text-xs text-gray-400">{item.name}</p>
+                  </TableCell>
+                  <TableCell className="text-xs text-gray-600">{item.typeAr || item.type || "-"}</TableCell>
+                  <TableCell>
+                    {item.bookingRequired ? <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge> : <span className="text-xs text-gray-400">لا</span>}
+                  </TableCell>
+                  <TableCell>
+                    {item.completed ? <Badge className="bg-green-100 text-green-700 text-[10px]"><Check className="w-3 h-3 ml-0.5" />مكتمل</Badge> : <Badge variant="outline" className="text-[10px] text-gray-400">قيد التنفيذ</Badge>}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => openEdit(item)} data-testid={`edit-restaurant-${item.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-red-500 hover:text-red-700" onClick={() => deleteItem.mutate(item.id)} data-testid={`delete-restaurant-${item.id}`}><Trash2 className="w-3.5 h-3.5" /></Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+
+      <Dialog open={!!editItem} onOpenChange={() => { setEditItem(null); setIsNew(false); }}>
+        <DialogContent dir="rtl" className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{isNew ? "إضافة مطعم جديد" : "تعديل مطعم"}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+            {isNew && (
+              <div>
+                <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+                <Select value={newDayId} onValueChange={setNewDayId}>
+                  <SelectTrigger><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                  <SelectContent>
+                    {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.cityAr}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
+              <Input value={formData.nameAr} onChange={(e) => setFormData(p => ({ ...p, nameAr: e.target.value }))} data-testid="input-edit-nameAr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الاسم بالإنجليزي</label>
+              <Input value={formData.name} onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))} data-testid="input-edit-name" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-sm text-gray-600 mb-1 block">النوع (إنجليزي)</label>
+                <Input value={restType} onChange={(e) => setRestType(e.target.value)} placeholder="Cafe" />
+              </div>
+              <div>
+                <label className="text-sm text-gray-600 mb-1 block">النوع (عربي)</label>
+                <Input value={restTypeAr} onChange={(e) => setRestTypeAr(e.target.value)} placeholder="كافيه" />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">ملاحظات</label>
+              <Textarea value={formData.notes} onChange={(e) => setFormData(p => ({ ...p, notes: e.target.value }))} data-testid="input-edit-notes" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
+              <Input value={formData.mapUrl} onChange={(e) => setFormData(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
+              <Input value={formData.bookingUrl} onChange={(e) => setFormData(p => ({ ...p, bookingUrl: e.target.value }))} dir="ltr" />
+            </div>
+            <div className="flex items-center gap-2">
+              <input type="checkbox" checked={formData.bookingRequired} onChange={(e) => setFormData(p => ({ ...p, bookingRequired: e.target.checked }))} className="rounded" data-testid="input-edit-bookingRequired" />
+              <label className="text-sm text-gray-600">يتطلب حجز مسبق</label>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => { setEditItem(null); setIsNew(false); }}>إلغاء</Button>
+            <Button
+              onClick={() => {
+                const data: Record<string, unknown> = {
+                  nameAr: formData.nameAr, name: formData.name || formData.nameAr,
+                  type: restType || null, typeAr: restTypeAr || null,
+                  notes: formData.notes || null, mapUrl: formData.mapUrl || null,
+                  directionsUrl: formData.directionsUrl || null, officialWebsite: formData.officialWebsite || null,
+                  bookingUrl: formData.bookingUrl || null, bookingRequired: formData.bookingRequired,
+                };
+                if (isNew) {
+                  data.dayId = parseInt(newDayId);
+                  data.sortOrder = (allRestaurants?.filter(r => r.dayId === parseInt(newDayId)).length || 0) + 1;
+                  createRestaurant.mutate(data);
+                } else if (editItem) {
+                  updateItem.mutate({ id: editItem.id, data });
+                }
+              }}
+              disabled={createRestaurant.isPending || updateItem.isPending}
+              data-testid="button-save-restaurant"
+            >
+              <Save className="w-4 h-4 ml-1" />
+              {isNew ? "إضافة" : "حفظ"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -632,9 +940,25 @@ function HotelsTab() {
   const { data: allHotels, isLoading } = useQuery<HotelType[]>({ queryKey: ["/api/hotels"] });
   const { toast } = useToast();
   const [editHotel, setEditHotel] = useState<HotelType | null>(null);
-  const [hotelForm, setHotelForm] = useState({
-    nameAr: "", name: "", checkIn: "", checkOut: "", bookingRef: "", notes: "",
+  const [showAddHotel, setShowAddHotel] = useState(false);
+  const emptyHotelForm = {
+    nameAr: "", name: "", city: "", cityAr: "", description: "",
+    checkIn: "", checkOut: "", bookingRef: "", notes: "",
     mapUrl: "", officialWebsite: "", bookingUrl: "",
+  };
+  const [hotelForm, setHotelForm] = useState(emptyHotelForm);
+
+  const createHotel = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/hotels", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/hotels"] });
+      setShowAddHotel(false);
+      setHotelForm(emptyHotelForm);
+      toast({ title: "تمت الإضافة" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
 
   const updateHotel = useMutation({
@@ -649,10 +973,23 @@ function HotelsTab() {
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
 
+  const deleteHotel = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/hotels/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/hotels"] });
+      toast({ title: "تم الحذف" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
   const openEdit = (hotel: HotelType) => {
     setEditHotel(hotel);
     setHotelForm({
       nameAr: hotel.nameAr, name: hotel.name,
+      city: hotel.city, cityAr: hotel.cityAr,
+      description: hotel.description,
       checkIn: hotel.checkIn || "", checkOut: hotel.checkOut || "",
       bookingRef: hotel.bookingRef || "", notes: hotel.notes || "",
       mapUrl: hotel.mapUrl || "", officialWebsite: hotel.officialWebsite || "",
@@ -660,10 +997,118 @@ function HotelsTab() {
     });
   };
 
+  const saveHotelData = () => {
+    const payload: Record<string, unknown> = {
+      nameAr: hotelForm.nameAr,
+      name: hotelForm.name,
+      city: hotelForm.city,
+      cityAr: hotelForm.cityAr,
+      description: hotelForm.description,
+      checkIn: hotelForm.checkIn || null,
+      checkOut: hotelForm.checkOut || null,
+      bookingRef: hotelForm.bookingRef || null,
+      notes: hotelForm.notes || null,
+      mapUrl: hotelForm.mapUrl || null,
+      officialWebsite: hotelForm.officialWebsite || null,
+      bookingUrl: hotelForm.bookingUrl || null,
+    };
+    if (editHotel) {
+      updateHotel.mutate({ id: editHotel.id, data: payload });
+    } else {
+      createHotel.mutate(payload);
+    }
+  };
+
   if (isLoading) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
+
+  const hotelFormDialog = (
+    <Dialog open={!!editHotel || showAddHotel} onOpenChange={() => { setEditHotel(null); setShowAddHotel(false); }}>
+      <DialogContent dir="rtl" className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{editHotel ? "تعديل الفندق" : "إضافة فندق جديد"}</DialogTitle>
+          <DialogDescription>
+            {editHotel ? "تعديل بيانات الفندق" : "إضافة فندق جديد للرحلة"}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
+              <Input value={hotelForm.nameAr} onChange={(e) => setHotelForm(p => ({ ...p, nameAr: e.target.value }))} data-testid="input-hotel-nameAr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الاسم بالإنجليزي</label>
+              <Input value={hotelForm.name} onChange={(e) => setHotelForm(p => ({ ...p, name: e.target.value }))} dir="ltr" data-testid="input-hotel-name" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">المدينة بالعربي</label>
+              <Input value={hotelForm.cityAr} onChange={(e) => setHotelForm(p => ({ ...p, cityAr: e.target.value }))} data-testid="input-hotel-cityAr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">المدينة بالإنجليزي</label>
+              <Input value={hotelForm.city} onChange={(e) => setHotelForm(p => ({ ...p, city: e.target.value }))} dir="ltr" data-testid="input-hotel-city" />
+            </div>
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">الوصف</label>
+            <Textarea value={hotelForm.description} onChange={(e) => setHotelForm(p => ({ ...p, description: e.target.value }))} data-testid="input-hotel-description" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">تسجيل الدخول</label>
+              <Input value={hotelForm.checkIn} onChange={(e) => setHotelForm(p => ({ ...p, checkIn: e.target.value }))} placeholder="2:00 PM" data-testid="input-hotel-checkIn" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">تسجيل الخروج</label>
+              <Input value={hotelForm.checkOut} onChange={(e) => setHotelForm(p => ({ ...p, checkOut: e.target.value }))} placeholder="11:00 AM" data-testid="input-hotel-checkOut" />
+            </div>
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">مرجع الحجز</label>
+            <Input value={hotelForm.bookingRef} onChange={(e) => setHotelForm(p => ({ ...p, bookingRef: e.target.value }))} dir="ltr" data-testid="input-hotel-bookingRef" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
+            <Input value={hotelForm.mapUrl} onChange={(e) => setHotelForm(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" data-testid="input-hotel-mapUrl" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">الموقع الرسمي</label>
+            <Input value={hotelForm.officialWebsite} onChange={(e) => setHotelForm(p => ({ ...p, officialWebsite: e.target.value }))} dir="ltr" data-testid="input-hotel-officialWebsite" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
+            <Input value={hotelForm.bookingUrl} onChange={(e) => setHotelForm(p => ({ ...p, bookingUrl: e.target.value }))} dir="ltr" data-testid="input-hotel-bookingUrl" />
+          </div>
+          <div>
+            <label className="text-sm text-gray-600 mb-1 block">ملاحظات</label>
+            <Textarea value={hotelForm.notes} onChange={(e) => setHotelForm(p => ({ ...p, notes: e.target.value }))} data-testid="input-hotel-notes" />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => { setEditHotel(null); setShowAddHotel(false); }}>إلغاء</Button>
+          <Button
+            onClick={saveHotelData}
+            disabled={updateHotel.isPending || createHotel.isPending}
+            data-testid="button-save-hotel"
+          >
+            <Save className="w-4 h-4 ml-1" />
+            حفظ
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 
   return (
     <div className="space-y-3" data-testid="hotels-tab">
+      <div className="flex justify-end">
+        <Button onClick={() => { setHotelForm(emptyHotelForm); setShowAddHotel(true); }} data-testid="button-add-hotel">
+          <Plus className="w-4 h-4 ml-1" />
+          إضافة فندق
+        </Button>
+      </div>
       {allHotels?.map((hotel) => (
         <Card key={hotel.id} className="border border-gray-200" data-testid={`admin-hotel-${hotel.id}`}>
           <CardContent className="p-4">
@@ -682,91 +1127,128 @@ function HotelsTab() {
                   </div>
                 </div>
               </div>
-              <Button size="sm" variant="outline" onClick={() => openEdit(hotel)} data-testid={`edit-hotel-${hotel.id}`}>
-                <Pencil className="w-3.5 h-3.5 ml-1" />
-                تعديل
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button size="sm" variant="outline" onClick={() => openEdit(hotel)} data-testid={`edit-hotel-${hotel.id}`}>
+                  <Pencil className="w-3.5 h-3.5 ml-1" />
+                  تعديل
+                </Button>
+                <Button size="sm" variant="destructive" onClick={() => deleteHotel.mutate(hotel.id)} disabled={deleteHotel.isPending} data-testid={`delete-hotel-${hotel.id}`}>
+                  <Trash2 className="w-3.5 h-3.5" />
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
       ))}
+      {hotelFormDialog}
+    </div>
+  );
+}
 
-      <Dialog open={!!editHotel} onOpenChange={() => setEditHotel(null)}>
-        <DialogContent dir="rtl" className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>تعديل الفندق</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
-                <Input value={hotelForm.nameAr} onChange={(e) => setHotelForm(p => ({ ...p, nameAr: e.target.value }))} data-testid="input-hotel-nameAr" />
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">الاسم بالإنجليزي</label>
-                <Input value={hotelForm.name} onChange={(e) => setHotelForm(p => ({ ...p, name: e.target.value }))} dir="ltr" data-testid="input-hotel-name" />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">تسجيل الدخول</label>
-                <Input value={hotelForm.checkIn} onChange={(e) => setHotelForm(p => ({ ...p, checkIn: e.target.value }))} placeholder="2:00 PM" data-testid="input-hotel-checkIn" />
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">تسجيل الخروج</label>
-                <Input value={hotelForm.checkOut} onChange={(e) => setHotelForm(p => ({ ...p, checkOut: e.target.value }))} placeholder="11:00 AM" data-testid="input-hotel-checkOut" />
-              </div>
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">مرجع الحجز</label>
-              <Input value={hotelForm.bookingRef} onChange={(e) => setHotelForm(p => ({ ...p, bookingRef: e.target.value }))} dir="ltr" data-testid="input-hotel-bookingRef" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
-              <Input value={hotelForm.mapUrl} onChange={(e) => setHotelForm(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" data-testid="input-hotel-mapUrl" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">الموقع الرسمي</label>
-              <Input value={hotelForm.officialWebsite} onChange={(e) => setHotelForm(p => ({ ...p, officialWebsite: e.target.value }))} dir="ltr" data-testid="input-hotel-officialWebsite" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
-              <Input value={hotelForm.bookingUrl} onChange={(e) => setHotelForm(p => ({ ...p, bookingUrl: e.target.value }))} dir="ltr" data-testid="input-hotel-bookingUrl" />
-            </div>
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">ملاحظات</label>
-              <Textarea value={hotelForm.notes} onChange={(e) => setHotelForm(p => ({ ...p, notes: e.target.value }))} data-testid="input-hotel-notes" />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditHotel(null)}>إلغاء</Button>
-            <Button
-              onClick={() => {
-                if (!editHotel) return;
-                updateHotel.mutate({
-                  id: editHotel.id,
-                  data: {
-                    nameAr: hotelForm.nameAr,
-                    name: hotelForm.name,
-                    checkIn: hotelForm.checkIn || null,
-                    checkOut: hotelForm.checkOut || null,
-                    bookingRef: hotelForm.bookingRef || null,
-                    notes: hotelForm.notes || null,
-                    mapUrl: hotelForm.mapUrl || null,
-                    officialWebsite: hotelForm.officialWebsite || null,
-                    bookingUrl: hotelForm.bookingUrl || null,
-                  },
-                });
-              }}
-              disabled={updateHotel.isPending}
-              data-testid="button-save-hotel"
-            >
-              <Save className="w-4 h-4 ml-1" />
-              حفظ
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+function BookingsAdminTab() {
+  const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
+  const { data: allActivities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
+  const { data: allRestaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
+  const { toast } = useToast();
+
+  const updateBookingStatus = useMutation({
+    mutationFn: async ({ type, id, status }: { type: string; id: number; status: string }) => {
+      const endpoint = type === "activity" ? `/api/activities/${id}` : `/api/restaurants/${id}`;
+      await apiRequest("PATCH", endpoint, { bookingStatus: status });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      toast({ title: "تم تحديث حالة الحجز" });
+    },
+  });
+
+  const getDayInfo = (dayId: number) => days?.find(d => d.id === dayId);
+
+  type BookingRow = { type: "activity" | "restaurant"; item: Activity | Restaurant };
+  const bookingItems: BookingRow[] = [
+    ...(allActivities?.filter(a => a.bookingRequired).map(a => ({ type: "activity" as const, item: a })) || []),
+    ...(allRestaurants?.filter(r => r.bookingRequired).map(r => ({ type: "restaurant" as const, item: r })) || []),
+  ].sort((a, b) => {
+    const dayA = getDayInfo(a.item.dayId);
+    const dayB = getDayInfo(b.item.dayId);
+    return (dayA?.dayNumber || 0) - (dayB?.dayNumber || 0);
+  });
+
+  const bookedCount = bookingItems.filter(i => i.item.bookingStatus === "booked").length;
+  const pendingCount = bookingItems.filter(i => i.item.bookingStatus === "pending").length;
+
+  return (
+    <div data-testid="bookings-admin-tab">
+      <div className="flex items-center gap-4 mb-4 text-sm">
+        <span className="text-gray-600">إجمالي: <strong>{bookingItems.length}</strong></span>
+        <Badge className="bg-green-100 text-green-700">مؤكد: {bookedCount}</Badge>
+        <Badge className="bg-amber-100 text-amber-700">معلق: {pendingCount}</Badge>
+        <Badge className="bg-red-100 text-red-700">لم يحجز: {bookingItems.length - bookedCount - pendingCount}</Badge>
+      </div>
+      {bookingItems.length === 0 ? (
+        <div className="text-center py-12 text-gray-400">لا توجد عناصر تتطلب حجز</div>
+      ) : (
+        <div className="rounded-lg border border-gray-200 overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-gray-50">
+                <TableHead className="text-right w-16">اليوم</TableHead>
+                <TableHead className="text-right w-20">التاريخ</TableHead>
+                <TableHead className="text-right">الاسم</TableHead>
+                <TableHead className="text-right w-20">النوع</TableHead>
+                <TableHead className="text-right w-36">حالة الحجز</TableHead>
+                <TableHead className="text-right w-20">رابط</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {bookingItems.map(({ type, item }) => {
+                const dayInfo = getDayInfo(item.dayId);
+                return (
+                  <TableRow key={`${type}-${item.id}`} data-testid={`booking-admin-row-${type}-${item.id}`}>
+                    <TableCell>
+                      <Badge variant="outline" className="text-xs">{dayInfo?.dayNumber || "?"}</Badge>
+                    </TableCell>
+                    <TableCell className="text-xs text-gray-500">{dayInfo?.dateStr || ""}</TableCell>
+                    <TableCell>
+                      <p className="font-medium text-gray-900 text-sm">{item.nameAr}</p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className={`text-[10px] ${type === "activity" ? "bg-teal-100 text-teal-700" : "bg-amber-100 text-amber-700"}`}>
+                        {type === "activity" ? "فعالية" : "مطعم"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Select
+                        value={item.bookingStatus || "none"}
+                        onValueChange={(val) => updateBookingStatus.mutate({ type, id: item.id, status: val })}
+                      >
+                        <SelectTrigger className={`h-8 text-xs ${bookingStatusColors[item.bookingStatus || "none"]}`} data-testid={`admin-booking-status-${type}-${item.id}`}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="none">لم يحجز</SelectItem>
+                          <SelectItem value="pending">انتظار</SelectItem>
+                          <SelectItem value="booked">تم الحجز</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                    <TableCell>
+                      {item.bookingUrl && (
+                        <a href={item.bookingUrl} target="_blank" rel="noreferrer">
+                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-teal-600">
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </Button>
+                        </a>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
     </div>
   );
 }
@@ -794,37 +1276,44 @@ export default function Admin() {
       <main className="max-w-6xl mx-auto px-4 py-6">
         <AdminBreadcrumb />
 
-        <Tabs defaultValue="itinerary" dir="rtl">
-          <TabsList className="grid w-full grid-cols-4 mb-6" data-testid="admin-tabs">
+        <Tabs defaultValue="activities" dir="rtl">
+          <TabsList className="grid w-full grid-cols-5 mb-6" data-testid="admin-tabs">
             <TabsTrigger value="days" className="flex items-center gap-1.5" data-testid="tab-days">
               <Calendar className="w-4 h-4" />
               الأيام
             </TabsTrigger>
-            <TabsTrigger value="itinerary" className="flex items-center gap-1.5" data-testid="tab-itinerary">
+            <TabsTrigger value="activities" className="flex items-center gap-1.5" data-testid="tab-activities">
               <Compass className="w-4 h-4" />
-              البرنامج
+              الفعاليات
             </TabsTrigger>
-            <TabsTrigger value="places" className="flex items-center gap-1.5" data-testid="tab-places">
-              <MapPin className="w-4 h-4" />
-              الأماكن
+            <TabsTrigger value="restaurants" className="flex items-center gap-1.5" data-testid="tab-restaurants">
+              <Utensils className="w-4 h-4" />
+              المطاعم
             </TabsTrigger>
             <TabsTrigger value="hotels" className="flex items-center gap-1.5" data-testid="tab-hotels">
               <Hotel className="w-4 h-4" />
               الفنادق
+            </TabsTrigger>
+            <TabsTrigger value="bookings" className="flex items-center gap-1.5" data-testid="tab-bookings">
+              <Ticket className="w-4 h-4" />
+              الحجوزات
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="days">
             <DaysTab />
           </TabsContent>
-          <TabsContent value="itinerary">
-            <ItineraryTab />
+          <TabsContent value="activities">
+            <ActivitiesTab />
           </TabsContent>
-          <TabsContent value="places">
-            <PlacesTab />
+          <TabsContent value="restaurants">
+            <RestaurantsTab />
           </TabsContent>
           <TabsContent value="hotels">
             <HotelsTab />
+          </TabsContent>
+          <TabsContent value="bookings">
+            <BookingsAdminTab />
           </TabsContent>
         </Tabs>
       </main>

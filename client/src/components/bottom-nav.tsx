@@ -1,5 +1,5 @@
 import { Link, useRoute } from "wouter";
-import { Home, Calendar, Ticket, Plane, Heart } from "lucide-react";
+import { Home, Calendar, Ticket, Plane } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useMemo } from "react";
 
@@ -55,7 +55,6 @@ export default function BottomNav() {
     { href: `/day/${todayDayNumber}`, icon: Calendar, label: "اليوم", match: "___never___", matchPrefix: "/day" },
     { href: "/bookings", icon: Ticket, label: "الحجوزات", match: "/bookings" },
     { href: "/flights", icon: Plane, label: "الطيران", match: "/flights" },
-    { href: "/love-messages", icon: Heart, label: "حب", match: "/love-messages" },
   ];
 
   return (

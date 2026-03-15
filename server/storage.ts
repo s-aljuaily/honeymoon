@@ -4,9 +4,8 @@ import {
   type Day, type InsertDay,
   type Activity, type InsertActivity,
   type Restaurant, type InsertRestaurant,
-  type LoveMessage, type InsertLoveMessage,
   type Place, type InsertPlace,
-  users, hotels, days, activities, restaurants, loveMessages, places,
+  users, hotels, days, activities, restaurants, places,
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { eq, asc, desc, sql } from "drizzle-orm";
@@ -28,11 +27,13 @@ export interface IStorage {
   getHotel(id: number): Promise<Hotel | undefined>;
   createHotel(hotel: InsertHotel): Promise<Hotel>;
   updateHotel(id: number, data: Partial<InsertHotel>): Promise<Hotel | undefined>;
+  deleteHotel(id: number): Promise<void>;
 
   getAllDays(): Promise<Day[]>;
   getDayByNumber(dayNumber: number): Promise<Day | undefined>;
   createDay(day: InsertDay): Promise<Day>;
   updateDay(id: number, data: Partial<InsertDay>): Promise<Day | undefined>;
+  deleteDay(id: number): Promise<void>;
 
   getAllActivities(): Promise<Activity[]>;
   getActivitiesByDay(dayId: number): Promise<Activity[]>;
@@ -45,10 +46,6 @@ export interface IStorage {
   createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
   updateRestaurant(id: number, data: Partial<InsertRestaurant>): Promise<Restaurant | undefined>;
   deleteRestaurant(id: number): Promise<void>;
-
-  getAllLoveMessages(): Promise<LoveMessage[]>;
-  createLoveMessage(message: InsertLoveMessage): Promise<LoveMessage>;
-  likeLoveMessage(id: number, author: string): Promise<LoveMessage | undefined>;
 
   getAllPlaces(): Promise<Place[]>;
   getPlace(id: number): Promise<Place | undefined>;
@@ -92,6 +89,10 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
+  async deleteHotel(id: number): Promise<void> {
+    await db.delete(hotels).where(eq(hotels.id, id));
+  }
+
   async getAllDays(): Promise<Day[]> {
     return db.select().from(days).orderBy(asc(days.sortOrder));
   }
@@ -109,6 +110,10 @@ export class DatabaseStorage implements IStorage {
   async updateDay(id: number, data: Partial<InsertDay>): Promise<Day | undefined> {
     const [updated] = await db.update(days).set(data).where(eq(days.id, id)).returning();
     return updated;
+  }
+
+  async deleteDay(id: number): Promise<void> {
+    await db.delete(days).where(eq(days.id, id));
   }
 
   async getAllActivities(): Promise<Activity[]> {
@@ -155,38 +160,6 @@ export class DatabaseStorage implements IStorage {
     await db.delete(restaurants).where(eq(restaurants.id, id));
   }
 
-  async getAllLoveMessages(): Promise<LoveMessage[]> {
-    return db.select().from(loveMessages).orderBy(asc(loveMessages.createdAt));
-  }
-
-  async createLoveMessage(message: InsertLoveMessage): Promise<LoveMessage> {
-    const [created] = await db.insert(loveMessages).values(message).returning();
-    return created;
-  }
-
-  async likeLoveMessage(id: number, author: string): Promise<LoveMessage | undefined> {
-    const [msg] = await db.select().from(loveMessages).where(eq(loveMessages.id, id));
-    if (!msg) return undefined;
-
-    const currentLikedBy = msg.likedBy || [];
-    const alreadyLiked = currentLikedBy.includes(author);
-
-    if (alreadyLiked) {
-      const newLikedBy = currentLikedBy.filter(a => a !== author);
-      const [updated] = await db.update(loveMessages)
-        .set({ likes: Math.max(0, msg.likes - 1), likedBy: newLikedBy })
-        .where(eq(loveMessages.id, id))
-        .returning();
-      return updated;
-    } else {
-      const newLikedBy = [...currentLikedBy, author];
-      const [updated] = await db.update(loveMessages)
-        .set({ likes: msg.likes + 1, likedBy: newLikedBy })
-        .where(eq(loveMessages.id, id))
-        .returning();
-      return updated;
-    }
-  }
   async getAllPlaces(): Promise<Place[]> {
     return db.select().from(places).orderBy(asc(places.id));
   }

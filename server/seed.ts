@@ -76,44 +76,44 @@ export async function seedDatabase() {
   }
 
   const activitiesData = [
-    { dayId: createdDays[0].id, name: "Helicopter Tour V&A Waterfront", nameAr: "جولة الهليكوبتر من V&A Waterfront", time: "09:00 AM", duration: "45 دقيقة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Helipad+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208 },
-    { dayId: createdDays[0].id, name: "Table Mountain Cable Car", nameAr: "جبل الطاولة - التلفريك", time: "11:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034 },
+    { dayId: createdDays[0].id, name: "Helicopter Tour V&A Waterfront", nameAr: "جولة الهليكوبتر من V&A Waterfront", time: "09:00 AM", duration: "45 دقيقة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Helipad+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208, bookingRequired: true },
+    { dayId: createdDays[0].id, name: "Table Mountain Cable Car", nameAr: "جبل الطاولة - التلفريك", time: "11:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034, bookingRequired: true },
     { dayId: createdDays[0].id, name: "Camps Bay Beach Walk", nameAr: "المشي الصباحي على شاطئ Camps Bay", time: "04:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Camps+Bay+Beach", sortOrder: 3, addedBy: "إسراء", latitude: -33.9505, longitude: 18.3777 },
 
     { dayId: createdDays[1].id, name: "Boulders Beach Penguins", nameAr: "شاطئ البطاريق - Boulders Beach", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Boulders+Beach+Penguins", sortOrder: 1, addedBy: "إسراء", latitude: -34.1969, longitude: 18.4510 },
     { dayId: createdDays[1].id, name: "Cape Point / Cape of Good Hope", nameAr: "رأس الرجاء الصالح - Cape Point", time: "12:00 PM", duration: "4 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Cape+Point", sortOrder: 2, addedBy: "سليمان", latitude: -34.3568, longitude: 18.4970 },
-    { dayId: createdDays[1].id, name: "Couple Photoshoot at Sunset", nameAr: "جلسة تصوير Couple Photoshoot وقت الغروب", time: "05:30 PM", duration: "1.5 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Camps+Bay+Beach", sortOrder: 3, addedBy: "سليمان", latitude: -33.9505, longitude: 18.3777 },
+    { dayId: createdDays[1].id, name: "Couple Photoshoot at Sunset", nameAr: "جلسة تصوير Couple Photoshoot وقت الغروب", time: "05:30 PM", duration: "1.5 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Camps+Bay+Beach", sortOrder: 3, addedBy: "سليمان", latitude: -33.9505, longitude: 18.3777, bookingRequired: true },
 
-    { dayId: createdDays[2].id, name: "Boat Tour from Waterfront", nameAr: "جولة قارب من الووترفرونت", time: "10:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208 },
+    { dayId: createdDays[2].id, name: "Boat Tour from Waterfront", nameAr: "جولة قارب من الووترفرونت", time: "10:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208, bookingRequired: true },
     { dayId: createdDays[2].id, name: "Bo-Kaap Colorful Houses", nameAr: "حي بو-كاب الملون", time: "01:00 PM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Bo-Kaap+Cape+Town", sortOrder: 2, addedBy: "إسراء", latitude: -33.9209, longitude: 18.4145 },
     { dayId: createdDays[2].id, name: "Toboggan Summer Slide", nameAr: "الزحليقة الصيفية - Toboggan", time: "03:30 PM", duration: "1 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Cool+Runnings+Toboggan+Cape+Town", sortOrder: 3, addedBy: "سليمان", latitude: -34.0244, longitude: 18.4344 },
 
-    { dayId: createdDays[3].id, name: "Atlantis Dunes Quad Biking", nameAr: "الدبابات - Atlantis Dunes", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Atlantis+Dunes+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.6280, longitude: 18.4690 },
+    { dayId: createdDays[3].id, name: "Atlantis Dunes Quad Biking", nameAr: "الدبابات - Atlantis Dunes", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Atlantis+Dunes+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.6280, longitude: 18.4690, bookingRequired: true },
     { dayId: createdDays[3].id, name: "V&A Waterfront Shopping", nameAr: "تسوق V&A Waterfront", time: "01:00 PM", duration: "3 ساعات", priority: "medium", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town", sortOrder: 2, addedBy: "إسراء", latitude: -33.9036, longitude: 18.4208 },
 
-    { dayId: createdDays[4].id, name: "Game Drive Safari", nameAr: "رحلة سفاري - Game Drive", time: "06:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Garden+Route+Game+Lodge", sortOrder: 1, addedBy: "سليمان", latitude: -33.9190, longitude: 21.7870 },
+    { dayId: createdDays[4].id, name: "Game Drive Safari", nameAr: "رحلة سفاري - Game Drive", time: "06:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Garden+Route+Game+Lodge", sortOrder: 1, addedBy: "سليمان", latitude: -33.9190, longitude: 21.7870, bookingRequired: true },
     { dayId: createdDays[4].id, name: "Nature Walk", nameAr: "جولة في الطبيعة", time: "04:00 PM", duration: "2 ساعة", priority: "medium", sortOrder: 2, addedBy: "إسراء", latitude: -33.9190, longitude: 21.7870 },
 
-    { dayId: createdDays[5].id, name: "Cango Caves", nameAr: "كهوف كانجو - Cango Caves", time: "08:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Cango+Caves", sortOrder: 1, addedBy: "سليمان", latitude: -33.3942, longitude: 22.2136 },
+    { dayId: createdDays[5].id, name: "Cango Caves", nameAr: "كهوف كانجو - Cango Caves", time: "08:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Cango+Caves", sortOrder: 1, addedBy: "سليمان", latitude: -33.3942, longitude: 22.2136, bookingRequired: true },
     { dayId: createdDays[5].id, name: "Wilderness Kayaking", nameAr: "التجديف في نهر Wilderness", time: "02:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Wilderness+Kayaking", sortOrder: 2, addedBy: "إسراء", latitude: -33.9983, longitude: 22.5795 },
     { dayId: createdDays[5].id, name: "Cloud Watching Wilderness", nameAr: "مشاهدة الغيوم والضباب في Wilderness", time: "05:00 PM", duration: "1 ساعة", priority: "medium", sortOrder: 3, addedBy: "إسراء", latitude: -33.9983, longitude: 22.5795 },
 
-    { dayId: createdDays[6].id, name: "Monkey Land", nameAr: "حديقة القرود - Monkey Land", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Monkeyland+Plettenberg+Bay", sortOrder: 1, addedBy: "إسراء", latitude: -33.9270, longitude: 23.4650 },
-    { dayId: createdDays[6].id, name: "Birds of Eden", nameAr: "حديقة الطيور - Birds of Eden", time: "11:30 AM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Birds+of+Eden+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9290, longitude: 23.4620 },
-    { dayId: createdDays[6].id, name: "Knysna Boat Cruise", nameAr: "جولة قارب كنيسنا - Knysna Boat", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Knysna+Waterfront", sortOrder: 3, addedBy: "سليمان", latitude: -34.0372, longitude: 23.0488 },
+    { dayId: createdDays[6].id, name: "Monkey Land", nameAr: "حديقة القرود - Monkey Land", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Monkeyland+Plettenberg+Bay", sortOrder: 1, addedBy: "إسراء", latitude: -33.9270, longitude: 23.4650, bookingRequired: true },
+    { dayId: createdDays[6].id, name: "Birds of Eden", nameAr: "حديقة الطيور - Birds of Eden", time: "11:30 AM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Birds+of+Eden+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9290, longitude: 23.4620, bookingRequired: true },
+    { dayId: createdDays[6].id, name: "Knysna Boat Cruise", nameAr: "جولة قارب كنيسنا - Knysna Boat", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Knysna+Waterfront", sortOrder: 3, addedBy: "سليمان", latitude: -34.0372, longitude: 23.0488, bookingRequired: true },
 
-    { dayId: createdDays[7].id, name: "Tsitsikamma National Park", nameAr: "تسيتسيكاما National Park + Bungy Bridge", time: "08:00 AM", duration: "يوم كامل", priority: "high", mapUrl: "https://maps.google.com/?q=Tsitsikamma+National+Park", sortOrder: 1, addedBy: "سليمان", latitude: -33.9716, longitude: 23.8908 },
-    { dayId: createdDays[7].id, name: "Elephant Sanctuary", nameAr: "حديقة الفيلة", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Elephant+Sanctuary+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9546, longitude: 23.3774 },
+    { dayId: createdDays[7].id, name: "Tsitsikamma National Park", nameAr: "تسيتسيكاما National Park + Bungy Bridge", time: "08:00 AM", duration: "يوم كامل", priority: "high", mapUrl: "https://maps.google.com/?q=Tsitsikamma+National+Park", sortOrder: 1, addedBy: "سليمان", latitude: -33.9716, longitude: 23.8908, bookingRequired: true },
+    { dayId: createdDays[7].id, name: "Elephant Sanctuary", nameAr: "حديقة الفيلة", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Elephant+Sanctuary+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9546, longitude: 23.3774, bookingRequired: true },
 
-    { dayId: createdDays[8].id, name: "Sky Diving Plettenberg Bay", nameAr: "القفز المظلي - Sky Diving", time: "09:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Skydive+Plettenberg+Bay", sortOrder: 1, addedBy: "سليمان", latitude: -34.0880, longitude: 23.3280 },
-    { dayId: createdDays[8].id, name: "Zipline Adventure", nameAr: "زيبلاين - Zipline", time: "02:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Tsitsikamma+Zipline", sortOrder: 2, addedBy: "سليمان", latitude: -33.9500, longitude: 23.8500 },
+    { dayId: createdDays[8].id, name: "Sky Diving Plettenberg Bay", nameAr: "القفز المظلي - Sky Diving", time: "09:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Skydive+Plettenberg+Bay", sortOrder: 1, addedBy: "سليمان", latitude: -34.0880, longitude: 23.3280, bookingRequired: true },
+    { dayId: createdDays[8].id, name: "Zipline Adventure", nameAr: "زيبلاين - Zipline", time: "02:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Tsitsikamma+Zipline", sortOrder: 2, addedBy: "سليمان", latitude: -33.9500, longitude: 23.8500, bookingRequired: true },
     { dayId: createdDays[8].id, name: "Garden Route Scenic Drive", nameAr: "أجمل طريق في العالم - جاردن روت", time: "04:00 PM", duration: "2 ساعة", priority: "high", sortOrder: 3, addedBy: "إسراء", latitude: -33.9830, longitude: 22.5000 },
 
-    { dayId: createdDays[9].id, name: "Franschhoek Wine Tram", nameAr: "ترام فرانشوك - Franschhoek Wine Tram", time: "10:00 AM", duration: "5 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Franschhoek+Wine+Tram", sortOrder: 1, addedBy: "سليمان", latitude: -33.9130, longitude: 19.1170 },
+    { dayId: createdDays[9].id, name: "Franschhoek Wine Tram", nameAr: "ترام فرانشوك - Franschhoek Wine Tram", time: "10:00 AM", duration: "5 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Franschhoek+Wine+Tram", sortOrder: 1, addedBy: "سليمان", latitude: -33.9130, longitude: 19.1170, bookingRequired: true },
     { dayId: createdDays[9].id, name: "Canal Walk Shopping", nameAr: "التسوق في Canal Walk", time: "05:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Canal+Walk+Shopping+Centre", sortOrder: 2, addedBy: "إسراء", latitude: -33.8935, longitude: 18.5126 },
 
     { dayId: createdDays[10].id, name: "Old Biscuit Mill Market", nameAr: "Old Biscuit Mill - Neighbourgoods Market", time: "09:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Old+Biscuit+Mill+Woodstock", sortOrder: 1, addedBy: "إسراء", latitude: -33.9282, longitude: 18.4494 },
-    { dayId: createdDays[10].id, name: "Cableway Sunset Ride", nameAr: "Cableway Sunset Ride", time: "04:30 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034 },
+    { dayId: createdDays[10].id, name: "Cableway Sunset Ride", nameAr: "Cableway Sunset Ride", time: "04:30 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034, bookingRequired: true },
     { dayId: createdDays[10].id, name: "Long Street Cafes", nameAr: "كافيهات Long Street", time: "07:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Long+Street+Cape+Town", sortOrder: 3, addedBy: "إسراء", latitude: -33.9216, longitude: 18.4164 },
 
     { dayId: createdDays[11].id, name: "Greenmarket Square", nameAr: "ساحة Greenmarket Square", time: "10:00 AM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Greenmarket+Square+Cape+Town", sortOrder: 1, addedBy: "إسراء", latitude: -33.9217, longitude: 18.4191 },
@@ -126,7 +126,7 @@ export async function seedDatabase() {
   }
 
   const restaurantsData = [
-    { dayId: createdDays[0].id, name: "Gold Restaurant", nameAr: "مطعم Gold - تجربة أفريقية + عرض فلكلوري", type: "African Experience", typeAr: "تجربة أفريقية", mapUrl: "https://maps.google.com/?q=Gold+Restaurant+Cape+Town", sortOrder: 1 },
+    { dayId: createdDays[0].id, name: "Gold Restaurant", nameAr: "مطعم Gold - تجربة أفريقية + عرض فلكلوري", type: "African Experience", typeAr: "تجربة أفريقية", mapUrl: "https://maps.google.com/?q=Gold+Restaurant+Cape+Town", sortOrder: 1, bookingRequired: true },
     { dayId: createdDays[0].id, name: "Ocean Basket", nameAr: "أوشن باسكت - Waterfront", type: "Seafood", typeAr: "مأكولات بحرية", mapUrl: "https://maps.google.com/?q=Ocean+Basket+Waterfront+Cape+Town", sortOrder: 2 },
 
     { dayId: createdDays[1].id, name: "Jerry's Burger Bar", nameAr: "Jerry's Burger Bar - Heritage Square", type: "Burgers", typeAr: "برجر", mapUrl: "https://maps.google.com/?q=Jerry's+Burger+Bar+Cape+Town", sortOrder: 1 },
@@ -143,7 +143,7 @@ export async function seedDatabase() {
     { dayId: createdDays[5].id, name: "Salinas Beach Restaurant", nameAr: "مطعم Salinas Beach", type: "Beach Restaurant", typeAr: "مطعم شاطئي", mapUrl: "https://maps.google.com/?q=Salinas+Beach+Restaurant", sortOrder: 2 },
 
     { dayId: createdDays[6].id, name: "Enrico Restaurant", nameAr: "مطعم إنريكو - على البحر", type: "Mediterranean", typeAr: "متوسطي", mapUrl: "https://maps.google.com/?q=Enrico+Restaurant+Keurboomstrand", sortOrder: 1 },
-    { dayId: createdDays[6].id, name: "Zinzi Restaurant", nameAr: "مطعم Zinzi", type: "Fine Dining", typeAr: "مطعم فاخر", mapUrl: "https://maps.google.com/?q=Zinzi+Restaurant+Plettenberg+Bay", sortOrder: 2 },
+    { dayId: createdDays[6].id, name: "Zinzi Restaurant", nameAr: "مطعم Zinzi", type: "Fine Dining", typeAr: "مطعم فاخر", mapUrl: "https://maps.google.com/?q=Zinzi+Restaurant+Plettenberg+Bay", sortOrder: 2, bookingRequired: true },
 
     { dayId: createdDays[7].id, name: "Peppermill Restaurant", nameAr: "مطعم Peppermill", type: "International", typeAr: "عالمي", mapUrl: "https://maps.google.com/?q=Peppermill+Restaurant", sortOrder: 1 },
     { dayId: createdDays[7].id, name: "Ilali Restaurant", nameAr: "مطعم Ilali", type: "Local Cuisine", typeAr: "مطبخ محلي", mapUrl: "https://maps.google.com/?q=Ilali+Restaurant", sortOrder: 2 },
@@ -154,7 +154,7 @@ export async function seedDatabase() {
     { dayId: createdDays[10].id, name: "Moro Gelato", nameAr: "Moro Gelato - Long Street", type: "Dessert", typeAr: "حلويات", mapUrl: "https://maps.google.com/?q=Moro+Gelato+Long+Street+Cape+Town", sortOrder: 1 },
     { dayId: createdDays[10].id, name: "Trinity Premium Coffee", nameAr: "Trinity Premium Coffee", type: "Coffee", typeAr: "قهوة", mapUrl: "https://maps.google.com/?q=Trinity+Premium+Coffee+Cape+Town", sortOrder: 2 },
 
-    { dayId: createdDays[11].id, name: "The Pot Luck Club", nameAr: "The Pot Luck Club", type: "Tapas", typeAr: "تاباس", mapUrl: "https://maps.google.com/?q=The+Pot+Luck+Club+Cape+Town", sortOrder: 1 },
+    { dayId: createdDays[11].id, name: "The Pot Luck Club", nameAr: "The Pot Luck Club", type: "Tapas", typeAr: "تاباس", mapUrl: "https://maps.google.com/?q=The+Pot+Luck+Club+Cape+Town", sortOrder: 1, bookingRequired: true },
   ];
 
   for (const r of restaurantsData) {
