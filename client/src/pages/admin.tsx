@@ -229,6 +229,7 @@ function ItineraryTab() {
               <TableHead className="text-right w-16">اليوم</TableHead>
               <TableHead className="text-right">الاسم</TableHead>
               <TableHead className="text-right w-20">النوع</TableHead>
+              <TableHead className="text-right w-20">يحتاج حجز</TableHead>
               <TableHead className="text-right w-32">حالة الحجز</TableHead>
               <TableHead className="text-right w-20">الحالة</TableHead>
               <TableHead className="text-right w-24">إجراءات</TableHead>
@@ -252,6 +253,13 @@ function ItineraryTab() {
                     <Badge className={`text-[10px] ${type === "activity" ? "bg-teal-100 text-teal-700" : "bg-amber-100 text-amber-700"}`}>
                       {type === "activity" ? "فعالية" : "مطعم"}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    {item.bookingRequired ? (
+                      <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge>
+                    ) : (
+                      <span className="text-xs text-gray-400">لا</span>
+                    )}
                   </TableCell>
                   <TableCell>
                     <Select
