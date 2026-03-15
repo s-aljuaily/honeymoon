@@ -1,0 +1,1941 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 export default function SouthAfricaHoneymoonSite() \{\
+  const tripMeta = \{\
+    projectName: 'South Africa Honeymoon Journey',\
+    travelers: ['Sulaiman', 'Esraa'],\
+    destinationCountry: 'South Africa',\
+    tripStyle: ['Honeymoon', 'Luxury', 'Self-drive', 'Balanced', 'Scenic', 'Romantic'],\
+    startDate: '2026-04-17',\
+    endDate: '2026-05-03',\
+    primaryCities: ['Cape Town', 'Wilderness', 'Knysna', 'Hermanus', 'Garden Route'],\
+    transportMode: 'Rental Car',\
+    language: 'Arabic',\
+    heroTitleEN: 'Our First Journey Together',\
+    heroTitleAR: '\uc0\u1585 \u1581 \u1604 \u1577  \u1588 \u1607 \u1585  \u1575 \u1604 \u1593 \u1587 \u1604 ',\
+    coupleNamesAR: '\uc0\u1587 \u1604 \u1610 \u1605 \u1575 \u1606  & \u1573 \u1587 \u1585 \u1575 \u1569 ',\
+  \};\
+\
+  const flights = [\
+    \{\
+      id: 'flight-1',\
+      from: 'Riyadh',\
+      to: 'Doha',\
+      airline: 'Qatar Airways',\
+      departureDateTime: '2026-04-20 20:25',\
+      arrivalDateTime: '2026-04-20 21:50',\
+      airportFrom: 'King Khalid International Airport',\
+      airportTo: 'Hamad International Airport',\
+      status: 'Confirmed',\
+    \},\
+    \{\
+      id: 'flight-2',\
+      from: 'Doha',\
+      to: 'Cape Town',\
+      airline: 'Qatar Airways',\
+      departureDateTime: '2026-04-21 02:40',\
+      arrivalDateTime: '2026-04-21 11:30',\
+      airportFrom: 'Hamad International Airport',\
+      airportTo: 'Cape Town International Airport',\
+      status: 'Confirmed',\
+    \},\
+    \{\
+      id: 'flight-3',\
+      from: 'Cape Town',\
+      to: 'Doha',\
+      airline: 'Qatar Airways',\
+      departureDateTime: '2026-05-02 13:00',\
+      arrivalDateTime: '2026-05-02 23:35',\
+      airportFrom: 'Cape Town International Airport',\
+      airportTo: 'Hamad International Airport',\
+      status: 'Confirmed',\
+    \},\
+    \{\
+      id: 'flight-4',\
+      from: 'Doha',\
+      to: 'Riyadh',\
+      airline: 'Qatar Airways',\
+      departureDateTime: '2026-05-03 02:10',\
+      arrivalDateTime: '2026-05-03 03:40',\
+      airportFrom: 'Hamad International Airport',\
+      airportTo: 'King Khalid International Airport',\
+      status: 'Confirmed',\
+    \},\
+  ];\
+\
+  const hotels = [\
+    \{\
+      id: 'hotel-lions-eye',\
+      name: 'Living Hotel Lion\'92s Eye',\
+      region: 'Cape Town',\
+      area: 'Camps Bay',\
+      category: 'Hotel',\
+      stayStart: '2026-04-21',\
+      stayEnd: '2026-04-25',\
+      nights: 4,\
+      officialWebsite: 'https://lionseye.co.za/',\
+      bookingUrl: 'https://lionseye.co.za/book-a-room/',\
+      googleMaps: 'https://maps.google.com/?q=Living+Hotel+Lions+Eye+Camps+Bay',\
+      notes: '\uc0\u1573 \u1602 \u1575 \u1605 \u1577  \u1575 \u1601 \u1578 \u1578 \u1575 \u1581 \u1610 \u1577  \u1585 \u1575 \u1602 \u1610 \u1577  \u1576 \u1573 \u1591 \u1604 \u1575 \u1604 \u1577  \u1576 \u1581 \u1585 \u1610 \u1577  \u1601 \u1610  Camps Bay.',\
+      image:\
+        'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',\
+    \},\
+    \{\
+      id: 'hotel-botlierskop',\
+      name: 'Botlierskop Private Game Reserve',\
+      region: 'Garden Route',\
+      area: 'Near Mossel Bay / George Corridor',\
+      category: 'Safari Lodge',\
+      stayStart: '2026-04-25',\
+      stayEnd: '2026-04-26',\
+      nights: 1,\
+      officialWebsite: 'https://www.botlierskop.co.za/',\
+      bookingUrl: 'https://www.botlierskop.co.za/contact/',\
+      googleMaps: 'https://maps.google.com/?q=Botlierskop+Private+Game+Reserve',\
+      notes: '\uc0\u1604 \u1610 \u1604 \u1577  \u1587 \u1601 \u1575 \u1585 \u1610  \u1605 \u1587 \u1578 \u1607 \u1583 \u1601 \u1577  \u1604 \u1604 \u1594 \u1585 \u1608 \u1576  \u1608 \u1575 \u1604 \u1588 \u1585 \u1608 \u1602 \u1548  \u1608 \u1610 \u1601 \u1590 \u1604  \u1581 \u1580 \u1586 \u1607 \u1575  \u1605 \u1576 \u1603 \u1585 \u1611 \u1575 .',\
+      image:\
+        'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',\
+    \},\
+    \{\
+      id: 'hotel-views',\
+      name: 'Views Boutique Hotel & Spa',\
+      region: 'Garden Route',\
+      area: 'Wilderness',\
+      category: 'Hotel',\
+      stayStart: '2026-04-26',\
+      stayEnd: '2026-04-30',\
+      nights: 4,\
+      officialWebsite: 'https://www.viewshotel.co.za/',\
+      bookingUrl: 'https://www.viewshotel.co.za/contact-us/',\
+      googleMaps: 'https://maps.google.com/?q=Views+Boutique+Hotel+Wilderness',\
+      notes: '\uc0\u1601 \u1606 \u1583 \u1602  \u1576 \u1608 \u1578 \u1610 \u1603 \u1610  \u1601 \u1575 \u1582 \u1585  \u1576 \u1573 \u1591 \u1604 \u1575 \u1604 \u1575 \u1578  \u1576 \u1581 \u1585 \u1610 \u1577  \u1608 \u1587 \u1576 \u1575  \u1608 \u1591 \u1575 \u1576 \u1593  \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610  \u1607 \u1575 \u1583 \u1574 .',\
+      image:\
+        'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',\
+    \},\
+    \{\
+      id: 'hotel-rockefeller',\
+      name: 'The Rockefeller Hotel by Newmark',\
+      region: 'Cape Town',\
+      area: 'Foreshore / CBD',\
+      category: 'Hotel',\
+      stayStart: '2026-04-30',\
+      stayEnd: '2026-05-02',\
+      nights: 2,\
+      officialWebsite: 'https://newmarkhotels.com/accommodation/the-rockefeller-hotel',\
+      bookingUrl:\
+        'https://newmarkhotels.com/accommodation/the-rockefeller-hotel/rooms',\
+      googleMaps: 'https://maps.google.com/?q=The+Rockefeller+Hotel+Cape+Town',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1593 \u1605 \u1604 \u1610  \u1604 \u1582 \u1578 \u1575 \u1605  \u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577  \u1608 \u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1602 \u1576 \u1604  \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 .',\
+      image:\
+        'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80',\
+    \},\
+  ];\
+\
+  const activities = [\
+    \{\
+      id: 'activity-table-mountain',\
+      name: 'Table Mountain Cableway',\
+      city: 'Cape Town',\
+      category: 'Nature',\
+      subcategory: 'Mountain / Cableway',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://www.tablemountain.net/',\
+      bookingUrl: 'https://www.webtickets.co.za/v2/event.aspx?itemid=681080',\
+      googleMaps: 'https://maps.google.com/?q=Table+Mountain+Aerial+Cableway',\
+      duration: '2-3 hours',\
+      notes: '\uc0\u1575 \u1604 \u1578 \u1580 \u1585 \u1576 \u1577  \u1575 \u1604 \u1605 \u1602 \u1578 \u1585 \u1581 \u1577  \u1576 \u1575 \u1604 \u1578 \u1604 \u1601 \u1585 \u1610 \u1603  \u1601 \u1602 \u1591 \u1548  \u1608 \u1604 \u1610 \u1587  \u1576 \u1575 \u1604 \u1605 \u1588 \u1610  \u1575 \u1604 \u1580 \u1576 \u1604 \u1610 .',\
+    \},\
+    \{\
+      id: 'activity-kirstenbosch',\
+      name: 'Kirstenbosch National Botanical Garden',\
+      city: 'Cape Town',\
+      category: 'Nature',\
+      subcategory: 'Botanical Garden',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning / Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.sanbi.org/gardens/kirstenbosch/',\
+      bookingUrl:\
+        'https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/',\
+      googleMaps: 'https://maps.google.com/?q=Kirstenbosch+National+Botanical+Garden',\
+      duration: '1.5-2.5 hours',\
+      notes: '\uc0\u1605 \u1579 \u1575 \u1604 \u1610  \u1605 \u1593  \u1610 \u1608 \u1605  \u1580 \u1576 \u1604  \u1575 \u1604 \u1591 \u1575 \u1608 \u1604 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-waterfront',\
+      name: 'V&A Waterfront',\
+      city: 'Cape Town',\
+      category: 'Walk',\
+      subcategory: 'Waterfront District',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon / Evening',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.waterfront.co.za/',\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=V%26A+Waterfront+Cape+Town',\
+      duration: 'Flexible',\
+      notes: '\uc0\u1605 \u1606 \u1591 \u1602 \u1577  \u1602 \u1608 \u1610 \u1577  \u1604 \u1604 \u1605 \u1588 \u1610  \u1608 \u1575 \u1604 \u1605 \u1591 \u1575 \u1593 \u1605  \u1608 \u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1608 \u1575 \u1604 \u1575 \u1606 \u1591 \u1604 \u1575 \u1602  \u1604 \u1604 \u1607 \u1604 \u1610 \u1603 \u1608 \u1576 \u1578 \u1585 .',\
+    \},\
+    \{\
+      id: 'activity-helicopter',\
+      name: 'Cape Town Helicopter Experience',\
+      city: 'Cape Town',\
+      category: 'Activity',\
+      subcategory: 'Helicopter Tour',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Late Morning / Midday',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://www.capetownhelicopters.co.za/',\
+      bookingUrl: 'https://www.capetownhelicopters.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Cape+Town+Helicopters',\
+      duration: '15-30 minutes + check-in',\
+      notes: '\uc0\u1573 \u1590 \u1575 \u1601 \u1577  \u1601 \u1575 \u1582 \u1585 \u1577  \u1604 \u1585 \u1572 \u1610 \u1577  \u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577  \u1605 \u1606  \u1575 \u1604 \u1571 \u1593 \u1604 \u1609 .',\
+    \},\
+    \{\
+      id: 'activity-sea-point',\
+      name: 'Sea Point Promenade',\
+      city: 'Cape Town',\
+      category: 'Walk',\
+      subcategory: 'Promenade',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Sunset / Evening',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Sea+Point+Promenade',\
+      duration: '45-90 minutes',\
+      notes: '\uc0\u1605 \u1605 \u1578 \u1575 \u1586  \u1604 \u1606 \u1607 \u1575 \u1610 \u1577  \u1610 \u1608 \u1605  \u1582 \u1601 \u1610 \u1601 \u1577  \u1608 \u1607 \u1575 \u1583 \u1574 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-boulders',\
+      name: 'Boulders Beach Penguin Colony',\
+      city: 'Cape Town',\
+      category: 'Nature',\
+      subcategory: 'Beach / Wildlife',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite:\
+        'https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony',\
+      bookingUrl: 'https://www.sanparks.org/tickets/tickets.php',\
+      googleMaps: 'https://maps.google.com/?q=Boulders+Beach+Penguin+Colony',\
+      duration: '1-1.5 hours',\
+      notes: '\uc0\u1575 \u1604 \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1608 \u1589 \u1608 \u1604  \u1605 \u1576 \u1603 \u1585 \u1611 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-cape-point',\
+      name: 'Cape Point',\
+      city: 'Cape Town',\
+      category: 'Nature',\
+      subcategory: 'Coastal Landmark',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Late Morning',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://capepoint.co.za/',\
+      bookingUrl: 'https://www.sanparks.org/tickets/tickets.php',\
+      googleMaps: 'https://maps.google.com/?q=Cape+Point',\
+      duration: '2-3 hours',\
+      notes: '\uc0\u1610 \u1606 \u1575 \u1587 \u1576  \u1606 \u1601 \u1587  \u1610 \u1608 \u1605  \u1575 \u1604 \u1576 \u1591 \u1575 \u1585 \u1610 \u1602 .',\
+    \},\
+    \{\
+      id: 'activity-chapmans',\
+      name: 'Chapman\'92s Peak Drive',\
+      city: 'Cape Town',\
+      category: 'Walk',\
+      subcategory: 'Scenic Drive',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon / Sunset',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.chapmanspeakdrive.co.za/',\
+      bookingUrl: 'https://www.chapmanspeakdrive.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Chapmans+Peak+Drive',\
+      duration: '30-60 minutes with stops',\
+      notes: '\uc0\u1591 \u1585 \u1610 \u1602  \u1585 \u1587 \u1608 \u1605  \u1608 \u1573 \u1591 \u1604 \u1575 \u1604 \u1575 \u1578 \u1607  \u1580 \u1605 \u1610 \u1604 \u1577  \u1580 \u1583 \u1611 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-atlantis',\
+      name: 'Atlantis Dunes Quad Biking',\
+      city: 'Cape Town',\
+      category: 'Activity',\
+      subcategory: 'Adventure / Dunes',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Afternoon',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://atlantisdunes.com/',\
+      bookingUrl: 'https://atlantisdunes.com/',\
+      googleMaps: 'https://maps.google.com/?q=Atlantis+Dunes',\
+      duration: '1-2 hours',\
+      notes: '\uc0\u1605 \u1594 \u1575 \u1605 \u1585 \u1577  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1577  \u1578 \u1593 \u1578 \u1605 \u1583  \u1593 \u1604 \u1609  \u1575 \u1604 \u1606 \u1588 \u1575 \u1591  \u1608 \u1575 \u1604 \u1591 \u1575 \u1602 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-toboggan',\
+      name: 'Cool Runnings Toboggan Park',\
+      city: 'Cape Town',\
+      category: 'Activity',\
+      subcategory: 'Alpine Coaster',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.coolrunnings.capetown/',\
+      bookingUrl: 'https://www.coolrunnings.capetown/',\
+      googleMaps: 'https://maps.google.com/?q=Cool+Runnings+Toboggan+Park',\
+      duration: '45-90 minutes',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1571 \u1582 \u1601  \u1605 \u1606  \u1575 \u1604 \u1583 \u1576 \u1575 \u1576 \u1575 \u1578  \u1573 \u1584 \u1575  \u1603 \u1575 \u1606  \u1575 \u1604 \u1610 \u1608 \u1605  \u1591 \u1608 \u1610 \u1604 \u1611 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-safari',\
+      name: 'Botlierskop Safari Game Drives',\
+      city: 'Garden Route',\
+      category: 'Activity',\
+      subcategory: 'Safari',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Sunrise / Sunset',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.botlierskop.co.za/',\
+      bookingUrl: 'https://www.botlierskop.co.za/day-visitors/',\
+      googleMaps: 'https://maps.google.com/?q=Botlierskop+Private+Game+Reserve',\
+      duration: '2-3 hours',\
+      notes: '\uc0\u1575 \u1604 \u1607 \u1583 \u1601  \u1607 \u1608  \u1580 \u1605 \u1593  \u1578 \u1580 \u1585 \u1576 \u1577  \u1575 \u1604 \u1594 \u1585 \u1608 \u1576  \u1608 \u1575 \u1604 \u1588 \u1585 \u1608 \u1602 .',\
+    \},\
+    \{\
+      id: 'activity-dolphin-point',\
+      name: 'Dolphin Point Lookout',\
+      city: 'Wilderness',\
+      category: 'Nature',\
+      subcategory: 'Viewpoint',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Daytime',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Dolphin+Point+Wilderness',\
+      duration: '15-30 minutes',\
+      notes: '\uc0\u1578 \u1608 \u1602 \u1601  \u1580 \u1605 \u1610 \u1604  \u1571 \u1579 \u1606 \u1575 \u1569  \u1575 \u1604 \u1591 \u1585 \u1610 \u1602  \u1604 \u1604 \u1601 \u1606 \u1583 \u1602 .',\
+    \},\
+    \{\
+      id: 'activity-wild-oats',\
+      name: "Wild Oats Community Farmers' Market",\
+      city: 'Sedgefield',\
+      category: 'Shopping',\
+      subcategory: 'Farmers Market',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Saturday Morning',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.wildoatsmarket.co.za/',\
+      bookingUrl: 'https://www.wildoatsmarket.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Wild+Oats+Community+Farmers+Market',\
+      duration: '1-2 hours',\
+      notes: '\uc0\u1581 \u1587 \u1575 \u1587  \u1580 \u1583 \u1611 \u1575  \u1604 \u1604 \u1610 \u1608 \u1605  \u1608 \u1575 \u1604 \u1608 \u1602 \u1578 .',\
+    \},\
+    \{\
+      id: 'activity-knysna-lagoon',\
+      name: 'Knysna Lagoon Cruise',\
+      city: 'Knysna',\
+      category: 'Activity',\
+      subcategory: 'Boat',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: true,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Knysna+Lagoon',\
+      duration: '1-1.5 hours',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  Plan A \u1604 \u1610 \u1608 \u1605  \u1603 \u1606 \u1610 \u1587 \u1606 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-knysna-heads',\
+      name: 'Knysna Heads',\
+      city: 'Knysna',\
+      category: 'Nature',\
+      subcategory: 'Viewpoint',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Late Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Knysna+Heads',\
+      duration: '30-60 minutes',\
+      notes: '\uc0\u1605 \u1581 \u1591 \u1577  \u1573 \u1591 \u1604 \u1575 \u1604 \u1577  \u1605 \u1605 \u1578 \u1575 \u1586 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-monkeyland',\
+      name: 'Monkeyland Primate Sanctuary',\
+      city: 'Plettenberg Bay',\
+      category: 'Activity',\
+      subcategory: 'Wildlife Sanctuary',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Morning',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.monkeyland.co.za/',\
+      bookingUrl: 'https://www.monkeyland.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Monkeyland+Plettenberg+Bay',\
+      duration: '1-1.5 hours',\
+      notes: '\uc0\u1610 \u1578 \u1603 \u1575 \u1605 \u1604  \u1605 \u1593  Birds of Eden.',\
+    \},\
+    \{\
+      id: 'activity-birds-of-eden',\
+      name: 'Birds of Eden',\
+      city: 'Plettenberg Bay',\
+      category: 'Activity',\
+      subcategory: 'Bird Sanctuary',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Morning / Midday',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.birdsofeden.co.za/',\
+      bookingUrl: 'https://www.birdsofeden.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Birds+of+Eden',\
+      duration: '1-1.5 hours',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1604 \u1591 \u1610 \u1601  \u1590 \u1605 \u1606  \u1610 \u1608 \u1605  \u1575 \u1604 \u1605 \u1594 \u1575 \u1605 \u1585 \u1575 \u1578 .',\
+    \},\
+    \{\
+      id: 'activity-bungy',\
+      name: 'Bloukrans Bungy',\
+      city: 'Tsitsikamma / Plettenberg Corridor',\
+      category: 'Activity',\
+      subcategory: 'Adventure',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Afternoon',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://www.faceadrenalin.com/',\
+      bookingUrl: 'https://www.faceadrenalin.com/',\
+      googleMaps: 'https://maps.google.com/?q=Bloukrans+Bridge+Bungy',\
+      duration: '1-2 hours',\
+      notes: '\uc0\u1606 \u1588 \u1575 \u1591  \u1571 \u1583 \u1585 \u1610 \u1606 \u1575 \u1604 \u1610 \u1606  \u1593 \u1575 \u1604 \u1610  \u1608 \u1610 \u1576 \u1602 \u1609  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1611 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-zipline',\
+      name: 'Zipline / Canopy Experience',\
+      city: 'Tsitsikamma',\
+      category: 'Activity',\
+      subcategory: 'Zipline',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Afternoon',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://www.canopytour.co.za/',\
+      bookingUrl: 'https://www.canopytour.co.za/book-now/',\
+      googleMaps: 'https://maps.google.com/?q=Tsitsikamma+Canopy+Tour',\
+      duration: '2-2.5 hours',\
+      notes: '\uc0\u1576 \u1583 \u1610 \u1604  \u1571 \u1582 \u1601  \u1605 \u1606  \u1575 \u1604 \u1576 \u1575 \u1606 \u1580 \u1610 .',\
+    \},\
+    \{\
+      id: 'activity-tsitsikamma',\
+      name: 'Tsitsikamma National Park',\
+      city: 'Tsitsikamma',\
+      category: 'Nature',\
+      subcategory: 'National Park',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Daytime',\
+      bookingRequired: true,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.sanparks.org/',\
+      bookingUrl: 'https://www.sanparks.org/',\
+      googleMaps: 'https://maps.google.com/?q=Tsitsikamma+National+Park',\
+      duration: '2-4 hours',\
+      notes: '\uc0\u1605 \u1585 \u1587 \u1575 \u1577  \u1576 \u1589 \u1585 \u1610 \u1577  \u1580 \u1605 \u1610 \u1604 \u1577  \u1604 \u1610 \u1608 \u1605  \u1575 \u1604 \u1605 \u1594 \u1575 \u1605 \u1585 \u1575 \u1578 .',\
+    \},\
+    \{\
+      id: 'activity-kayak',\
+      name: 'Wilderness Kayaking',\
+      city: 'Wilderness',\
+      category: 'Activity',\
+      subcategory: 'Kayaking',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning',\
+      bookingRequired: false,\
+      weatherSensitive: true,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Wilderness+Kayaking',\
+      duration: '1-2 hours',\
+      notes: '\uc0\u1605 \u1606 \u1575 \u1587 \u1576  \u1580 \u1583 \u1611 \u1575  \u1604 \u1610 \u1608 \u1605  \u1575 \u1604 \u1585 \u1575 \u1581 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-hermanus-cliff',\
+      name: 'Hermanus Cliff Walk',\
+      city: 'Hermanus',\
+      category: 'Walk',\
+      subcategory: 'Scenic Walk',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Hermanus+Cliff+Path',\
+      duration: '45-90 minutes',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610  \u1605 \u1605 \u1578 \u1575 \u1586  \u1601 \u1610  \u1610 \u1608 \u1605  \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-hermanus-boat',\
+      name: 'Hermanus Boat Tour',\
+      city: 'Hermanus',\
+      category: 'Activity',\
+      subcategory: 'Boat',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Afternoon',\
+      bookingRequired: true,\
+      weatherSensitive: true,\
+      officialWebsite: 'https://hermanuswhalewatchers.co.za/',\
+      bookingUrl: 'https://hermanuswhalewatchers.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Hermanus+Boat+Tour',\
+      duration: '1.5-2 hours',\
+      notes: '\uc0\u1571 \u1576 \u1585 \u1610 \u1604  \u1582 \u1575 \u1585 \u1580  \u1584 \u1585 \u1608 \u1577  \u1605 \u1608 \u1587 \u1605  \u1575 \u1604 \u1581 \u1610 \u1578 \u1575 \u1606 \u1548  \u1604 \u1584 \u1575  \u1610 \u1576 \u1602 \u1609  \u1582 \u1610 \u1575 \u1585 \u1611 \u1575  \u1576 \u1589 \u1585 \u1610 \u1611 \u1575  \u1571 \u1603 \u1579 \u1585  \u1605 \u1606  \u1603 \u1608 \u1606 \u1607  \u1605 \u1590 \u1605 \u1608 \u1606 \u1611 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-canal-walk',\
+      name: 'Canal Walk Shopping Centre',\
+      city: 'Cape Town',\
+      category: 'Shopping',\
+      subcategory: 'Mall',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Morning / Afternoon',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://canalwalk.co.za/',\
+      bookingUrl: 'https://canalwalk.co.za/shops',\
+      googleMaps: 'https://maps.google.com/?q=Canal+Walk+Shopping+Centre',\
+      duration: '2-4 hours',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1602 \u1608 \u1610  \u1604 \u1604 \u1578 \u1587 \u1608 \u1602  \u1602 \u1576 \u1604  \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 .',\
+    \},\
+    \{\
+      id: 'activity-greenmarket',\
+      name: 'Greenmarket Square',\
+      city: 'Cape Town',\
+      category: 'Shopping',\
+      subcategory: 'Market',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Morning / Midday',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Greenmarket+Square',\
+      duration: '45-90 minutes',\
+      notes: '\uc0\u1587 \u1608 \u1602  \u1578 \u1602 \u1604 \u1610 \u1583 \u1610  \u1604 \u1604 \u1607 \u1583 \u1575 \u1610 \u1575 .',\
+    \},\
+    \{\
+      id: 'activity-old-biscuit',\
+      name: 'The Old Biscuit Mill',\
+      city: 'Cape Town',\
+      category: 'Shopping',\
+      subcategory: 'Market / Food / Design',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning / Lunch',\
+      bookingRequired: false,\
+      weatherSensitive: false,\
+      officialWebsite: 'https://www.theoldbiscuitmill.co.za/',\
+      bookingUrl: 'https://www.theoldbiscuitmill.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=The+Old+Biscuit+Mill',\
+      duration: '1-2 hours',\
+      notes: '\uc0\u1587 \u1608 \u1602  \u1571 \u1606 \u1610 \u1602  \u1608 \u1605 \u1606 \u1575 \u1587 \u1576  \u1604 \u1604 \u1582 \u1578 \u1575 \u1605 .',\
+    \},\
+  ];\
+\
+  const restaurants = [\
+    \{\
+      id: 'restaurant-gold',\
+      name: 'Gold Restaurant',\
+      city: 'Cape Town',\
+      area: 'Near Waterfront',\
+      category: 'Restaurant',\
+      subcategory: 'African Dining Experience',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Dinner',\
+      bookingRequired: true,\
+      officialWebsite: 'https://goldrestaurant.co.za/',\
+      bookingUrl: 'https://goldrestaurant.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Gold+Restaurant+Cape+Town',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1593 \u1588 \u1575 \u1569  \u1605 \u1605 \u1610 \u1586  \u1576 \u1591 \u1575 \u1576 \u1593  \u1578 \u1580 \u1585 \u1576 \u1577 .',\
+    \},\
+    \{\
+      id: 'restaurant-ocean-basket',\
+      name: 'Ocean Basket V&A Waterfront',\
+      city: 'Cape Town',\
+      area: 'Waterfront',\
+      category: 'Restaurant',\
+      subcategory: 'Seafood',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Lunch / Dinner',\
+      bookingRequired: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Ocean+Basket+V%26A+Waterfront',\
+      notes: '\uc0\u1587 \u1610  \u1601 \u1608 \u1583  \u1593 \u1605 \u1604 \u1610  \u1608 \u1605 \u1585 \u1610 \u1581 .',\
+    \},\
+    \{\
+      id: 'restaurant-coco-safar',\
+      name: 'Coco Safar Sea Point',\
+      city: 'Cape Town',\
+      area: 'Sea Point',\
+      category: 'Cafe',\
+      subcategory: 'Coffee / Breakfast',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Breakfast / Coffee',\
+      bookingRequired: false,\
+      officialWebsite: 'https://www.cocosafar.com/',\
+      bookingUrl: 'https://www.cocosafar.com/',\
+      googleMaps: 'https://maps.google.com/?q=Coco+Safar+Sea+Point',\
+      notes: '\uc0\u1603 \u1608 \u1601 \u1610  \u1601 \u1575 \u1582 \u1585  \u1604 \u1591 \u1610 \u1601 .',\
+    \},\
+    \{\
+      id: 'restaurant-bootlegger',\
+      name: 'Bootlegger Coffee Company',\
+      city: 'Cape Town',\
+      area: 'Various',\
+      category: 'Cafe',\
+      subcategory: 'Coffee / Breakfast',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Breakfast / Coffee',\
+      bookingRequired: false,\
+      officialWebsite: 'https://bootlegger.co.za/',\
+      bookingUrl: 'https://bootlegger.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Bootlegger+Coffee+Company+Cape+Town',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1579 \u1575 \u1576 \u1578  \u1608 \u1587 \u1607 \u1604 .',\
+    \},\
+    \{\
+      id: 'restaurant-colcacchio',\
+      name: "Col'Cacchio V&A Waterfront",\
+      city: 'Cape Town',\
+      area: 'Waterfront',\
+      category: 'Restaurant',\
+      subcategory: 'Italian / Halaal Friendly',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Lunch / Dinner',\
+      bookingRequired: false,\
+      officialWebsite: 'https://colcacchio.co.za/',\
+      bookingUrl: 'https://colcacchio.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Col%27Cacchio+V%26A+Waterfront',\
+      notes: '\uc0\u1573 \u1610 \u1591 \u1575 \u1604 \u1610  \u1605 \u1606 \u1575 \u1587 \u1576  \u1608 \u1576 \u1587 \u1610 \u1591 .',\
+    \},\
+    \{\
+      id: 'restaurant-salinas',\
+      name: 'Salinas Beach Restaurant',\
+      city: 'Wilderness',\
+      area: 'Beachfront',\
+      category: 'Restaurant',\
+      subcategory: 'Beachfront Dining',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Lunch / Dinner',\
+      bookingRequired: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Salinas+Beach+Restaurant+Wilderness',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1580 \u1605 \u1610 \u1604  \u1593 \u1604 \u1609  \u1575 \u1604 \u1576 \u1581 \u1585 .',\
+    \},\
+    \{\
+      id: 'restaurant-views',\
+      name: 'Views Restaurant',\
+      city: 'Wilderness',\
+      area: 'Views Boutique Hotel',\
+      category: 'Restaurant',\
+      subcategory: 'Hotel Dining',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Breakfast / Dinner',\
+      bookingRequired: false,\
+      officialWebsite: 'https://www.viewshotel.co.za/dining/',\
+      bookingUrl: 'https://www.viewshotel.co.za/dining/',\
+      googleMaps: 'https://maps.google.com/?q=Views+Restaurant+Wilderness',\
+      notes: '\uc0\u1581 \u1604  \u1605 \u1605 \u1578 \u1575 \u1586  \u1583 \u1575 \u1582 \u1604  \u1575 \u1604 \u1601 \u1606 \u1583 \u1602 .',\
+    \},\
+    \{\
+      id: 'restaurant-bientangs',\
+      name: "Bientang's Cave Restaurant",\
+      city: 'Hermanus',\
+      area: 'Waterfront',\
+      category: 'Restaurant',\
+      subcategory: 'Oceanfront Dining',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Lunch',\
+      bookingRequired: false,\
+      officialWebsite: 'https://bientangscave.com/',\
+      bookingUrl: 'https://bientangscave.com/',\
+      googleMaps: 'https://maps.google.com/?q=Bientang%27s+Cave+Restaurant',\
+      notes: '\uc0\u1605 \u1585 \u1588 \u1581  \u1602 \u1608 \u1610  \u1604 \u1594 \u1583 \u1575 \u1569  \u1610 \u1608 \u1605  \u1575 \u1604 \u1585 \u1580 \u1593 \u1577 .',\
+    \},\
+  ];\
+\
+  const marketsAndShopping = [\
+    \{\
+      id: 'market-canalwalk',\
+      name: 'Canal Walk',\
+      city: 'Cape Town',\
+      category: 'Shopping',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Daytime',\
+      bookingRequired: false,\
+      officialWebsite: 'https://canalwalk.co.za/',\
+      bookingUrl: 'https://canalwalk.co.za/mall-map',\
+      googleMaps: 'https://maps.google.com/?q=Canal+Walk+Shopping+Centre',\
+      goodFor: ['Gifts', 'Fashion', 'Shopping'],\
+      notes: '\uc0\u1605 \u1608 \u1604  \u1583 \u1575 \u1582 \u1604 \u1610  \u1603 \u1576 \u1610 \u1585  \u1608 \u1593 \u1605 \u1604 \u1610 .',\
+    \},\
+    \{\
+      id: 'market-greenmarket',\
+      name: 'Greenmarket Square',\
+      city: 'Cape Town',\
+      category: 'Market',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Morning',\
+      bookingRequired: false,\
+      officialWebsite: null,\
+      bookingUrl: null,\
+      googleMaps: 'https://maps.google.com/?q=Greenmarket+Square',\
+      goodFor: ['Souvenirs', 'Street Market'],\
+      notes: '\uc0\u1587 \u1608 \u1602  \u1578 \u1602 \u1604 \u1610 \u1583 \u1610  \u1578 \u1575 \u1585 \u1610 \u1582 \u1610 .',\
+    \},\
+    \{\
+      id: 'market-oldbiscuit',\
+      name: 'Old Biscuit Mill',\
+      city: 'Cape Town',\
+      category: 'Market',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Morning / Lunch',\
+      bookingRequired: false,\
+      officialWebsite: 'https://www.theoldbiscuitmill.co.za/',\
+      bookingUrl: 'https://www.theoldbiscuitmill.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=The+Old+Biscuit+Mill',\
+      goodFor: ['Design', 'Food', 'Creative Shopping'],\
+      notes: '\uc0\u1571 \u1606 \u1587 \u1576  \u1587 \u1608 \u1602  \u1571 \u1606 \u1610 \u1602  \u1604 \u1604 \u1582 \u1578 \u1575 \u1605 .',\
+    \},\
+    \{\
+      id: 'market-mojo',\
+      name: 'Mojo Market',\
+      city: 'Cape Town',\
+      category: 'Food Market',\
+      honeymoonFit: 'Maybe',\
+      bestTime: 'Evening',\
+      bookingRequired: false,\
+      officialWebsite: 'https://mojomarket.co.za/',\
+      bookingUrl: 'https://mojomarket.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Mojo+Market+Sea+Point',\
+      goodFor: ['Casual Dining', 'Night Feel'],\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1575 \u1581 \u1578 \u1610 \u1575 \u1591 \u1610  \u1605 \u1587 \u1575 \u1574 \u1610  \u1604 \u1591 \u1610 \u1601 .',\
+    \},\
+    \{\
+      id: 'market-watershed',\
+      name: 'Watershed',\
+      city: 'Cape Town',\
+      category: 'Shopping',\
+      honeymoonFit: 'Yes',\
+      bestTime: 'Afternoon',\
+      bookingRequired: false,\
+      officialWebsite: 'https://www.waterfront.co.za/shop/watershed/',\
+      bookingUrl: 'https://www.waterfront.co.za/shop/watershed/',\
+      googleMaps: 'https://maps.google.com/?q=Watershed+V%26A+Waterfront',\
+      goodFor: ['Design Gifts', 'Local Brands'],\
+      notes: '\uc0\u1607 \u1583 \u1575 \u1610 \u1575  \u1608 \u1578 \u1589 \u1605 \u1610 \u1605  \u1605 \u1581 \u1604 \u1610  \u1576 \u1580 \u1608 \u1583 \u1577  \u1571 \u1593 \u1604 \u1609 .',\
+    \},\
+  ];\
+\
+  const backupPlaces = [\
+    \{\
+      id: 'backup-hotel-marly',\
+      name: 'The Marly Boutique Hotel & Spa',\
+      city: 'Cape Town',\
+      area: 'Camps Bay',\
+      category: 'Hotel',\
+      subcategory: 'Luxury Boutique Hotel',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: 'https://www.themarly.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=The+Marly+Boutique+Hotel',\
+      replacementFor: 'hotel-lions-eye',\
+      whyItMayBeBetter: '\uc0\u1608 \u1575 \u1580 \u1607 \u1577  \u1576 \u1581 \u1585 \u1610 \u1577  \u1571 \u1603 \u1579 \u1585  \u1605 \u1576 \u1575 \u1588 \u1585 \u1577  \u1608 \u1591 \u1575 \u1576 \u1593  \u1601 \u1575 \u1582 \u1585  \u1605 \u1593 \u1585 \u1608 \u1601 .',\
+      notes: '\uc0\u1576 \u1583 \u1610 \u1604  \u1585 \u1575 \u1602 \u1613  \u1604 \u1575 \u1601 \u1578 \u1578 \u1575 \u1581 \u1610 \u1577  \u1603 \u1610 \u1576  \u1578 \u1575 \u1608 \u1606 .',\
+    \},\
+    \{\
+      id: 'backup-hotel-tablebay',\
+      name: 'The Table Bay Hotel',\
+      city: 'Cape Town',\
+      area: 'V&A Waterfront',\
+      category: 'Hotel',\
+      subcategory: 'Luxury Hotel',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: null,\
+      googleMaps: 'https://maps.google.com/?q=The+Table+Bay+Hotel',\
+      replacementFor: 'hotel-rockefeller',\
+      whyItMayBeBetter: '\uc0\u1605 \u1608 \u1602 \u1593  \u1571 \u1602 \u1608 \u1609  \u1593 \u1604 \u1609  \u1575 \u1604 \u1608 \u1608 \u1578 \u1585 \u1601 \u1585 \u1608 \u1606 \u1578  \u1604 \u1604 \u1610 \u1575 \u1604 \u1610  \u1575 \u1604 \u1571 \u1582 \u1610 \u1585 \u1577 .',\
+      notes: '\uc0\u1576 \u1583 \u1610 \u1604  \u1606 \u1607 \u1575 \u1574 \u1610  \u1571 \u1601 \u1582 \u1605 .',\
+    \},\
+    \{\
+      id: 'backup-hotel-radissonblu',\
+      name: 'Radisson Blu Hotel Waterfront',\
+      city: 'Cape Town',\
+      area: 'Waterfront',\
+      category: 'Hotel',\
+      subcategory: 'Luxury Hotel',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: null,\
+      googleMaps: 'https://maps.google.com/?q=Radisson+Blu+Hotel+Waterfront+Cape+Town',\
+      replacementFor: 'hotel-rockefeller',\
+      whyItMayBeBetter: '\uc0\u1608 \u1575 \u1580 \u1607 \u1577  \u1576 \u1581 \u1585 \u1610 \u1577  \u1608 \u1573 \u1581 \u1587 \u1575 \u1587  \u1601 \u1575 \u1582 \u1585  \u1571 \u1608 \u1590 \u1581 .',\
+      notes: '\uc0\u1576 \u1583 \u1610 \u1604  \u1602 \u1608 \u1610  \u1605 \u1608 \u1589 \u1609  \u1576 \u1607 .',\
+    \},\
+    \{\
+      id: 'backup-hotel-tsala',\
+      name: 'Tsala Treetop Lodge',\
+      city: 'Plettenberg Bay',\
+      area: 'Garden Route',\
+      category: 'Hotel',\
+      subcategory: 'Luxury Lodge',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: null,\
+      googleMaps: 'https://maps.google.com/?q=Tsala+Treetop+Lodge',\
+      replacementFor: null,\
+      whyItMayBeBetter: '\uc0\u1604 \u1610 \u1604 \u1577  \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 \u1577  \u1575 \u1587 \u1578 \u1579 \u1606 \u1575 \u1574 \u1610 \u1577  \u1573 \u1606  \u1578 \u1605  \u1578 \u1593 \u1583 \u1610 \u1604  \u1575 \u1604 \u1605 \u1587 \u1575 \u1585 .',\
+      notes: '\uc0\u1582 \u1610 \u1575 \u1585  \u1587 \u1576 \u1604 \u1575 \u1588  \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 .',\
+    \},\
+    \{\
+      id: 'backup-activity-gold-restaurant',\
+      name: 'Gold Restaurant',\
+      city: 'Cape Town',\
+      area: 'City / Waterfront',\
+      category: 'Restaurant',\
+      subcategory: 'Experience Dining',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: 'https://goldrestaurant.co.za/',\
+      googleMaps: 'https://maps.google.com/?q=Gold+Restaurant+Cape+Town',\
+      replacementFor: null,\
+      whyItMayBeBetter: '\uc0\u1605 \u1579 \u1575 \u1604 \u1610  \u1603 \u1604 \u1610 \u1604 \u1577  \u1593 \u1588 \u1575 \u1569  \u1605 \u1605 \u1610 \u1586 \u1577 .',\
+      notes: '\uc0\u1610 \u1579 \u1576 \u1578  \u1603 \u1582 \u1610 \u1575 \u1585  \u1604 \u1610 \u1604 \u1577  \u1601 \u1575 \u1582 \u1585 \u1577 .',\
+    \},\
+    \{\
+      id: 'backup-market-watershed',\
+      name: 'Watershed',\
+      city: 'Cape Town',\
+      area: 'Waterfront',\
+      category: 'Shopping',\
+      subcategory: 'Design Market',\
+      honeymoonFit: 'Yes',\
+      officialWebsite: 'https://www.waterfront.co.za/shop/watershed/',\
+      googleMaps: 'https://maps.google.com/?q=Watershed+V%26A+Waterfront',\
+      replacementFor: 'market-greenmarket',\
+      whyItMayBeBetter: '\uc0\u1578 \u1587 \u1608 \u1602  \u1607 \u1583 \u1575 \u1610 \u1575  \u1571 \u1585 \u1602 \u1609  \u1608 \u1571 \u1603 \u1579 \u1585  \u1578 \u1606 \u1592 \u1610 \u1605 \u1611 \u1575 .',\
+      notes: '\uc0\u1576 \u1583 \u1610 \u1604  \u1605 \u1605 \u1578 \u1575 \u1586  \u1604 \u1570 \u1582 \u1585  \u1610 \u1608 \u1605 .',\
+    \},\
+  ];\
+\
+  const alternativeRules = [\
+    \{\
+      ifPlace: 'activity-table-mountain',\
+      ifBlockedBy: ['wind', 'cloud', 'closure'],\
+      suggest: ['activity-waterfront', 'activity-kirstenbosch', 'activity-sea-point'],\
+      reason: '\uc0\u1576 \u1583 \u1575 \u1574 \u1604  \u1605 \u1606 \u1582 \u1601 \u1590 \u1577  \u1575 \u1604 \u1575 \u1585 \u1578 \u1601 \u1575 \u1593  \u1608 \u1571 \u1587 \u1607 \u1604  \u1601 \u1610  \u1606 \u1601 \u1587  \u1575 \u1604 \u1610 \u1608 \u1605  \u1573 \u1584 \u1575  \u1603 \u1575 \u1606  \u1575 \u1604 \u1580 \u1576 \u1604  \u1605 \u1594 \u1604 \u1602 \u1611 \u1575  \u1571 \u1608  \u1575 \u1604 \u1580 \u1608  \u1594 \u1610 \u1585  \u1605 \u1606 \u1575 \u1587 \u1576 .',\
+    \},\
+    \{\
+      ifPlace: 'activity-hermanus-boat',\
+      ifBlockedBy: ['season', 'weather', 'no availability'],\
+      suggest: ['activity-hermanus-cliff', 'activity-canal-walk'],\
+      reason: '\uc0\u1575 \u1604 \u1602 \u1575 \u1585 \u1576  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1548  \u1608 \u1575 \u1604 \u1605 \u1588 \u1610  \u1575 \u1604 \u1587 \u1575 \u1581 \u1604 \u1610  \u1571 \u1603 \u1579 \u1585  \u1575 \u1587 \u1578 \u1602 \u1585 \u1575 \u1585 \u1611 \u1575  \u1601 \u1610  \u1571 \u1576 \u1585 \u1610 \u1604 .',\
+    \},\
+    \{\
+      ifPlace: 'activity-atlantis',\
+      ifBlockedBy: ['fatigue', 'wind', 'late schedule'],\
+      suggest: ['activity-toboggan', 'activity-waterfront'],\
+      reason: '\uc0\u1582 \u1610 \u1575 \u1585  \u1571 \u1582 \u1601  \u1576 \u1593 \u1583  \u1610 \u1608 \u1605  \u1588 \u1576 \u1607  \u1575 \u1604 \u1580 \u1586 \u1610 \u1585 \u1577  \u1575 \u1604 \u1591 \u1608 \u1610 \u1604 .',\
+    \},\
+    \{\
+      ifPlace: 'activity-bungy',\
+      ifBlockedBy: ['mood', 'fear', 'fatigue'],\
+      suggest: ['activity-zipline', 'activity-tsitsikamma'],\
+      reason: '\uc0\u1578 \u1581 \u1575 \u1601 \u1592 \u1608 \u1606  \u1593 \u1604 \u1609  \u1585 \u1608 \u1581  \u1575 \u1604 \u1605 \u1594 \u1575 \u1605 \u1585 \u1577  \u1576 \u1583 \u1608 \u1606  \u1590 \u1594 \u1591  \u1576 \u1575 \u1606 \u1580 \u1610 .',\
+    \},\
+  ];\
+\
+  const dailyPlans = [\
+    \{\
+      id: 'day-0',\
+      date: '2026-04-17',\
+      city: 'Riyadh',\
+      themeEN: 'Wedding Night',\
+      themeAR: '\uc0\u1604 \u1610 \u1604 \u1577  \u1575 \u1604 \u1586 \u1608 \u1575 \u1580 ',\
+      hotelId: null,\
+      energy: 'Low',\
+      drive: '\uc0\u1583 \u1575 \u1582 \u1604  \u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1571 \u1608 \u1604 \u1608 \u1610 \u1577  \u1607 \u1584 \u1575  \u1575 \u1604 \u1610 \u1608 \u1605  \u1604 \u1604 \u1607 \u1583 \u1608 \u1569  \u1608 \u1575 \u1604 \u1582 \u1589 \u1608 \u1589 \u1610 \u1577  \u1608 \u1575 \u1604 \u1585 \u1575 \u1581 \u1577 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: '\'97',\
+        morningOuting: '\'97',\
+        walk: '\uc0\u1608 \u1589 \u1608 \u1604  \u1604 \u1604 \u1601 \u1606 \u1583 \u1602  \u1608 \u1607 \u1583 \u1608 \u1569 ',\
+        lunch: '\'97',\
+        activity: '\uc0\u1575 \u1587 \u1578 \u1585 \u1582 \u1575 \u1569  \u1608 \u1593 \u1588 \u1575 \u1569  \u1582 \u1601 \u1610 \u1601  \u1583 \u1575 \u1582 \u1604  \u1575 \u1604 \u1594 \u1585 \u1601 \u1577 ',\
+        coffee: '\uc0\u1603 \u1608 \u1601 \u1610  \u1583 \u1575 \u1582 \u1604  \u1575 \u1604 \u1601 \u1606 \u1583 \u1602 ',\
+        eveningStroll: '\uc0\u1605 \u1587 \u1575 \u1569  \u1582 \u1575 \u1589  \u1608 \u1607 \u1575 \u1583 \u1574 ',\
+        dinner: 'In-room dining',\
+      \},\
+    \},\
+    \{\
+      id: 'day-1',\
+      date: '2026-04-18',\
+      city: 'Riyadh',\
+      themeEN: 'Soft Start',\
+      themeAR: '\uc0\u1576 \u1583 \u1575 \u1610 \u1577  \u1607 \u1575 \u1583 \u1574 \u1577 ',\
+      hotelId: null,\
+      energy: 'Low',\
+      drive: '\uc0\u1582 \u1601 \u1610 \u1601 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1610 \u1608 \u1605  \u1604 \u1610 \u1606  \u1602 \u1576 \u1604  \u1575 \u1604 \u1587 \u1601 \u1585 \u1548  \u1576 \u1583 \u1608 \u1606  \u1590 \u1594 \u1591  \u1571 \u1608  \u1575 \u1604 \u1578 \u1586 \u1575 \u1605 \u1575 \u1578  \u1603 \u1579 \u1610 \u1585 \u1577 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: '\uc0\u1601 \u1591 \u1608 \u1585  \u1607 \u1575 \u1583 \u1574 ',\
+        morningOuting: 'Spa / relaxation',\
+        walk: '\uc0\u1578 \u1605 \u1588 \u1610 \u1577  \u1582 \u1601 \u1610 \u1601 \u1577  \u1576 \u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ',\
+        lunch: '\uc0\u1594 \u1583 \u1575 \u1569  \u1582 \u1601 \u1610 \u1601 ',\
+        activity: '\uc0\u1586 \u1610 \u1575 \u1585 \u1577  \u1571 \u1607 \u1604 ',\
+        coffee: '\uc0\u1603 \u1608 \u1601 \u1610  \u1607 \u1575 \u1583 \u1574 ',\
+        eveningStroll: '\uc0\u1593 \u1608 \u1583 \u1577  \u1604 \u1604 \u1601 \u1606 \u1583 \u1602 ',\
+        dinner: '\uc0\u1593 \u1588 \u1575 \u1569  \u1582 \u1601 \u1610 \u1601 ',\
+      \},\
+    \},\
+    \{\
+      id: 'day-2',\
+      date: '2026-04-19',\
+      city: 'Riyadh',\
+      themeEN: 'Preparation Day',\
+      themeAR: '\uc0\u1610 \u1608 \u1605  \u1575 \u1604 \u1578 \u1580 \u1607 \u1610 \u1586 ',\
+      hotelId: null,\
+      energy: 'Low',\
+      drive: '\uc0\u1582 \u1601 \u1610 \u1601 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1578 \u1585 \u1603 \u1610 \u1586  \u1593 \u1604 \u1609  \u1575 \u1604 \u1588 \u1606 \u1591 \u1548  \u1575 \u1604 \u1607 \u1583 \u1608 \u1569 \u1548  \u1608 \u1575 \u1604 \u1606 \u1608 \u1605  \u1575 \u1604 \u1605 \u1576 \u1603 \u1585 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: '\uc0\u1601 \u1591 \u1608 \u1585  \u1576 \u1587 \u1610 \u1591 ',\
+        morningOuting: '\uc0\u1578 \u1585 \u1578 \u1610 \u1576  \u1575 \u1604 \u1605 \u1606 \u1586 \u1604 ',\
+        walk: '\uc0\u1586 \u1610 \u1575 \u1585 \u1575 \u1578  \u1571 \u1607 \u1604 ',\
+        lunch: '\uc0\u1594 \u1583 \u1575 \u1569  \u1605 \u1606 \u1586 \u1604 \u1610 ',\
+        activity: 'Packing',\
+        coffee: '\uc0\u1602 \u1607 \u1608 \u1577  \u1582 \u1601 \u1610 \u1601 \u1577 ',\
+        eveningStroll: '\'97',\
+        dinner: '\uc0\u1593 \u1588 \u1575 \u1569  \u1582 \u1601 \u1610 \u1601 ',\
+      \},\
+    \},\
+    \{\
+      id: 'day-3',\
+      date: '2026-04-20',\
+      city: 'Travel',\
+      themeEN: 'Departure',\
+      themeAR: '\uc0\u1575 \u1604 \u1575 \u1606 \u1591 \u1604 \u1575 \u1602 ',\
+      hotelId: null,\
+      energy: 'Low',\
+      drive: '\uc0\u1605 \u1591 \u1575 \u1585 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1610 \u1608 \u1605  \u1587 \u1601 \u1585  \u1608 \u1578 \u1585 \u1575 \u1606 \u1586 \u1610 \u1578 \u1548  \u1575 \u1604 \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1581 \u1601 \u1575 \u1592  \u1593 \u1604 \u1609  \u1585 \u1575 \u1581 \u1577  \u1575 \u1604 \u1580 \u1587 \u1583 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: '\'97',\
+        morningOuting: '\'97',\
+        walk: '\uc0\u1575 \u1604 \u1605 \u1591 \u1575 \u1585 ',\
+        lunch: '\uc0\u1581 \u1587 \u1576  \u1578 \u1608 \u1602 \u1610 \u1578  \u1575 \u1604 \u1587 \u1601 \u1585 ',\
+        activity: '\uc0\u1585 \u1581 \u1604 \u1575 \u1578  \u1602 \u1591 \u1585 \u1610 \u1577 ',\
+        coffee: '\uc0\u1601 \u1610  \u1575 \u1604 \u1605 \u1591 \u1575 \u1585 ',\
+        eveningStroll: '\'97',\
+        dinner: '\uc0\u1581 \u1587 \u1576  \u1575 \u1604 \u1585 \u1581 \u1604 \u1577 ',\
+      \},\
+    \},\
+    \{\
+      id: 'day-4',\
+      date: '2026-04-21',\
+      city: 'Cape Town',\
+      themeEN: 'Arrival & First Impressions',\
+      themeAR: '\uc0\u1575 \u1604 \u1608 \u1589 \u1608 \u1604  \u1608 \u1575 \u1604 \u1575 \u1606 \u1576 \u1607 \u1575 \u1585 ',\
+      hotelId: 'hotel-lions-eye',\
+      energy: 'Low',\
+      drive: '\uc0\u1575 \u1604 \u1605 \u1591 \u1575 \u1585  \u8594  Camps Bay',\
+      bookingSensitivity: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      note: '\uc0\u1575 \u1604 \u1610 \u1608 \u1605  \u1575 \u1604 \u1571 \u1608 \u1604  \u1582 \u1601 \u1610 \u1601  \u1608 \u1605 \u1576 \u1606 \u1610  \u1593 \u1604 \u1609  \u1575 \u1604 \u1585 \u1575 \u1581 \u1577  \u1608 \u1575 \u1604 \u1575 \u1606 \u1591 \u1576 \u1575 \u1593  \u1575 \u1604 \u1571 \u1608 \u1604 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: '\'97',\
+        morningOuting: '\uc0\u1575 \u1604 \u1608 \u1589 \u1608 \u1604  \u1608 \u1575 \u1587 \u1578 \u1604 \u1575 \u1605  \u1575 \u1604 \u1587 \u1610 \u1575 \u1585 \u1577 ',\
+        walk: 'Light walk in Camps Bay',\
+        lunch: 'Light beachfront lunch/snack',\
+        activity: 'Check-in + rest',\
+        coffee: '\uc0\u1603 \u1608 \u1601 \u1610  \u1582 \u1601 \u1610 \u1601  \u1601 \u1610  Camps Bay',\
+        eveningStroll: 'Sunset walk',\
+        dinner: 'Quiet dinner near hotel',\
+      \},\
+    \},\
+    \{\
+      id: 'day-5',\
+      date: '2026-04-22',\
+      city: 'Cape Town',\
+      themeEN: 'The City & The View',\
+      themeAR: '\uc0\u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577  \u1608 \u1575 \u1604 \u1605 \u1588 \u1607 \u1583 ',\
+      hotelId: 'hotel-lions-eye',\
+      energy: 'Medium',\
+      drive: '\uc0\u1602 \u1589 \u1610 \u1585  \u1583 \u1575 \u1582 \u1604  \u1603 \u1610 \u1576  \u1578 \u1575 \u1608 \u1606 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1575 \u1604 \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1576 \u1583 \u1569  \u1605 \u1576 \u1603 \u1585 \u1611 \u1575  \u1573 \u1584 \u1575  \u1603 \u1575 \u1606  \u1575 \u1604 \u1580 \u1608  \u1605 \u1606 \u1575 \u1587 \u1576 \u1611 \u1575  \u1604 \u1580 \u1576 \u1604  \u1575 \u1604 \u1591 \u1575 \u1608 \u1604 \u1577 .',\
+      linkedPlaceIds: ['activity-table-mountain', 'activity-kirstenbosch', 'activity-waterfront'],\
+      plan: \{\
+        breakfast: 'Hotel / nearby cafe',\
+        morningOuting: 'Table Mountain cableway',\
+        walk: '\uc0\u1589 \u1608 \u1585  \u1608 \u1605 \u1588 \u1610  \u1571 \u1593 \u1604 \u1609  \u1575 \u1604 \u1580 \u1576 \u1604 ',\
+        lunch: 'Lunch after Kirstenbosch',\
+        activity: 'Kirstenbosch Botanical Garden',\
+        coffee: 'Waterfront coffee',\
+        eveningStroll: 'V&A Waterfront stroll',\
+        dinner: 'Waterfront dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-6',\
+      date: '2026-04-23',\
+      city: 'Cape Town',\
+      themeEN: 'Luxury Experiences',\
+      themeAR: '\uc0\u1575 \u1604 \u1578 \u1580 \u1575 \u1585 \u1576  \u1575 \u1604 \u1601 \u1575 \u1582 \u1585 \u1577 ',\
+      hotelId: 'hotel-lions-eye',\
+      energy: 'Medium',\
+      drive: '\uc0\u1602 \u1589 \u1610 \u1585 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1610 \u1608 \u1605  \u1605 \u1585 \u1606  \u1608 \u1605 \u1606 \u1575 \u1587 \u1576  \u1604 \u1608  \u1578 \u1581 \u1576 \u1608 \u1606  \u1578 \u1580 \u1585 \u1576 \u1577  \u1601 \u1575 \u1582 \u1585 \u1577  \u1576 \u1583 \u1608 \u1606  \u1573 \u1580 \u1607 \u1575 \u1583 .',\
+      linkedPlaceIds: ['activity-helicopter', 'activity-waterfront', 'activity-sea-point'],\
+      plan: \{\
+        breakfast: 'Camps Bay breakfast',\
+        morningOuting: 'Drive to Waterfront',\
+        walk: 'Waterfront exploration',\
+        lunch: 'Waterfront lunch',\
+        activity: 'Helicopter tour',\
+        coffee: 'Waterfront / Sea Point',\
+        eveningStroll: 'Sea Point Promenade',\
+        dinner: 'City dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-7',\
+      date: '2026-04-24',\
+      city: 'Cape Town',\
+      themeEN: 'Grand Scenic Adventure Day',\
+      themeAR: '\uc0\u1610 \u1608 \u1605  \u1575 \u1604 \u1605 \u1594 \u1575 \u1605 \u1585 \u1577  \u1575 \u1604 \u1587 \u1575 \u1581 \u1604 \u1610  \u1575 \u1604 \u1603 \u1576 \u1610 \u1585 ',\
+      hotelId: 'hotel-lions-eye',\
+      energy: 'High',\
+      drive: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591  \u1573 \u1604 \u1609  \u1591 \u1608 \u1610 \u1604 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1610 \u1608 \u1605  \u1605 \u1586 \u1583 \u1581 \u1605 \u1563  \u1604 \u1608  \u1581 \u1587 \u1610 \u1578 \u1608 \u1575  \u1576 \u1578 \u1593 \u1576  \u1582 \u1601 \u1601 \u1608 \u1575  Atlantis \u1571 \u1608 \u1604 \u1611 \u1575 .',\
+      linkedPlaceIds: [\
+        'activity-boulders',\
+        'activity-cape-point',\
+        'activity-chapmans',\
+        'activity-atlantis',\
+        'activity-toboggan',\
+      ],\
+      plan: \{\
+        breakfast: 'Early breakfast',\
+        morningOuting: 'Boulders Penguins',\
+        walk: 'Cape Point scenic stops',\
+        lunch: 'Lunch during peninsula route',\
+        activity: 'Atlantis Dunes + Toboggan',\
+        coffee: 'Road stop coffee',\
+        eveningStroll: 'Chapman\'92s Peak scenic stop',\
+        dinner: 'Dinner back in Cape Town',\
+      \},\
+    \},\
+    \{\
+      id: 'day-8',\
+      date: '2026-04-25',\
+      city: 'Cape Town \uc0\u8594  Safari',\
+      themeEN: 'Into the Wild',\
+      themeAR: '\uc0\u1573 \u1604 \u1609  \u1575 \u1604 \u1576 \u1585 \u1610 \u1577 ',\
+      hotelId: 'hotel-botlierskop',\
+      energy: 'Medium',\
+      drive: '\uc0\u1591 \u1608 \u1610 \u1604  \u1606 \u1587 \u1576 \u1610 \u1611 \u1575 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1575 \u1604 \u1607 \u1583 \u1601  \u1575 \u1604 \u1608 \u1589 \u1608 \u1604  \u1576 \u1608 \u1602 \u1578  \u1605 \u1585 \u1610 \u1581  \u1602 \u1576 \u1604  \u1587 \u1601 \u1575 \u1585 \u1610  \u1575 \u1604 \u1594 \u1585 \u1608 \u1576 .',\
+      linkedPlaceIds: ['activity-safari'],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Check-out and drive',\
+        walk: 'Light route stop',\
+        lunch: '\uc0\u1593 \u1604 \u1609  \u1575 \u1604 \u1591 \u1585 \u1610 \u1602 ',\
+        activity: 'Sunset safari',\
+        coffee: 'Route coffee stop',\
+        eveningStroll: '\uc0\u1583 \u1575 \u1582 \u1604  \u1575 \u1604 \u1605 \u1581 \u1605 \u1610 \u1577 ',\
+        dinner: 'Dinner at reserve',\
+      \},\
+    \},\
+    \{\
+      id: 'day-9',\
+      date: '2026-04-26',\
+      city: 'Safari \uc0\u8594  Wilderness',\
+      themeEN: 'Sunrise & Soft Drive',\
+      themeAR: '\uc0\u1588 \u1585 \u1608 \u1602  \u1608 \u1591 \u1585 \u1610 \u1602  \u1607 \u1575 \u1583 \u1574 ',\
+      hotelId: 'hotel-views',\
+      energy: 'Medium',\
+      drive: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      bookingSensitivity: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      note: '\uc0\u1576 \u1593 \u1583  \u1588 \u1585 \u1608 \u1602  \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610 \u1548  \u1575 \u1604 \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1581 \u1601 \u1575 \u1592  \u1593 \u1604 \u1609  \u1610 \u1608 \u1605  \u1606 \u1575 \u1593 \u1605  \u1608 \u1605 \u1585 \u1606 .',\
+      linkedPlaceIds: ['activity-safari', 'activity-dolphin-point'],\
+      plan: \{\
+        breakfast: 'Breakfast after safari',\
+        morningOuting: 'Sunrise safari',\
+        walk: 'Scenic stop(s)',\
+        lunch: 'On the road',\
+        activity: 'Check-in at Views',\
+        coffee: 'Beach / coffee stop',\
+        eveningStroll: 'Light beach walk',\
+        dinner: 'Quiet dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-10',\
+      date: '2026-04-27',\
+      city: 'Garden Route',\
+      themeEN: 'Lagoon & Coastal Charm',\
+      themeAR: '\uc0\u1587 \u1581 \u1585  \u1575 \u1604 \u1576 \u1581 \u1610 \u1585 \u1577  \u1608 \u1575 \u1604 \u1587 \u1575 \u1581 \u1604 ',\
+      hotelId: 'hotel-views',\
+      energy: 'Medium',\
+      drive: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      bookingSensitivity: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      note: '\uc0\u1607 \u1584 \u1575  \u1575 \u1604 \u1610 \u1608 \u1605  \u1601 \u1610 \u1607  Plan A \u1608  Plan B \u1581 \u1587 \u1576  \u1575 \u1604 \u1608 \u1602 \u1578  \u1608 \u1575 \u1604 \u1591 \u1575 \u1602 \u1577 .',\
+      linkedPlaceIds: ['activity-wild-oats', 'activity-knysna-lagoon', 'activity-knysna-heads'],\
+      plans: \{\
+        planA: [\
+          'Breakfast',\
+          'Wild Oats Market',\
+          'Knysna',\
+          'Knysna Lagoon cruise',\
+          'Lunch',\
+          'Knysna Heads',\
+          'Coffee',\
+          'Waterfront stroll',\
+          'Dinner',\
+        ],\
+        planB: [\
+          'Breakfast',\
+          'Wild Oats Market',\
+          'Knysna Waterfront',\
+          'Lunch',\
+          'Knysna Heads',\
+          'Scenic walk',\
+          'Coffee',\
+          'Dinner',\
+        ],\
+      \},\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Wild Oats Market',\
+        walk: 'Knysna waterfront / scenic walk',\
+        lunch: 'Lunch in Knysna',\
+        activity: 'Lagoon cruise optional',\
+        coffee: 'Coffee stop',\
+        eveningStroll: 'Knysna Heads',\
+        dinner: 'Dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-11',\
+      date: '2026-04-28',\
+      city: 'Garden Route',\
+      themeEN: 'Big Adventure Day',\
+      themeAR: '\uc0\u1610 \u1608 \u1605  \u1575 \u1604 \u1605 \u1594 \u1575 \u1605 \u1585 \u1577  \u1575 \u1604 \u1603 \u1576 \u1610 \u1585 ',\
+      hotelId: 'hotel-views',\
+      energy: 'High',\
+      drive: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591  \u1573 \u1604 \u1609  \u1591 \u1608 \u1610 \u1604 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1575 \u1581 \u1578 \u1601 \u1592 \u1608 \u1575  \u1576 \u1575 \u1604 \u1576 \u1575 \u1606 \u1580 \u1610  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1611 \u1575  \u1601 \u1602 \u1591 .',\
+      linkedPlaceIds: [\
+        'activity-monkeyland',\
+        'activity-birds-of-eden',\
+        'activity-tsitsikamma',\
+        'activity-bungy',\
+        'activity-zipline',\
+      ],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Monkeyland',\
+        walk: 'Birds of Eden / Tsitsikamma stop',\
+        lunch: 'Lunch',\
+        activity: 'Bungy + Zipline optional',\
+        coffee: 'Scenic coffee stop',\
+        eveningStroll: 'Scenic return',\
+        dinner: 'Dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-12',\
+      date: '2026-04-29',\
+      city: 'Wilderness',\
+      themeEN: 'Rest, Beach & Calm',\
+      themeAR: '\uc0\u1585 \u1575 \u1581 \u1577  \u1608 \u1576 \u1581 \u1585  \u1608 \u1607 \u1583 \u1608 \u1569 ',\
+      hotelId: 'hotel-views',\
+      energy: 'Low',\
+      drive: '\uc0\u1602 \u1589 \u1610 \u1585  \u1580 \u1583 \u1611 \u1575 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1610 \u1608 \u1605  \u1575 \u1587 \u1578 \u1585 \u1582 \u1575 \u1569  \u1603 \u1575 \u1605 \u1604 \u1548  \u1604 \u1575  \u1581 \u1575 \u1580 \u1577  \u1604 \u1578 \u1603 \u1583 \u1610 \u1587  \u1571 \u1606 \u1588 \u1591 \u1577 .',\
+      linkedPlaceIds: ['activity-kayak'],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Beach walk',\
+        walk: 'Beachfront',\
+        lunch: 'Lunch',\
+        activity: 'Kayaking + Spa',\
+        coffee: 'Coffee stop',\
+        eveningStroll: 'Sunset',\
+        dinner: 'Romantic dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-13',\
+      date: '2026-04-30',\
+      city: 'Wilderness \uc0\u8594  Cape Town',\
+      themeEN: 'The Romantic Return',\
+      themeAR: '\uc0\u1575 \u1604 \u1593 \u1608 \u1583 \u1577  \u1575 \u1604 \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 \u1577 ',\
+      hotelId: 'hotel-rockefeller',\
+      energy: 'Medium',\
+      drive: '\uc0\u1591 \u1608 \u1610 \u1604 ',\
+      bookingSensitivity: '\uc0\u1605 \u1578 \u1608 \u1587 \u1591 ',\
+      note: '\uc0\u1602 \u1575 \u1585 \u1576  Hermanus \u1610 \u1576 \u1602 \u1609  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1611 \u1575  \u1604 \u1571 \u1606  \u1571 \u1576 \u1585 \u1610 \u1604  \u1582 \u1575 \u1585 \u1580  \u1584 \u1585 \u1608 \u1577  \u1575 \u1604 \u1581 \u1610 \u1578 \u1575 \u1606 .',\
+      linkedPlaceIds: ['activity-hermanus-boat', 'activity-hermanus-cliff'],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Check-out and drive',\
+        walk: 'Hermanus Cliff Walk',\
+        lunch: 'Lunch in Hermanus',\
+        activity: 'Optional boat tour',\
+        coffee: 'Coffee stop',\
+        eveningStroll: 'Arrival in Cape Town',\
+        dinner: 'Dinner after check-in',\
+      \},\
+    \},\
+    \{\
+      id: 'day-14',\
+      date: '2026-05-01',\
+      city: 'Cape Town',\
+      themeEN: 'Shopping & Slow City Day',\
+      themeAR: '\uc0\u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1608 \u1610 \u1608 \u1605  \u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577  \u1575 \u1604 \u1576 \u1591 \u1610 \u1569 ',\
+      hotelId: 'hotel-rockefeller',\
+      energy: 'Low',\
+      drive: '\uc0\u1602 \u1589 \u1610 \u1585 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1575 \u1604 \u1610 \u1608 \u1605  \u1605 \u1582 \u1589 \u1589  \u1604 \u1604 \u1585 \u1575 \u1581 \u1577  \u1608 \u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1576 \u1583 \u1608 \u1606  \u1575 \u1587 \u1578 \u1593 \u1580 \u1575 \u1604 .',\
+      linkedPlaceIds: ['activity-canal-walk', 'activity-sea-point'],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Canal Walk',\
+        walk: 'Shopping walk',\
+        lunch: 'Lunch',\
+        activity: 'Shopping',\
+        coffee: 'Coffee break',\
+        eveningStroll: 'Sea Point Promenade',\
+        dinner: 'Dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-15',\
+      date: '2026-05-02',\
+      city: 'Cape Town',\
+      themeEN: 'Elegant Finale',\
+      themeAR: '\uc0\u1575 \u1604 \u1582 \u1578 \u1575 \u1605  \u1575 \u1604 \u1571 \u1606 \u1610 \u1602 ',\
+      hotelId: 'hotel-rockefeller',\
+      energy: 'Low',\
+      drive: '\uc0\u1602 \u1589 \u1610 \u1585 ',\
+      bookingSensitivity: '\uc0\u1605 \u1606 \u1582 \u1601 \u1590 ',\
+      note: '\uc0\u1582 \u1578 \u1575 \u1605  \u1582 \u1601 \u1610 \u1601  \u1608 \u1605 \u1606 \u1575 \u1587 \u1576  \u1604 \u1604 \u1607 \u1583 \u1575 \u1610 \u1575  \u1608 \u1575 \u1604 \u1578 \u1605 \u1588 \u1610 \u1577 .',\
+      linkedPlaceIds: ['activity-greenmarket', 'activity-old-biscuit', 'activity-waterfront'],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Greenmarket Square',\
+        walk: 'Old Biscuit Mill / Waterfront',\
+        lunch: 'Lunch',\
+        activity: 'Final shopping',\
+        coffee: 'Coffee stop',\
+        eveningStroll: 'Final walk',\
+        dinner: 'Final dinner',\
+      \},\
+    \},\
+    \{\
+      id: 'day-16',\
+      date: '2026-05-02 / 2026-05-03',\
+      city: 'Return',\
+      themeEN: 'Goodbye',\
+      themeAR: '\uc0\u1575 \u1604 \u1608 \u1583 \u1575 \u1593 ',\
+      hotelId: null,\
+      energy: 'Low',\
+      drive: '\uc0\u1575 \u1604 \u1601 \u1606 \u1583 \u1602  \u8594  \u1575 \u1604 \u1605 \u1591 \u1575 \u1585 ',\
+      bookingSensitivity: '\uc0\u1605 \u1585 \u1578 \u1601 \u1593 ',\
+      note: '\uc0\u1575 \u1604 \u1578 \u1585 \u1603 \u1610 \u1586  \u1593 \u1604 \u1609  \u1578 \u1587 \u1604 \u1610 \u1605  \u1575 \u1604 \u1587 \u1610 \u1575 \u1585 \u1577  \u1608 \u1575 \u1604 \u1608 \u1589 \u1608 \u1604  \u1575 \u1604 \u1605 \u1585 \u1610 \u1581  \u1604 \u1604 \u1605 \u1591 \u1575 \u1585 .',\
+      linkedPlaceIds: [],\
+      plan: \{\
+        breakfast: 'Breakfast',\
+        morningOuting: 'Check-out',\
+        walk: 'Airport process',\
+        lunch: 'Airport / flight',\
+        activity: 'Flights home',\
+        coffee: 'At airport',\
+        eveningStroll: '\'97',\
+        dinner: 'On route',\
+      \},\
+    \},\
+  ];\
+\
+  const topSections = [\
+    \{ id: 'home', label: '\uc0\u1575 \u1604 \u1585 \u1574 \u1610 \u1587 \u1610 \u1577 ' \},\
+    \{ id: 'itinerary', label: '\uc0\u1575 \u1604 \u1576 \u1585 \u1606 \u1575 \u1605 \u1580 ' \},\
+    \{ id: 'stay', label: '\uc0\u1575 \u1604 \u1587 \u1603 \u1606 ' \},\
+    \{ id: 'activities', label: '\uc0\u1575 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577 ' \},\
+    \{ id: 'explorer', label: '\uc0\u1575 \u1604 \u1583 \u1604 \u1610 \u1604 ' \},\
+  ];\
+\
+  const pageSections = [\
+    \{\
+      id: 'about',\
+      title: 'About the Honeymoon',\
+      titleAr: '\uc0\u1593 \u1606  \u1575 \u1604 \u1585 \u1581 \u1604 \u1577 ',\
+      body: '\uc0\u1607 \u1584 \u1575  \u1575 \u1604 \u1583 \u1604 \u1610 \u1604  \u1576 \u1615 \u1606 \u1610  \u1582 \u1589 \u1610 \u1589 \u1611 \u1575  \u1604 \u1587 \u1604 \u1610 \u1605 \u1575 \u1606  \u1608 \u1573 \u1587 \u1585 \u1575 \u1569  \u1604 \u1610 \u1603 \u1608 \u1606  \u1585 \u1601 \u1610 \u1602 \u1611 \u1575  \u1602 \u1576 \u1604  \u1575 \u1604 \u1587 \u1601 \u1585  \u1608 \u1571 \u1579 \u1606 \u1575 \u1569 \u1607 \u1563  \u1608 \u1575 \u1590 \u1581 \u1548  \u1571 \u1606 \u1610 \u1602 \u1548  \u1587 \u1585 \u1610 \u1593 \u1548  \u1608 \u1610 \u1580 \u1605 \u1593  \u1576 \u1610 \u1606  \u1575 \u1604 \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 \u1577  \u1608 \u1575 \u1604 \u1578 \u1585 \u1578 \u1610 \u1576  \u1575 \u1604 \u1593 \u1605 \u1604 \u1610 .',\
+    \},\
+    \{\
+      id: 'why-sa',\
+      title: 'Why South Africa',\
+      titleAr: '\uc0\u1604 \u1605 \u1575 \u1584 \u1575  \u1580 \u1606 \u1608 \u1576  \u1571 \u1601 \u1585 \u1610 \u1602 \u1610 \u1575 ',\
+      body: '\uc0\u1604 \u1571 \u1606 \u1607 \u1575  \u1578 \u1580 \u1605 \u1593  \u1576 \u1610 \u1606  \u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577  \u1608 \u1575 \u1604 \u1576 \u1581 \u1585  \u1608 \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610  \u1608 \u1575 \u1604 \u1591 \u1585 \u1602  \u1575 \u1604 \u1587 \u1575 \u1581 \u1604 \u1610 \u1577  \u1601 \u1610  \u1585 \u1581 \u1604 \u1577  \u1608 \u1575 \u1581 \u1583 \u1577  \u1605 \u1578 \u1608 \u1575 \u1586 \u1606 \u1577  \u1608 \u1605 \u1579 \u1575 \u1604 \u1610 \u1577  \u1604 \u1588 \u1607 \u1585  \u1593 \u1587 \u1604  \u1601 \u1575 \u1582 \u1585  \u1576 \u1583 \u1608 \u1606  \u1573 \u1585 \u1607 \u1575 \u1602 .',\
+    \},\
+    \{\
+      id: 'about-sa',\
+      title: 'About South Africa',\
+      titleAr: '\uc0\u1593 \u1606  \u1580 \u1606 \u1608 \u1576  \u1571 \u1601 \u1585 \u1610 \u1602 \u1610 \u1575 ',\
+      body: '\uc0\u1571 \u1580 \u1608 \u1575 \u1569  \u1571 \u1576 \u1585 \u1610 \u1604  \u1605 \u1593 \u1578 \u1583 \u1604 \u1577  \u1606 \u1587 \u1576 \u1610 \u1611 \u1575 \u1548  \u1608 \u1575 \u1604 \u1602 \u1610 \u1575 \u1583 \u1577  \u1575 \u1604 \u1584 \u1575 \u1578 \u1610 \u1577  \u1605 \u1606 \u1575 \u1587 \u1576 \u1577  \u1573 \u1584 \u1575  \u1578 \u1605  \u1575 \u1604 \u1575 \u1604 \u1578 \u1586 \u1575 \u1605  \u1576 \u1575 \u1604 \u1606 \u1607 \u1575 \u1585  \u1608 \u1575 \u1604 \u1578 \u1606 \u1602 \u1604 \u1575 \u1578  \u1575 \u1604 \u1608 \u1575 \u1590 \u1581 \u1577 \u1548  \u1605 \u1593  \u1605 \u1585 \u1575 \u1593 \u1575 \u1577  \u1591 \u1576 \u1602 \u1575 \u1578  \u1575 \u1604 \u1605 \u1604 \u1575 \u1576 \u1587  \u1608 \u1578 \u1571 \u1603 \u1610 \u1583  \u1575 \u1604 \u1581 \u1580 \u1608 \u1586 \u1575 \u1578  \u1575 \u1604 \u1605 \u1587 \u1576 \u1602 \u1577  \u1604 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577  \u1575 \u1604 \u1581 \u1587 \u1575 \u1587 \u1577 .',\
+    \},\
+    \{\
+      id: 'packing',\
+      title: 'Packing / Notes / Travel Tips',\
+      titleAr: '\uc0\u1575 \u1604 \u1578 \u1580 \u1607 \u1610 \u1586 \u1575 \u1578  \u1608 \u1575 \u1604 \u1605 \u1604 \u1575 \u1581 \u1592 \u1575 \u1578 ',\
+      bullets: [\
+        '\uc0\u1588 \u1585 \u1575 \u1574 \u1581  eSIM \u1571 \u1608  SIM \u1605 \u1581 \u1604 \u1610 \u1577  \u1602 \u1576 \u1604  \u1571 \u1608  \u1593 \u1606 \u1583  \u1575 \u1604 \u1608 \u1589 \u1608 \u1604 ',\
+        '\uc0\u1605 \u1581 \u1608 \u1604  \u1603 \u1607 \u1585 \u1576 \u1575 \u1569  \u1605 \u1606 \u1575 \u1587 \u1576 ',\
+        '\uc0\u1591 \u1576 \u1602 \u1575 \u1578  \u1605 \u1604 \u1575 \u1576 \u1587  \u1582 \u1601 \u1610 \u1601 \u1577  + \u1580 \u1575 \u1603 \u1610 \u1578  \u1604 \u1604 \u1605 \u1587 \u1575 \u1569 ',\
+        '\uc0\u1581 \u1580 \u1608 \u1586 \u1575 \u1578  \u1605 \u1576 \u1603 \u1585 \u1577  \u1604 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577  \u1575 \u1604 \u1581 \u1587 \u1575 \u1587 \u1577 : \u1575 \u1604 \u1578 \u1604 \u1601 \u1585 \u1610 \u1603 \u1548  \u1575 \u1604 \u1607 \u1604 \u1610 \u1603 \u1608 \u1576 \u1578 \u1585 \u1548  \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610 ',\
+        '\uc0\u1571 \u1610 \u1575 \u1605  \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610  \u1608 \u1575 \u1604 \u1580 \u1576 \u1575 \u1604  \u1571 \u1603 \u1579 \u1585  \u1581 \u1587 \u1575 \u1587 \u1610 \u1577  \u1604 \u1604 \u1608 \u1602 \u1578  \u1608 \u1575 \u1604 \u1591 \u1602 \u1587 ',\
+        '\uc0\u1575 \u1604 \u1571 \u1601 \u1590 \u1604  \u1575 \u1604 \u1602 \u1610 \u1575 \u1583 \u1577  \u1606 \u1607 \u1575 \u1585 \u1611 \u1575  \u1608 \u1578 \u1601 \u1575 \u1583 \u1610  \u1575 \u1604 \u1573 \u1585 \u1607 \u1575 \u1602  \u1575 \u1604 \u1605 \u1578 \u1585 \u1575 \u1603 \u1605 ',\
+      ],\
+    \},\
+  ];\
+\
+  const quickLinks = [\
+    ...hotels.map((h) => (\{\
+      group: 'Hotels',\
+      name: h.name,\
+      officialWebsite: h.officialWebsite,\
+      bookingUrl: h.bookingUrl,\
+      googleMaps: h.googleMaps,\
+    \})),\
+    ...activities.slice(0, 8).map((a) => (\{\
+      group: 'Activities',\
+      name: a.name,\
+      officialWebsite: a.officialWebsite,\
+      bookingUrl: a.bookingUrl,\
+      googleMaps: a.googleMaps,\
+    \})),\
+  ];\
+\
+  const placeById = Object.fromEntries([...activities, ...hotels, ...restaurants, ...marketsAndShopping].map((p) => [p.id, p]));\
+\
+  const getHotel = (id) => hotels.find((h) => h.id === id);\
+  const getAlternatives = (placeId) => \{\
+    const rule = alternativeRules.find((r) => r.ifPlace === placeId);\
+    if (!rule) return null;\
+    return \{\
+      ...rule,\
+      suggestPlaces: rule.suggest.map((id) => placeById[id]).filter(Boolean),\
+    \};\
+  \};\
+\
+  const badgeTone = \{\
+    gold: 'bg-amber-100 text-amber-900 border-amber-200',\
+    dark: 'bg-slate-900 text-white border-slate-900',\
+    soft: 'bg-stone-100 text-stone-700 border-stone-200',\
+    blue: 'bg-sky-100 text-sky-800 border-sky-200',\
+    green: 'bg-emerald-100 text-emerald-800 border-emerald-200',\
+    rose: 'bg-rose-100 text-rose-800 border-rose-200',\
+  \};\
+\
+  const Badge = (\{ children, tone = 'soft' \}) => (\
+    <span className=\{`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold $\{badgeTone[tone]\}`\}>\
+      \{children\}\
+    </span>\
+  );\
+\
+  const SectionTitle = (\{ eyebrow, title, subtitle \}) => (\
+    <div className="mb-6 md:mb-8">\
+      \{eyebrow ? (\
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.35em] text-amber-700" dir="ltr">\
+          \{eyebrow\}\
+        </p>\
+      ) : null\}\
+      <h2 className="text-2xl font-bold text-slate-900 md:text-4xl">\{title\}</h2>\
+      \{subtitle ? <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">\{subtitle\}</p> : null\}\
+    </div>\
+  );\
+\
+  const ActionButtons = (\{ map, official, booking \}) => (\
+    <div className="mt-4 flex flex-wrap gap-2">\
+      \{map ? (\
+        <a href=\{map\} target="_blank" rel="noreferrer" className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">\
+          Open in Maps\
+        </a>\
+      ) : null\}\
+      \{official ? (\
+        <a href=\{official\} target="_blank" rel="noreferrer" className="rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-stone-50">\
+          Official Site\
+        </a>\
+      ) : null\}\
+      \{booking ? (\
+        <a href=\{booking\} target="_blank" rel="noreferrer" className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 transition hover:bg-amber-100">\
+          Booking\
+        </a>\
+      ) : null\}\
+    </div>\
+  );\
+\
+  const StatCard = (\{ label, value \}) => (\
+    <div className="rounded-3xl border border-white/20 bg-white/10 p-4 text-center backdrop-blur-sm">\
+      <p className="text-xs text-white/70">\{label\}</p>\
+      <p className="mt-2 text-lg font-bold text-white">\{value\}</p>\
+    </div>\
+  );\
+\
+  const HotelCard = (\{ hotel \}) => (\
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm">\
+      <div className="h-52 w-full overflow-hidden">\
+        <img src=\{hotel.image\} alt=\{hotel.name\} className="h-full w-full object-cover" />\
+      </div>\
+      <div className="p-5">\
+        <div className="mb-3 flex flex-wrap gap-2">\
+          <Badge tone="gold">\{hotel.region\}</Badge>\
+          <Badge tone="soft">\{hotel.area\}</Badge>\
+          <Badge tone="blue">\{hotel.nights\} \uc0\u1604 \u1610 \u1575 \u1604 \u1613 </Badge>\
+        </div>\
+        <h3 className="text-lg font-bold text-slate-900" dir="ltr">\{hotel.name\}</h3>\
+        <p className="mt-3 text-sm leading-7 text-slate-600">\{hotel.notes\}</p>\
+        <p className="mt-3 text-sm font-medium text-slate-700">\
+          \{hotel.stayStart\} \uc0\u8594  \{hotel.stayEnd\}\
+        </p>\
+        <ActionButtons map=\{hotel.googleMaps\} official=\{hotel.officialWebsite\} booking=\{hotel.bookingUrl\} />\
+      </div>\
+    </div>\
+  );\
+\
+  const FlightTimeline = () => (\
+    <div className="grid gap-4 md:grid-cols-2">\
+      \{flights.map((flight) => (\
+        <div key=\{flight.id\} className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">\
+          <div className="mb-4 flex items-center justify-between">\
+            <Badge tone="green">\{flight.status\}</Badge>\
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500" dir="ltr">\
+              \{flight.airline\}\
+            </p>\
+          </div>\
+          <div className="flex items-center gap-4">\
+            <div className="flex-1">\
+              <p className="text-sm text-slate-500">From</p>\
+              <p className="text-lg font-bold text-slate-900">\{flight.from\}</p>\
+              <p className="text-sm text-slate-600">\{flight.departureDateTime\}</p>\
+            </div>\
+            <div className="text-slate-400">\uc0\u9992 \u65039 </div>\
+            <div className="flex-1 text-left md:text-right">\
+              <p className="text-sm text-slate-500">To</p>\
+              <p className="text-lg font-bold text-slate-900">\{flight.to\}</p>\
+              <p className="text-sm text-slate-600">\{flight.arrivalDateTime\}</p>\
+            </div>\
+          </div>\
+          <div className="mt-4 rounded-2xl bg-stone-50 p-3 text-sm leading-6 text-slate-600">\
+            \{flight.airportFrom\} \uc0\u8594  \{flight.airportTo\}\
+          </div>\
+        </div>\
+      ))\}\
+    </div>\
+  );\
+\
+  const StayPlanTable = () => (\
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm">\
+      <div className="overflow-x-auto">\
+        <table className="min-w-full text-right text-sm">\
+          <thead className="bg-stone-50 text-slate-700">\
+            <tr>\
+              <th className="px-4 py-4">\uc0\u1575 \u1604 \u1601 \u1606 \u1583 \u1602 </th>\
+              <th className="px-4 py-4">\uc0\u1575 \u1604 \u1605 \u1606 \u1591 \u1602 \u1577 </th>\
+              <th className="px-4 py-4">\uc0\u1575 \u1604 \u1578 \u1608 \u1575 \u1585 \u1610 \u1582 </th>\
+              <th className="px-4 py-4">\uc0\u1575 \u1604 \u1604 \u1610 \u1575 \u1604 \u1610 </th>\
+              <th className="px-4 py-4">\uc0\u1575 \u1604 \u1585 \u1608 \u1575 \u1576 \u1591 </th>\
+            </tr>\
+          </thead>\
+          <tbody>\
+            \{hotels.map((hotel) => (\
+              <tr key=\{hotel.id\} className="border-t border-stone-100 align-top">\
+                <td className="px-4 py-4 font-semibold text-slate-900" dir="ltr">\{hotel.name\}</td>\
+                <td className="px-4 py-4 text-slate-600">\{hotel.area\}</td>\
+                <td className="px-4 py-4 text-slate-600">\
+                  \{hotel.stayStart\} \uc0\u8594  \{hotel.stayEnd\}\
+                </td>\
+                <td className="px-4 py-4 text-slate-600">\{hotel.nights\}</td>\
+                <td className="px-4 py-4">\
+                  <div className="flex flex-wrap gap-2">\
+                    <a href=\{hotel.googleMaps\} target="_blank" rel="noreferrer" className="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">\
+                      Maps\
+                    </a>\
+                    <a href=\{hotel.bookingUrl\} target="_blank" rel="noreferrer" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">\
+                      Booking\
+                    </a>\
+                  </div>\
+                </td>\
+              </tr>\
+            ))\}\
+          </tbody>\
+        </table>\
+      </div>\
+    </div>\
+  );\
+\
+  const DayCard = (\{ day, index \}) => \{\
+    const linkedPlaces = (day.linkedPlaceIds || []).map((id) => placeById[id]).filter(Boolean);\
+    const hotel = day.hotelId ? getHotel(day.hotelId) : null;\
+\
+    return (\
+      <details className="group overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-sm open:border-amber-300 open:shadow-lg">\
+        <summary className="cursor-pointer list-none p-5 md:p-6">\
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">\
+            <div>\
+              <div className="mb-3 flex flex-wrap gap-2">\
+                <Badge tone="gold">Day \{index\}</Badge>\
+                <Badge tone="soft">\{day.date\}</Badge>\
+                <Badge tone=\{day.energy === 'High' ? 'rose' : day.energy === 'Medium' ? 'blue' : 'green'\}>\
+                  Energy: \{day.energy\}\
+                </Badge>\
+              </div>\
+              <h3 className="text-xl font-bold text-slate-900">\{day.themeAR\}</h3>\
+              <p className="mt-1 text-sm text-slate-500" dir="ltr">\{day.themeEN\}</p>\
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">\{day.note\}</p>\
+            </div>\
+            <div className="rounded-2xl bg-stone-50 px-4 py-3 text-sm leading-7 text-slate-700">\
+              <div><span className="font-semibold">\uc0\u1575 \u1604 \u1605 \u1583 \u1610 \u1606 \u1577 :</span> \{day.city\}</div>\
+              <div><span className="font-semibold">\uc0\u1575 \u1604 \u1602 \u1610 \u1575 \u1583 \u1577 :</span> \{day.drive\}</div>\
+              <div><span className="font-semibold">\uc0\u1575 \u1604 \u1581 \u1580 \u1608 \u1586 \u1575 \u1578 :</span> \{day.bookingSensitivity\}</div>\
+            </div>\
+          </div>\
+        </summary>\
+\
+        <div className="border-t border-stone-100 px-5 pb-6 pt-5 md:px-6">\
+          \{hotel ? (\
+            <div className="mb-5 rounded-2xl bg-stone-50 p-4 text-sm leading-7 text-slate-700">\
+              <span className="font-semibold">\uc0\u1575 \u1604 \u1573 \u1602 \u1575 \u1605 \u1577 :</span> <span dir="ltr">\{hotel.name\}</span>\
+            </div>\
+          ) : null\}\
+\
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">\
+            \{Object.entries(day.plan).map(([key, value]) => (\
+              <div key=\{key\} className="rounded-2xl border border-stone-200 bg-stone-50 p-4">\
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500" dir="ltr">\
+                  \{key\}\
+                </p>\
+                <p className="text-sm leading-7 text-slate-800">\{value || '\'97'\}</p>\
+              </div>\
+            ))\}\
+          </div>\
+\
+          \{day.plans ? (\
+            <div className="mt-5 grid gap-4 md:grid-cols-2">\
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">\
+                <p className="mb-3 font-bold text-amber-900">Plan A</p>\
+                <ul className="space-y-2 text-sm leading-7 text-amber-950">\
+                  \{day.plans.planA.map((item) => (\
+                    <li key=\{item\}>\'95 \{item\}</li>\
+                  ))\}\
+                </ul>\
+              </div>\
+              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">\
+                <p className="mb-3 font-bold text-slate-900">Plan B</p>\
+                <ul className="space-y-2 text-sm leading-7 text-slate-700">\
+                  \{day.plans.planB.map((item) => (\
+                    <li key=\{item\}>\'95 \{item\}</li>\
+                  ))\}\
+                </ul>\
+              </div>\
+            </div>\
+          ) : null\}\
+\
+          \{linkedPlaces.length ? (\
+            <div className="mt-6">\
+              <p className="mb-4 text-sm font-bold text-slate-900">\uc0\u1575 \u1604 \u1571 \u1605 \u1575 \u1603 \u1606  \u1575 \u1604 \u1605 \u1585 \u1578 \u1576 \u1591 \u1577  \u1576 \u1575 \u1604 \u1610 \u1608 \u1605 </p>\
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">\
+                \{linkedPlaces.map((place) => \{\
+                  const alts = getAlternatives(place.id);\
+                  return (\
+                    <div key=\{place.id\} className="rounded-[24px] border border-stone-200 bg-white p-4">\
+                      <div className="mb-3 flex flex-wrap gap-2">\
+                        \{place.bookingRequired ? <Badge tone="gold">Booking Required</Badge> : <Badge tone="green">Walk-in OK</Badge>\}\
+                        \{place.weatherSensitive ? <Badge tone="blue">Weather Sensitive</Badge> : null\}\
+                        \{place.honeymoonFit === 'Yes' ? <Badge tone="rose">Honeymoon Pick</Badge> : <Badge tone="soft">Optional</Badge>\}\
+                      </div>\
+                      <h4 className="text-base font-bold text-slate-900" dir="ltr">\{place.name\}</h4>\
+                      <p className="mt-1 text-sm text-slate-500">\{place.subcategory\}</p>\
+                      <p className="mt-3 text-sm leading-7 text-slate-600">\{place.notes\}</p>\
+                      <p className="mt-3 text-xs font-medium text-slate-500">Best time: \{place.bestTime\} \'95 Duration: \{place.duration\}</p>\
+                      <ActionButtons map=\{place.googleMaps\} official=\{place.officialWebsite\} booking=\{place.bookingUrl\} />\
+\
+                      \{alts ? (\
+                        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4">\
+                          <p className="mb-2 text-sm font-bold text-sky-900">Smart Alternatives</p>\
+                          <p className="mb-3 text-sm leading-7 text-sky-900/80">\{alts.reason\}</p>\
+                          <div className="flex flex-wrap gap-2">\
+                            \{alts.suggestPlaces.map((alt) => (\
+                              <a key=\{alt.id\} href=\{alt.googleMaps || '#'\} target="_blank" rel="noreferrer" className="rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs font-semibold text-sky-900">\
+                                \{alt.name\}\
+                              </a>\
+                            ))\}\
+                          </div>\
+                        </div>\
+                      ) : null\}\
+                    </div>\
+                  );\
+                \})\}\
+              </div>\
+            </div>\
+          ) : null\}\
+        </div>\
+      </details>\
+    );\
+  \};\
+\
+  const PlaceCard = (\{ place, type = 'default' \}) => (\
+    <div className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">\
+      <div className="mb-3 flex flex-wrap gap-2">\
+        \{place.bookingRequired ? <Badge tone="gold">Booking Required</Badge> : <Badge tone="green">Walk-in OK</Badge>\}\
+        \{place.honeymoonFit === 'Yes' ? <Badge tone="rose">Honeymoon Pick</Badge> : <Badge tone="soft">Maybe</Badge>\}\
+        \{place.bestTime ? <Badge tone="blue">\{place.bestTime\}</Badge> : null\}\
+      </div>\
+      <h3 className="text-lg font-bold text-slate-900" dir="ltr">\{place.name\}</h3>\
+      <p className="mt-1 text-sm text-slate-500">\{place.city || place.area || place.category\}</p>\
+      <p className="mt-3 text-sm leading-7 text-slate-600">\{place.notes\}</p>\
+      \{'goodFor' in place ? (\
+        <div className="mt-3 flex flex-wrap gap-2">\
+          \{place.goodFor.map((item) => (\
+            <span key=\{item\} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-slate-700">\
+              \{item\}\
+            </span>\
+          ))\}\
+        </div>\
+      ) : null\}\
+      \{type === 'backup' ? (\
+        <div className="mt-4 rounded-2xl bg-stone-50 p-4 text-sm leading-7 text-slate-700">\
+          <div><span className="font-semibold">\uc0\u1571 \u1601 \u1590 \u1604 \u1610 \u1577  \u1605 \u1581 \u1578 \u1605 \u1604 \u1577 :</span> \{place.whyItMayBeBetter\}</div>\
+          \{place.replacementFor ? <div><span className="font-semibold">\uc0\u1576 \u1583 \u1610 \u1604  \u1604 \u1600 :</span> \{place.replacementFor\}</div> : null\}\
+        </div>\
+      ) : null\}\
+      <ActionButtons map=\{place.googleMaps\} official=\{place.officialWebsite\} booking=\{place.bookingUrl\} />\
+    </div>\
+  );\
+\
+  const RouteMapSection = () => (\
+    <div className="grid gap-4 md:grid-cols-4">\
+      \{[\
+        \{ title: 'Camps Bay', subtitle: '21\'9625 Apr', body: '\uc0\u1575 \u1604 \u1575 \u1601 \u1578 \u1578 \u1575 \u1581 \u1610 \u1577  \u1575 \u1604 \u1576 \u1581 \u1585 \u1610 \u1577  \u1575 \u1604 \u1607 \u1575 \u1583 \u1574 \u1577  \u1601 \u1610  \u1603 \u1610 \u1576  \u1578 \u1575 \u1608 \u1606 ' \},\
+        \{ title: 'Botlierskop', subtitle: '25\'9626 Apr', body: '\uc0\u1604 \u1610 \u1604 \u1577  \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610  \u1608 \u1575 \u1604 \u1594 \u1585 \u1608 \u1576  \u1608 \u1575 \u1604 \u1588 \u1585 \u1608 \u1602 ' \},\
+        \{ title: 'Wilderness', subtitle: '26\'9630 Apr', body: '\uc0\u1575 \u1604 \u1607 \u1583 \u1608 \u1569  \u1575 \u1604 \u1587 \u1575 \u1581 \u1604 \u1610  \u1608 \u1575 \u1604 \u1580 \u1575 \u1585 \u1583 \u1606  \u1585 \u1608 \u1578 ' \},\
+        \{ title: 'Cape Town Finale', subtitle: '30 Apr\'962 May', body: '\uc0\u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1608 \u1575 \u1604 \u1582 \u1578 \u1575 \u1605  \u1575 \u1604 \u1571 \u1606 \u1610 \u1602  \u1602 \u1576 \u1604  \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 ' \},\
+      ].map((item, i) => (\
+        <div key=\{item.title\} className="relative rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">\
+          <div className="mb-3 flex items-center justify-between">\
+            <Badge tone="gold">Stop \{i + 1\}</Badge>\
+            \{i < 3 ? <span className="text-slate-300">\uc0\u8594 </span> : null\}\
+          </div>\
+          <h3 className="text-lg font-bold text-slate-900">\{item.title\}</h3>\
+          <p className="mt-1 text-sm text-slate-500">\{item.subtitle\}</p>\
+          <p className="mt-3 text-sm leading-7 text-slate-600">\{item.body\}</p>\
+        </div>\
+      ))\}\
+    </div>\
+  );\
+\
+  const PlacesExplorerTable = () => (\
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm">\
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 p-4">\
+        <div>\
+          <p className="text-sm font-bold text-slate-900">Places Explorer / Database</p>\
+          <p className="text-xs text-slate-500">\uc0\u1605 \u1589 \u1605 \u1605  \u1604 \u1610 \u1578 \u1608 \u1587 \u1593  \u1604 \u1575 \u1581 \u1602 \u1611 \u1575  \u1573 \u1604 \u1609  \u1606 \u1592 \u1575 \u1605  643 \u1605 \u1603 \u1575 \u1606 \u1611 \u1575 </p>\
+        </div>\
+        <div className="flex flex-wrap gap-2">\
+          <Badge tone="soft">Filter: City</Badge>\
+          <Badge tone="soft">Category</Badge>\
+          <Badge tone="soft">Honeymoon Fit</Badge>\
+          <Badge tone="soft">Best Time</Badge>\
+        </div>\
+      </div>\
+      <div className="overflow-x-auto">\
+        <table className="min-w-full text-right text-sm">\
+          <thead className="bg-stone-50 text-slate-700">\
+            <tr>\
+              <th className="px-4 py-4">Name</th>\
+              <th className="px-4 py-4">City</th>\
+              <th className="px-4 py-4">Category</th>\
+              <th className="px-4 py-4">Honeymoon Fit</th>\
+              <th className="px-4 py-4">Best Time</th>\
+              <th className="px-4 py-4">Action</th>\
+            </tr>\
+          </thead>\
+          <tbody>\
+            \{[...activities.slice(0, 10), ...restaurants.slice(0, 4)].map((place) => (\
+              <tr key=\{place.id\} className="border-t border-stone-100">\
+                <td className="px-4 py-4 font-semibold text-slate-900" dir="ltr">\{place.name\}</td>\
+                <td className="px-4 py-4 text-slate-600">\{place.city\}</td>\
+                <td className="px-4 py-4 text-slate-600">\{place.category\}</td>\
+                <td className="px-4 py-4 text-slate-600">\{place.honeymoonFit\}</td>\
+                <td className="px-4 py-4 text-slate-600">\{place.bestTime\}</td>\
+                <td className="px-4 py-4">\
+                  <a href=\{place.googleMaps\} target="_blank" rel="noreferrer" className="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">\
+                    Maps\
+                  </a>\
+                </td>\
+              </tr>\
+            ))\}\
+          </tbody>\
+        </table>\
+      </div>\
+      <div className="border-t border-stone-100 bg-stone-50 p-4 text-sm leading-7 text-slate-600">\
+        \uc0\u1580 \u1575 \u1607 \u1586  \u1605 \u1587 \u1578 \u1602 \u1576 \u1604 \u1575 \u1611  \u1604 \u1583 \u1593 \u1605  \u1575 \u1587 \u1578 \u1610 \u1585 \u1575 \u1583  CSV / JSON \u1608 \u1601 \u1602  Schema: Name, SmartLookup, City, Category, Subcategory, HoneymoonFit, BestTime, Rating, Website, Notes, GoogleMapsSearchURL, GoogleMapsDirectionsURL, LocationPrecision.\
+      </div>\
+    </div>\
+  );\
+\
+  return (\
+    <div dir="rtl" className="min-h-screen bg-[#f8f5ef] text-slate-900">\
+      <div className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">\
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">\
+          <div>\
+            <p className="text-[10px] uppercase tracking-[0.35em] text-amber-300" dir="ltr">Our First Journey Together</p>\
+            <p className="text-sm font-semibold text-white">\uc0\u1585 \u1581 \u1604 \u1577  \u1588 \u1607 \u1585  \u1575 \u1604 \u1593 \u1587 \u1604  | \u1587 \u1604 \u1610 \u1605 \u1575 \u1606  & \u1573 \u1587 \u1585 \u1575 \u1569 </p>\
+          </div>\
+          <nav className="hidden gap-2 md:flex">\
+            \{topSections.map((item) => (\
+              <a key=\{item.id\} href=\{`#$\{item.id\}`\} className="rounded-full px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">\
+                \{item.label\}\
+              </a>\
+            ))\}\
+          </nav>\
+        </div>\
+      </div>\
+\
+      <section id="home" className="relative overflow-hidden bg-slate-950">\
+        <div className="absolute inset-0">\
+          <img\
+            src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80"\
+            alt="South Africa"\
+            className="h-full w-full object-cover opacity-30"\
+          />\
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-[#f8f5ef]" />\
+        </div>\
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 md:px-6 md:pb-24 md:pt-24">\
+          <div className="max-w-3xl">\
+            <p className="mb-3 text-xs uppercase tracking-[0.45em] text-amber-300" dir="ltr">\
+              Luxury Mobile-First Honeymoon Planner\
+            </p>\
+            <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl">\
+              \{tripMeta.heroTitleAR\}\
+            </h1>\
+            <p className="mt-3 text-lg text-white/80" dir="ltr">\
+              \{tripMeta.heroTitleEN\}\
+            </p>\
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-white/85 md:text-base">\
+              \uc0\u1583 \u1604 \u1610 \u1604  \u1578 \u1601 \u1575 \u1593 \u1604 \u1610  \u1601 \u1575 \u1582 \u1585  \u1604 \u1588 \u1607 \u1585  \u1575 \u1604 \u1593 \u1587 \u1604  \u1601 \u1610  \u1580 \u1606 \u1608 \u1576  \u1571 \u1601 \u1585 \u1610 \u1602 \u1610 \u1575 \u1548  \u1605 \u1576 \u1606 \u1610  \u1604 \u1610 \u1582 \u1583 \u1605  \u1602 \u1576 \u1604  \u1575 \u1604 \u1587 \u1601 \u1585  \u1608 \u1571 \u1579 \u1606 \u1575 \u1569 \u1607 \u1548  \u1605 \u1593  \u1576 \u1585 \u1606 \u1575 \u1605 \u1580  \u1610 \u1608 \u1605 \u1610  \u1608 \u1575 \u1590 \u1581 \u1548  \u1585 \u1608 \u1575 \u1576 \u1591  \u1582 \u1585 \u1575 \u1574 \u1591  \u1605 \u1576 \u1575 \u1588 \u1585 \u1577 \u1548  \u1581 \u1580 \u1608 \u1586 \u1575 \u1578 \u1548  \u1576 \u1583 \u1575 \u1574 \u1604  \u1584 \u1603 \u1610 \u1577 \u1548  \u1608 \u1602 \u1575 \u1593 \u1583 \u1577  \u1576 \u1610 \u1575 \u1606 \u1575 \u1578  \u1602 \u1575 \u1576 \u1604 \u1577  \u1604 \u1604 \u1578 \u1608 \u1587 \u1593 .\
+            </p>\
+            <div className="mt-8 flex flex-wrap gap-3">\
+              <a href="#itinerary" className="rounded-2xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-300">\
+                Start the Journey\
+              </a>\
+              <a href="#explorer" className="rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15">\
+                View Full Plan\
+              </a>\
+            </div>\
+          </div>\
+\
+          <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-4">\
+            <StatCard label="\uc0\u1575 \u1604 \u1605 \u1583 \u1577 " value="17 Apr \u8594  3 May" />\
+            <StatCard label="\uc0\u1575 \u1604 \u1591 \u1575 \u1576 \u1593 " value="\u1601 \u1575 \u1582 \u1585  \'95 \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610  \'95 \u1605 \u1585 \u1610 \u1581 " />\
+            <StatCard label="\uc0\u1575 \u1604 \u1578 \u1606 \u1602 \u1604 " value="Self-drive" />\
+            <StatCard label="\uc0\u1575 \u1604 \u1605 \u1587 \u1575 \u1585 " value="Cape Town \u8594  Safari \u8594  Garden Route" />\
+          </div>\
+        </div>\
+      </section>\
+\
+      <main className="mx-auto max-w-7xl space-y-20 px-4 py-10 md:px-6 md:py-14">\
+        <section className="grid gap-4 md:grid-cols-4">\
+          \{[\
+            \{ title: 'Cape Town', body: '\uc0\u1605 \u1583 \u1610 \u1606 \u1577  \u1608 \u1573 \u1591 \u1604 \u1575 \u1604 \u1575 \u1578  \u1608 \u1605 \u1591 \u1575 \u1593 \u1605  \u1608 \u1605 \u1588 \u1575 \u1607 \u1583  \u1576 \u1575 \u1606 \u1608 \u1585 \u1575 \u1605 \u1610 \u1577 .' \},\
+            \{ title: 'Safari', body: '\uc0\u1594 \u1585 \u1608 \u1576  \u1608 \u1588 \u1585 \u1608 \u1602  \u1601 \u1610  \u1575 \u1604 \u1605 \u1581 \u1605 \u1610 \u1577  \u1576 \u1571 \u1580 \u1608 \u1575 \u1569  \u1605 \u1582 \u1578 \u1604 \u1601 \u1577  \u1578 \u1605 \u1575 \u1605 \u1611 \u1575 .' \},\
+            \{ title: 'Wilderness', body: '\uc0\u1607 \u1583 \u1608 \u1569  \u1575 \u1604 \u1576 \u1581 \u1585  \u1608 \u1606 \u1593 \u1608 \u1605 \u1577  \u1575 \u1604 \u1580 \u1575 \u1585 \u1583 \u1606  \u1585 \u1608 \u1578 .' \},\
+            \{ title: 'Finale', body: '\uc0\u1578 \u1587 \u1608 \u1602  \u1608 \u1582 \u1578 \u1575 \u1605  \u1571 \u1606 \u1610 \u1602  \u1602 \u1576 \u1604  \u1585 \u1581 \u1604 \u1577  \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 .' \},\
+          ].map((item) => (\
+            <div key=\{item.title\} className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">\
+              <p className="mb-2 text-xs uppercase tracking-[0.3em] text-amber-700" dir="ltr">Highlight</p>\
+              <h3 className="text-xl font-bold text-slate-900">\{item.title\}</h3>\
+              <p className="mt-3 text-sm leading-7 text-slate-600">\{item.body\}</p>\
+            </div>\
+          ))\}\
+        </section>\
+\
+        \{pageSections.slice(0, 3).map((section) => (\
+          <section id=\{section.id\} key=\{section.id\}>\
+            <SectionTitle eyebrow=\{section.title\} title=\{section.titleAr\} subtitle=\{section.body\} />\
+          </section>\
+        ))\}\
+\
+        <section id="flight">\
+          <SectionTitle eyebrow="Flight Plan" title="\uc0\u1582 \u1591 \u1577  \u1575 \u1604 \u1591 \u1610 \u1585 \u1575 \u1606 " subtitle="\u1582 \u1591  \u1586 \u1605 \u1606 \u1610  \u1608 \u1575 \u1590 \u1581  \u1604 \u1604 \u1585 \u1581 \u1604 \u1575 \u1578  \u1575 \u1604 \u1605 \u1572 \u1603 \u1583 \u1577  \u1605 \u1593  \u1605 \u1608 \u1575 \u1593 \u1610 \u1583  \u1575 \u1604 \u1605 \u1594 \u1575 \u1583 \u1585 \u1577  \u1608 \u1575 \u1604 \u1608 \u1589 \u1608 \u1604 ." />\
+          <FlightTimeline />\
+        </section>\
+\
+        <section id="stay">\
+          <SectionTitle eyebrow="Stay Plan" title="\uc0\u1582 \u1591 \u1577  \u1575 \u1604 \u1587 \u1603 \u1606 " subtitle="\u1603 \u1604  \u1575 \u1604 \u1601 \u1606 \u1575 \u1583 \u1602  \u1575 \u1604 \u1571 \u1587 \u1575 \u1587 \u1610 \u1577  \u1605 \u1593  \u1575 \u1604 \u1578 \u1608 \u1575 \u1585 \u1610 \u1582 \u1548  \u1575 \u1604 \u1582 \u1585 \u1575 \u1574 \u1591 \u1548  \u1608 \u1585 \u1608 \u1575 \u1576 \u1591  \u1575 \u1604 \u1581 \u1580 \u1586 ." />\
+          <StayPlanTable />\
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">\
+            \{hotels.map((hotel) => (\
+              <HotelCard key=\{hotel.id\} hotel=\{hotel\} />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="route">\
+          <SectionTitle eyebrow="Route Map" title="\uc0\u1605 \u1587 \u1575 \u1585  \u1575 \u1604 \u1585 \u1581 \u1604 \u1577 " subtitle="\u1585 \u1572 \u1610 \u1577  \u1587 \u1585 \u1610 \u1593 \u1577  \u1604 \u1578 \u1608 \u1586 \u1610 \u1593  \u1575 \u1604 \u1571 \u1610 \u1575 \u1605  \u1576 \u1610 \u1606  \u1603 \u1610 \u1576  \u1578 \u1575 \u1608 \u1606  \u1608 \u1575 \u1604 \u1587 \u1601 \u1575 \u1585 \u1610  \u1608 \u1575 \u1604 \u1580 \u1575 \u1585 \u1583 \u1606  \u1585 \u1608 \u1578  \u1608 \u1575 \u1604 \u1593 \u1608 \u1583 \u1577 ." />\
+          <RouteMapSection />\
+        </section>\
+\
+        <section id="itinerary">\
+          <SectionTitle\
+            eyebrow="Daily Itinerary"\
+            title="\uc0\u1575 \u1604 \u1576 \u1585 \u1606 \u1575 \u1605 \u1580  \u1575 \u1604 \u1610 \u1608 \u1605 \u1610 "\
+            subtitle="\uc0\u1603 \u1604  \u1610 \u1608 \u1605  \u1602 \u1575 \u1576 \u1604  \u1604 \u1604 \u1601 \u1578 \u1581  \u1605 \u1593  \u1575 \u1604 \u1578 \u1608 \u1602 \u1610 \u1578  \u1575 \u1604 \u1605 \u1602 \u1578 \u1585 \u1581 \u1548  \u1605 \u1604 \u1575 \u1581 \u1592 \u1575 \u1578  \u1575 \u1604 \u1591 \u1575 \u1602 \u1577 \u1548  \u1581 \u1587 \u1575 \u1587 \u1610 \u1577  \u1575 \u1604 \u1581 \u1580 \u1586 \u1548  \u1608 \u1575 \u1604 \u1571 \u1605 \u1575 \u1603 \u1606  \u1575 \u1604 \u1605 \u1585 \u1578 \u1576 \u1591 \u1577  \u1605 \u1593  \u1576 \u1583 \u1575 \u1574 \u1604  \u1584 \u1603 \u1610 \u1577 ."\
+          />\
+          <div className="mb-5 rounded-[28px] border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">\
+            <p className="font-bold">\uc0\u1605 \u1604 \u1575 \u1581 \u1592 \u1577  \u1605 \u1608 \u1587 \u1605 \u1610 \u1577  \u1605 \u1607 \u1605 \u1577 </p>\
+            <p className="mt-2">\uc0\u1610 \u1608 \u1605  Hermanus \u1580 \u1605 \u1610 \u1604  \u1576 \u1589 \u1585 \u1610 \u1611 \u1575 \u1548  \u1604 \u1603 \u1606  \u1571 \u1576 \u1585 \u1610 \u1604  \u1582 \u1575 \u1585 \u1580  \u1584 \u1585 \u1608 \u1577  \u1605 \u1608 \u1587 \u1605  \u1575 \u1604 \u1581 \u1610 \u1578 \u1575 \u1606 \u1548  \u1604 \u1584 \u1604 \u1603  \u1575 \u1604 \u1602 \u1575 \u1585 \u1576  \u1610 \u1576 \u1602 \u1609  \u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 \u1611 \u1575  \u1608 \u1605 \u1606  \u1571 \u1580 \u1604  \u1575 \u1604 \u1605 \u1588 \u1607 \u1583  \u1571 \u1603 \u1579 \u1585  \u1605 \u1606  \u1590 \u1605 \u1575 \u1606  \u1575 \u1604 \u1605 \u1588 \u1575 \u1607 \u1583 \u1577 .</p>\
+          </div>\
+          <div className="space-y-5">\
+            \{dailyPlans.map((day, idx) => (\
+              <DayCard key=\{day.id\} day=\{day\} index=\{idx\} />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="restaurants">\
+          <SectionTitle eyebrow="Restaurants" title="\uc0\u1575 \u1604 \u1605 \u1591 \u1575 \u1593 \u1605  \u1608 \u1575 \u1604 \u1605 \u1602 \u1575 \u1607 \u1610 " subtitle="\u1578 \u1585 \u1588 \u1610 \u1581 \u1575 \u1578  \u1605 \u1608 \u1586 \u1593 \u1577  \u1593 \u1604 \u1609  \u1575 \u1604 \u1605 \u1606 \u1575 \u1591 \u1602  \u1605 \u1593  \u1573 \u1576 \u1585 \u1575 \u1586  \u1575 \u1604 \u1582 \u1610 \u1575 \u1585 \u1575 \u1578  \u1575 \u1604 \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 \u1577  \u1608 \u1575 \u1604 \u1587 \u1607 \u1604 \u1577  \u1571 \u1579 \u1606 \u1575 \u1569  \u1575 \u1604 \u1591 \u1585 \u1610 \u1602 ." />\
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">\
+            \{restaurants.map((place) => (\
+              <PlaceCard key=\{place.id\} place=\{place\} />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="activities">\
+          <SectionTitle eyebrow="Activities" title="\uc0\u1575 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577 " subtitle="\u1575 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577  \u1575 \u1604 \u1571 \u1587 \u1575 \u1587 \u1610 \u1577  \u1605 \u1602 \u1587 \u1605 \u1577  \u1605 \u1593  \u1605 \u1583 \u1577  \u1578 \u1602 \u1585 \u1610 \u1576 \u1610 \u1577 \u1548  \u1581 \u1587 \u1575 \u1587 \u1610 \u1577  \u1575 \u1604 \u1591 \u1602 \u1587 \u1548  \u1608 \u1585 \u1608 \u1575 \u1576 \u1591  \u1575 \u1604 \u1581 \u1580 \u1586  \u1608 \u1575 \u1604 \u1582 \u1585 \u1575 \u1574 \u1591 ." />\
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">\
+            \{activities.map((place) => (\
+              <PlaceCard key=\{place.id\} place=\{place\} />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="shopping">\
+          <SectionTitle eyebrow="Markets & Shopping" title="\uc0\u1575 \u1604 \u1571 \u1587 \u1608 \u1575 \u1602  \u1608 \u1575 \u1604 \u1578 \u1587 \u1608 \u1602 " subtitle="\u1571 \u1605 \u1575 \u1603 \u1606  \u1575 \u1604 \u1607 \u1583 \u1575 \u1610 \u1575 \u1548  \u1575 \u1604 \u1578 \u1587 \u1608 \u1602  \u1575 \u1604 \u1606 \u1607 \u1575 \u1574 \u1610 \u1548  \u1608 \u1575 \u1604 \u1571 \u1587 \u1608 \u1575 \u1602  \u1575 \u1604 \u1605 \u1606 \u1575 \u1587 \u1576 \u1577  \u1604 \u1604 \u1582 \u1578 \u1575 \u1605 ." />\
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">\
+            \{marketsAndShopping.map((place) => (\
+              <PlaceCard key=\{place.id\} place=\{place\} />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="packing">\
+          <SectionTitle eyebrow="Notes & Tips" title="\uc0\u1575 \u1604 \u1578 \u1580 \u1607 \u1610 \u1586 \u1575 \u1578  \u1608 \u1575 \u1604 \u1605 \u1604 \u1575 \u1581 \u1592 \u1575 \u1578 " subtitle="\u1602 \u1575 \u1574 \u1605 \u1577  \u1593 \u1605 \u1604 \u1610 \u1577  \u1605 \u1582 \u1578 \u1589 \u1585 \u1577  \u1571 \u1579 \u1606 \u1575 \u1569  \u1575 \u1604 \u1587 \u1601 \u1585 ." />\
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">\
+            \{pageSections.find((s) => s.id === 'packing')?.bullets.map((item) => (\
+              <div key=\{item\} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-sm text-sm leading-7 text-slate-700">\
+                \{item\}\
+              </div>\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="links">\
+          <SectionTitle eyebrow="Useful Links" title="\uc0\u1575 \u1604 \u1585 \u1608 \u1575 \u1576 \u1591  \u1575 \u1604 \u1605 \u1601 \u1610 \u1583 \u1577 " subtitle="\u1605 \u1580 \u1605 \u1608 \u1593 \u1577  \u1605 \u1585 \u1603 \u1586 \u1577  \u1605 \u1606  \u1585 \u1608 \u1575 \u1576 \u1591  \u1575 \u1604 \u1601 \u1606 \u1575 \u1583 \u1602  \u1608 \u1575 \u1604 \u1571 \u1606 \u1588 \u1591 \u1577  \u1575 \u1604 \u1571 \u1587 \u1575 \u1587 \u1610 \u1577  \u1604 \u1601 \u1578 \u1581 \u1607 \u1575  \u1576 \u1587 \u1585 \u1593 \u1577  \u1571 \u1579 \u1606 \u1575 \u1569  \u1575 \u1604 \u1585 \u1581 \u1604 \u1577 ." />\
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">\
+            \{quickLinks.map((item) => (\
+              <div key=\{`$\{item.group\}-$\{item.name\}`\} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-sm">\
+                <Badge tone="soft">\{item.group\}</Badge>\
+                <h3 className="mt-3 text-base font-bold text-slate-900" dir="ltr">\{item.name\}</h3>\
+                <ActionButtons map=\{item.googleMaps\} official=\{item.officialWebsite\} booking=\{item.bookingUrl\} />\
+              </div>\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="explorer">\
+          <SectionTitle eyebrow="Places Explorer / Database" title="\uc0\u1605 \u1587 \u1578 \u1603 \u1588 \u1601  \u1575 \u1604 \u1571 \u1605 \u1575 \u1603 \u1606 " subtitle="\u1608 \u1575 \u1580 \u1607 \u1577  \u1571 \u1608 \u1604 \u1610 \u1577  \u1580 \u1575 \u1607 \u1586 \u1577  \u1604 \u1604 \u1578 \u1608 \u1587 \u1593  \u1604 \u1575 \u1581 \u1602 \u1611 \u1575  \u1608 \u1575 \u1587 \u1578 \u1610 \u1585 \u1575 \u1583  \u1602 \u1575 \u1593 \u1583 \u1577  \u1576 \u1610 \u1575 \u1606 \u1575 \u1578  643 \u1605 \u1603 \u1575 \u1606 \u1611 \u1575  \u1603 \u1575 \u1605 \u1604 \u1577 ." />\
+          <PlacesExplorerTable />\
+        </section>\
+\
+        <section id="alternatives">\
+          <SectionTitle eyebrow="Backup / Secondary Places" title="\uc0\u1575 \u1604 \u1576 \u1583 \u1575 \u1574 \u1604  \u1575 \u1604 \u1575 \u1581 \u1578 \u1610 \u1575 \u1591 \u1610 \u1577 " subtitle="\u1582 \u1610 \u1575 \u1585 \u1575 \u1578  \u1585 \u1575 \u1602 \u1610 \u1577  \u1571 \u1608  \u1593 \u1605 \u1604 \u1610 \u1577  \u1578 \u1615 \u1587 \u1578 \u1582 \u1583 \u1605  \u1593 \u1606 \u1583  \u1578 \u1594 \u1610 \u1610 \u1585  \u1575 \u1604 \u1601 \u1606 \u1575 \u1583 \u1602  \u1571 \u1608  \u1575 \u1604 \u1585 \u1594 \u1576 \u1577  \u1601 \u1610  \u1578 \u1585 \u1602 \u1610 \u1577  \u1575 \u1604 \u1578 \u1580 \u1585 \u1576 \u1577  \u1571 \u1608  \u1578 \u1576 \u1583 \u1610 \u1604  \u1575 \u1604 \u1605 \u1581 \u1591 \u1575 \u1578 ." />\
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">\
+            \{backupPlaces.map((place) => (\
+              <PlaceCard key=\{place.id\} place=\{place\} type="backup" />\
+            ))\}\
+          </div>\
+        </section>\
+\
+        <section id="memories" className="overflow-hidden rounded-[36px] bg-slate-950 px-6 py-12 text-white md:px-10">\
+          <p className="text-xs uppercase tracking-[0.35em] text-amber-300" dir="ltr">Final Memories</p>\
+          <h2 className="mt-3 text-3xl font-bold md:text-5xl">\uc0\u1582 \u1578 \u1575 \u1605  \u1575 \u1604 \u1585 \u1581 \u1604 \u1577  \u1575 \u1604 \u1571 \u1608 \u1604 \u1609  \u1605 \u1593 \u1611 \u1575 </h2>\
+          <p className="mt-5 max-w-3xl text-sm leading-8 text-white/80 md:text-base">\
+            \uc0\u1607 \u1584 \u1575  \u1575 \u1604 \u1605 \u1608 \u1602 \u1593  \u1604 \u1610 \u1587  \u1605 \u1580 \u1585 \u1583  \u1580 \u1583 \u1608 \u1604 \u1548  \u1576 \u1604  \u1585 \u1601 \u1610 \u1602  \u1606 \u1575 \u1593 \u1605  \u1608 \u1587 \u1585 \u1610 \u1593  \u1608 \u1608 \u1575 \u1590 \u1581  \u1604 \u1585 \u1581 \u1604 \u1578 \u1603 \u1605 \u1575 . \u1589 \u1615 \u1605 \u1605  \u1604 \u1610 \u1581 \u1605 \u1604  \u1604 \u1581 \u1592 \u1575 \u1578  \u1575 \u1604 \u1576 \u1583 \u1575 \u1610 \u1577 \u1548  \u1608 \u1610 \u1582 \u1601 \u1601  \u1575 \u1604 \u1602 \u1585 \u1575 \u1585  \u1571 \u1579 \u1606 \u1575 \u1569  \u1575 \u1604 \u1591 \u1585 \u1610 \u1602 \u1548  \u1608 \u1610 \u1580 \u1605 \u1593  \u1576 \u1610 \u1606  \u1575 \u1604 \u1585 \u1608 \u1605 \u1575 \u1606 \u1587 \u1610 \u1577  \u1608 \u1575 \u1604 \u1578 \u1585 \u1578 \u1610 \u1576  \u1601 \u1610  \u1578 \u1580 \u1585 \u1576 \u1577  \u1608 \u1575 \u1581 \u1583 \u1577 .\
+          </p>\
+          <div className="mt-8 flex flex-wrap gap-3">\
+            <a href="#home" className="rounded-2xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950">\
+              \uc0\u1575 \u1604 \u1593 \u1608 \u1583 \u1577  \u1604 \u1604 \u1576 \u1583 \u1575 \u1610 \u1577 \
+            </a>\
+            <a href="#itinerary" className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white">\
+              \uc0\u1601 \u1578 \u1581  \u1575 \u1604 \u1576 \u1585 \u1606 \u1575 \u1605 \u1580  \u1575 \u1604 \u1610 \u1608 \u1605 \u1610 \
+            </a>\
+          </div>\
+        </section>\
+      </main>\
+\
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-stone-200 bg-white/95 px-3 py-3 backdrop-blur-xl md:hidden">\
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-2">\
+          \{topSections.map((item) => (\
+            <a key=\{item.id\} href=\{`#$\{item.id\}`\} className="rounded-2xl bg-stone-100 px-2 py-3 text-center text-[11px] font-semibold text-slate-700">\
+              \{item.label\}\
+            </a>\
+          ))\}\
+        </div>\
+      </div>\
+    </div>\
+  );\
+\}\
+}
