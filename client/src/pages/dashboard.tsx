@@ -400,7 +400,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]" dir="rtl">
+    <div className="min-h-screen pb-20 md:pb-0 bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]" dir="rtl">
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200/30 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">

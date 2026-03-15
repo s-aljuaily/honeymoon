@@ -50,23 +50,23 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
         const completed = activity.completed;
         const icon = leaflet.divIcon({
           className: "map-pin-hover",
-          html: `<div style="background:${completed ? '#22c55e' : '#14b8a6'};width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;${completed ? 'box-shadow:0 0 14px rgba(34,197,94,0.5);' : ''}">
+          html: `<div style="background:${completed ? '#22c55e' : '#14b8a6'};width:32px;height:32px;border-radius:50%;border:3px solid white;box-shadow:0 2px 12px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;${completed ? 'box-shadow:0 0 16px rgba(34,197,94,0.5);' : ''}">
             ${completed
               ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none"/></svg>'
               : `${idx + 1}`
             }
           </div>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -16],
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -18],
         });
 
         const marker = leaflet.marker([activity.latitude!, activity.longitude!], { icon }).addTo(map);
         const popupEl = document.createElement("div");
-        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:6px 2px;min-width:120px;";
+        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:8px 4px;min-width:150px;";
         if (completed) {
           const badge = document.createElement("div");
-          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:11px;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:4px;font-weight:600;";
+          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:11px;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:6px;font-weight:600;";
           badge.textContent = "✓ تمت الزيارة";
           popupEl.appendChild(badge);
           popupEl.appendChild(document.createElement("br"));
@@ -123,7 +123,7 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
   }
 
   return (
-    <Card className="border-0 bg-white/80 backdrop-blur-sm overflow-hidden" data-testid="trip-map">
+    <Card className="border-0 bg-white/[0.08] backdrop-blur-sm overflow-hidden border-white/[0.1]" data-testid="trip-map">
       <CardContent className="p-0">
         <div ref={mapRef} className="h-[300px] md:h-[400px] w-full rounded-lg" />
       </CardContent>

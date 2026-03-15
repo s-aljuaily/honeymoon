@@ -6,9 +6,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
+import DayGuide from "@/pages/day-guide";
+import Bookings from "@/pages/bookings";
 import Flights from "@/pages/flights";
 import Weather from "@/pages/weather";
 import LoveLetter from "@/pages/love-letter";
+import BottomNav from "@/components/bottom-nav";
 
 function Router() {
   return (
@@ -16,6 +19,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/dashboard/:dayNumber" component={Dashboard} />
+      <Route path="/day/:dayNumber" component={DayGuide} />
+      <Route path="/bookings" component={Bookings} />
       <Route path="/flights" component={Flights} />
       <Route path="/weather" component={Weather} />
       <Route path="/love-messages" component={LoveLetter} />
@@ -31,6 +36,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <BottomNav />
       </TooltipProvider>
     </QueryClientProvider>
   );
