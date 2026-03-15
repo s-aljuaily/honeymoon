@@ -46,27 +46,27 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
         maxZoom: 19,
       }).addTo(map);
 
-      activitiesWithCoords.forEach((activity) => {
+      activitiesWithCoords.forEach((activity, idx) => {
         const completed = activity.completed;
         const icon = leaflet.divIcon({
           className: "map-pin-hover",
-          html: `<div style="background:${completed ? '#22c55e' : '#14b8a6'};width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;${completed ? 'box-shadow:0 0 12px rgba(34,197,94,0.4);' : ''}">
+          html: `<div style="background:${completed ? '#22c55e' : '#14b8a6'};width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;${completed ? 'box-shadow:0 0 14px rgba(34,197,94,0.5);' : ''}">
             ${completed
               ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none"/></svg>'
-              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#14b8a6"/></svg>'
+              : `${idx + 1}`
             }
           </div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
-          popupAnchor: [0, -14],
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16],
         });
 
         const marker = leaflet.marker([activity.latitude!, activity.longitude!], { icon }).addTo(map);
         const popupEl = document.createElement("div");
-        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:4px 0;min-width:100px;";
+        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:6px 2px;min-width:120px;";
         if (completed) {
           const badge = document.createElement("div");
-          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;";
+          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:11px;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:4px;font-weight:600;";
           badge.textContent = "✓ تمت الزيارة";
           popupEl.appendChild(badge);
           popupEl.appendChild(document.createElement("br"));
@@ -82,11 +82,26 @@ export default function TripMap({ activities, dayId }: TripMapProps) {
           timeSpan.textContent = activity.time;
           popupEl.appendChild(timeSpan);
         }
+        if (activity.directionsUrl || activity.mapUrl) {
+          popupEl.appendChild(document.createElement("br"));
+          const link = document.createElement("a");
+          link.href = activity.directionsUrl || activity.mapUrl || "";
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:#14b8a6;font-size:12px;font-weight:600;text-decoration:none;background:#f0fdfa;padding:4px 10px;border-radius:8px;";
+          link.textContent = "🧭 الاتجاهات";
+          popupEl.appendChild(link);
+        }
         marker.bindPopup(popupEl);
       });
 
       if (bounds.length > 1) {
         map.fitBounds(bounds, { padding: [30, 30] });
+      }
+
+      if (activitiesWithCoords.length > 1) {
+        const routePoints: [number, number][] = activitiesWithCoords.map(a => [a.latitude!, a.longitude!]);
+        leaflet.polyline(routePoints, { color: "#14b8a6", weight: 2.5, opacity: 0.5, dashArray: "8, 8" }).addTo(map);
       }
 
       mapInstanceRef.current = map;

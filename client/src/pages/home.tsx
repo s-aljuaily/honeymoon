@@ -5,8 +5,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Calendar, MapPin, Plane, Heart, ChevronDown,
   Compass, Mountain, TreePine, Sparkles, Waves,
-  Hotel as HotelIcon, Utensils, ExternalLink, Bed,
-  Navigation, Globe, Link2, Trophy, TrendingUp,
+  Hotel as HotelIcon, Utensils, Bed,
+  Navigation, Globe, Link2, Trophy,
   CircleDot, CheckCircle2, Plus, Minus, Sun, Star
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -75,10 +75,10 @@ function CountdownTimer() {
     <div className="flex gap-3 md:gap-5 justify-center" data-testid="countdown-timer">
       {units.map((unit) => (
         <div key={unit.label} className="text-center">
-          <div className="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[65px] md:min-w-[90px] border border-white/20 shadow-lg">
+          <div className="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 md:px-6 md:py-4 min-w-[65px] md:min-w-[90px] border border-white/25 shadow-lg">
             <span className="text-3xl md:text-5xl font-bold text-white tabular-nums">{String(unit.value).padStart(2, "0")}</span>
           </div>
-          <span className="text-xs md:text-sm text-white/70 mt-2 block font-medium">{unit.label}</span>
+          <span className="text-xs md:text-sm text-white/80 mt-2 block font-medium">{unit.label}</span>
         </div>
       ))}
     </div>
@@ -143,15 +143,15 @@ function TripProgressBar({ completedActivities, totalActivities, completedRestau
       className="max-w-4xl mx-auto px-4"
       data-testid="trip-progress-bar"
     >
-      <div className="bg-white/[0.06] backdrop-blur-sm rounded-2xl p-6 border border-white/[0.08]">
+      <div className="bg-white/[0.08] backdrop-blur-sm rounded-2xl p-6 border border-white/[0.12]">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-400" />
-            <span className="text-white/80 font-medium text-sm">تقدم الرحلة</span>
+            <span className="text-white/90 font-medium text-sm">تقدم الرحلة</span>
           </div>
           <span className="text-2xl font-bold text-white">{percentage}%</span>
         </div>
-        <div className="h-3 bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="h-3 bg-white/[0.08] rounded-full overflow-hidden">
           <motion.div
             className="h-full rounded-full"
             style={{ background: "linear-gradient(90deg, #14b8a6, #22c55e, #f59e0b, #8b5cf6)" }}
@@ -161,7 +161,7 @@ function TripProgressBar({ completedActivities, totalActivities, completedRestau
             transition={{ duration: 1.5, ease: "easeOut" }}
           />
         </div>
-        <div className="flex justify-between mt-3 text-xs text-white/50">
+        <div className="flex justify-between mt-3 text-xs text-white/60">
           <span className="flex items-center gap-1"><Compass className="w-3 h-3" /> {completedActivities}/{totalActivities} فعالية</span>
           <span className="flex items-center gap-1"><Utensils className="w-3 h-3" /> {completedRestaurants}/{totalRestaurants} مطعم</span>
         </div>
@@ -193,7 +193,7 @@ function FullTripMap({ activities }: { activities: Activity[] }) {
 
       const dayToColor: Record<number, string> = {};
       const palette = ["#14b8a6", "#22c55e", "#f59e0b", "#8b5cf6"];
-      const dayIds = [...new Set(activitiesWithCoords.map(a => a.dayId))].sort((a, b) => a - b);
+      const dayIds = Array.from(new Set(activitiesWithCoords.map(a => a.dayId))).sort((a, b) => a - b);
       dayIds.forEach((did, i) => { dayToColor[did] = palette[Math.min(Math.floor(i / 3), palette.length - 1)]; });
 
       activitiesWithCoords.forEach((activity) => {
@@ -201,14 +201,16 @@ function FullTripMap({ activities }: { activities: Activity[] }) {
         const completed = activity.completed;
         const icon = leaflet.divIcon({
           className: "map-pin-hover",
-          html: `<div style="background:${completed ? '#22c55e' : color};width:18px;height:18px;border-radius:50%;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.25);${completed ? 'box-shadow:0 0 14px rgba(34,197,94,0.5);' : ''}"></div>`,
-          iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -12],
+          html: `<div style="background:${completed ? '#22c55e' : color};width:24px;height:24px;border-radius:50%;border:3px solid white;box-shadow:0 2px 12px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;${completed ? 'box-shadow:0 0 16px rgba(34,197,94,0.5);' : ''}">
+            ${completed ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" fill="none"/></svg>' : ''}
+          </div>`,
+          iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14],
         });
         const popupEl = document.createElement("div");
-        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:6px 2px;min-width:120px;";
+        popupEl.style.cssText = "text-align:center;direction:rtl;font-family:Tajawal,sans-serif;padding:8px 4px;min-width:140px;";
         if (completed) {
           const badge = document.createElement("div");
-          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;";
+          badge.style.cssText = "background:#dcfce7;color:#16a34a;font-size:11px;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:6px;font-weight:600;";
           badge.textContent = "✓ تمت الزيارة";
           popupEl.appendChild(badge);
           popupEl.appendChild(document.createElement("br"));
@@ -224,16 +226,38 @@ function FullTripMap({ activities }: { activities: Activity[] }) {
           ts.textContent = activity.time;
           popupEl.appendChild(ts);
         }
+        if (activity.directionsUrl || activity.mapUrl) {
+          popupEl.appendChild(document.createElement("br"));
+          const link = document.createElement("a");
+          link.href = activity.directionsUrl || activity.mapUrl || "";
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:#14b8a6;font-size:12px;font-weight:600;text-decoration:none;background:#f0fdfa;padding:4px 10px;border-radius:8px;";
+          link.textContent = "🧭 الاتجاهات";
+          popupEl.appendChild(link);
+        }
         leaflet.marker([activity.latitude!, activity.longitude!], { icon }).addTo(map).bindPopup(popupEl);
       });
       if (bounds.length > 1) map.fitBounds(bounds, { padding: [50, 50] });
 
-      const routePoints: [number, number][] = [];
-      const sortedActivities = [...activitiesWithCoords].sort((a, b) => a.dayId - b.dayId);
-      sortedActivities.forEach(a => routePoints.push([a.latitude!, a.longitude!]));
-      if (routePoints.length > 1) {
-        leaflet.polyline(routePoints, { color: "#14b8a6", weight: 2.5, opacity: 0.5, dashArray: "8, 8" }).addTo(map);
+      const sortedByDay = [...activitiesWithCoords].sort((a, b) => a.dayId - b.dayId);
+      const routeByStation: Record<string, [number, number][]> = {};
+      sortedByDay.forEach(a => {
+        const color = dayToColor[a.dayId] || "#14b8a6";
+        if (!routeByStation[color]) routeByStation[color] = [];
+        routeByStation[color].push([a.latitude!, a.longitude!]);
+      });
+      Object.entries(routeByStation).forEach(([color, points]) => {
+        if (points.length > 1) {
+          leaflet.polyline(points, { color, weight: 3, opacity: 0.6, dashArray: "8, 8" }).addTo(map);
+        }
+      });
+
+      const allRoutePoints: [number, number][] = sortedByDay.map(a => [a.latitude!, a.longitude!]);
+      if (allRoutePoints.length > 1) {
+        leaflet.polyline(allRoutePoints, { color: "#94a3b8", weight: 1.5, opacity: 0.3, dashArray: "4, 6" }).addTo(map);
       }
+
       mapInstanceRef.current = map;
     };
     initMap();
@@ -242,20 +266,20 @@ function FullTripMap({ activities }: { activities: Activity[] }) {
 
   if (activities.length > 0 && activitiesWithCoords.length === 0) {
     return (
-      <div className="w-full flex items-center justify-center bg-white/[0.04] rounded-2xl" style={{ minHeight: "500px" }}>
+      <div className="w-full flex items-center justify-center bg-white/[0.06] rounded-2xl" style={{ minHeight: "500px" }}>
         <div className="text-center">
-          <MapPin className="w-10 h-10 text-white/30 mx-auto mb-3" />
-          <p className="text-white/40 text-sm">لا توجد إحداثيات للفعاليات حالياً</p>
+          <MapPin className="w-10 h-10 text-white/40 mx-auto mb-3" />
+          <p className="text-white/50 text-sm">لا توجد إحداثيات للفعاليات حالياً</p>
         </div>
       </div>
     );
   }
   if (activitiesWithCoords.length === 0) {
     return (
-      <div className="w-full flex items-center justify-center bg-white/[0.04] rounded-2xl" style={{ minHeight: "500px" }}>
+      <div className="w-full flex items-center justify-center bg-white/[0.06] rounded-2xl" style={{ minHeight: "500px" }}>
         <div className="text-center">
-          <MapPin className="w-10 h-10 text-white/30 mx-auto mb-3 animate-pulse" />
-          <p className="text-white/40 text-sm">جاري تحميل الخريطة...</p>
+          <MapPin className="w-10 h-10 text-white/40 mx-auto mb-3 animate-pulse" />
+          <p className="text-white/50 text-sm">جاري تحميل الخريطة...</p>
         </div>
       </div>
     );
@@ -299,33 +323,34 @@ function InteractiveActivity({ activity, accentColor }: { activity: Activity; ac
     <div
       className={`flex items-center gap-2 py-2.5 px-3 rounded-lg transition-all duration-300 group ${
         activity.completed
-          ? "bg-green-500/15 hover:bg-green-500/20"
+          ? "bg-green-500/20 hover:bg-green-500/25"
           : "hover:bg-white/[0.08]"
       } ${toggleMutation.isPending ? "opacity-50 scale-95" : ""}`}
       data-testid={`activity-item-${activity.id}`}
     >
-      <button
+      <motion.button
         onClick={() => toggleMutation.mutate()}
         disabled={toggleMutation.isPending}
         className="shrink-0 p-0.5 transition-transform active:scale-90"
+        whileTap={{ scale: 0.85 }}
         data-testid={`activity-toggle-${activity.id}`}
       >
         {activity.completed ? (
-          <CheckCircle2 className="w-5 h-5 text-green-400 drop-shadow-[0_0_6px_rgba(34,197,94,0.5)]" />
+          <CheckCircle2 className="w-6 h-6 text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
         ) : (
-          <CircleDot className="w-5 h-5 opacity-40 group-hover:opacity-70 transition-opacity" style={{ color: accentColor }} />
+          <CircleDot className="w-5 h-5 opacity-50 group-hover:opacity-80 transition-opacity" style={{ color: accentColor }} />
         )}
-      </button>
+      </motion.button>
       <div className="flex-1 min-w-0 text-right">
-        <span className={`text-sm block transition-all ${activity.completed ? "text-green-300/90 line-through" : "text-white/80 group-hover:text-white/95"}`}>
+        <span className={`text-sm block transition-all ${activity.completed ? "text-green-300 line-through" : "text-white/85 group-hover:text-white"}`}>
           {activity.nameAr}
         </span>
         {activity.notes && !noteUrls.length && (
-          <span className="text-[10px] text-white/35 block truncate">{activity.notes}</span>
+          <span className="text-[10px] text-white/45 block truncate">{activity.notes}</span>
         )}
       </div>
       {activity.time && (
-        <span className="text-[10px] text-white/40 shrink-0 bg-white/[0.06] px-2 py-0.5 rounded-md">{activity.time}</span>
+        <span className="text-[10px] text-white/55 shrink-0 bg-white/[0.08] px-2 py-0.5 rounded-md font-medium">{activity.time}</span>
       )}
       {noteUrls.length > 0 && (
         <a
@@ -333,19 +358,19 @@ function InteractiveActivity({ activity, accentColor }: { activity: Activity; ac
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-blue-400/60 hover:text-blue-400 transition-colors"
+          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-blue-400/70 hover:text-blue-400 transition-colors"
           data-testid={`activity-note-link-${activity.id}`}
         >
           <Link2 className="w-3.5 h-3.5" />
         </a>
       )}
-      {activity.mapUrl && (
+      {(activity.directionsUrl || activity.mapUrl) && (
         <a
-          href={activity.mapUrl}
+          href={activity.directionsUrl || activity.mapUrl || ""}
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-white/35 hover:text-white/70 transition-colors"
+          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-white/45 hover:text-white/80 transition-colors"
           data-testid={`activity-map-${activity.id}`}
         >
           <Navigation className="w-3.5 h-3.5" />
@@ -370,36 +395,37 @@ function InteractiveRestaurant({ restaurant, accentColor }: { restaurant: Restau
     <div
       className={`flex items-center gap-2 py-2.5 px-3 rounded-lg transition-all duration-300 group ${
         restaurant.completed
-          ? "bg-green-500/15 hover:bg-green-500/20"
+          ? "bg-green-500/20 hover:bg-green-500/25"
           : "hover:bg-white/[0.08]"
       } ${toggleMutation.isPending ? "opacity-50 scale-95" : ""}`}
       data-testid={`restaurant-item-${restaurant.id}`}
     >
-      <button
+      <motion.button
         onClick={() => toggleMutation.mutate()}
         disabled={toggleMutation.isPending}
         className="shrink-0 p-0.5 transition-transform active:scale-90"
+        whileTap={{ scale: 0.85 }}
         data-testid={`restaurant-toggle-${restaurant.id}`}
       >
         {restaurant.completed ? (
-          <CheckCircle2 className="w-5 h-5 text-green-400 drop-shadow-[0_0_6px_rgba(34,197,94,0.5)]" />
+          <CheckCircle2 className="w-6 h-6 text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
         ) : (
-          <Utensils className="w-4 h-4 text-amber-400/50 group-hover:text-amber-400/80 transition-opacity" />
+          <Utensils className="w-4 h-4 text-amber-400/60 group-hover:text-amber-400/90 transition-opacity" />
         )}
-      </button>
-      <span className={`text-sm flex-1 text-right transition-all ${restaurant.completed ? "text-green-300/90 line-through" : "text-white/75 group-hover:text-white/90"}`}>
+      </motion.button>
+      <span className={`text-sm flex-1 text-right transition-all ${restaurant.completed ? "text-green-300 line-through" : "text-white/85 group-hover:text-white"}`}>
         {restaurant.nameAr}
       </span>
       {restaurant.typeAr && (
-        <span className="text-[10px] text-white/30 shrink-0 bg-white/[0.05] px-2 py-0.5 rounded-md">{restaurant.typeAr}</span>
+        <span className="text-[10px] text-white/45 shrink-0 bg-white/[0.07] px-2 py-0.5 rounded-md">{restaurant.typeAr}</span>
       )}
-      {restaurant.mapUrl && (
+      {(restaurant.directionsUrl || restaurant.mapUrl) && (
         <a
-          href={restaurant.mapUrl}
+          href={restaurant.directionsUrl || restaurant.mapUrl || ""}
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-white/35 hover:text-white/70 transition-colors"
+          className="shrink-0 p-1 rounded-md hover:bg-white/10 text-white/45 hover:text-white/80 transition-colors"
           data-testid={`restaurant-map-${restaurant.id}`}
         >
           <Navigation className="w-3.5 h-3.5" />
@@ -424,36 +450,36 @@ function ExpandableDay({
   return (
     <div
       className="rounded-xl overflow-hidden transition-all duration-300"
-      style={{ borderRight: `4px solid ${accentColor}${expanded ? '90' : '50'}`, background: expanded ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.03)" }}
+      style={{ borderRight: `4px solid ${accentColor}${expanded ? '' : '80'}`, background: expanded ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.04)" }}
       data-testid={`day-expand-${day.dayNumber}`}
     >
-      <div className="flex items-center gap-3 p-3 md:p-4 cursor-pointer hover:bg-white/[0.04] transition-colors" onClick={() => setExpanded(!expanded)}>
-        <div className="rounded-xl w-12 h-12 flex flex-col items-center justify-center shrink-0" style={{ backgroundColor: accentColor + "30" }}>
+      <div className="flex items-center gap-3 p-3 md:p-4 cursor-pointer hover:bg-white/[0.06] transition-colors" onClick={() => setExpanded(!expanded)} data-testid={`day-row-${day.dayNumber}`}>
+        <div className="rounded-xl w-12 h-12 flex flex-col items-center justify-center shrink-0" style={{ backgroundColor: accentColor + "35" }}>
           <span className="text-lg font-bold" style={{ color: accentColor }}>{day.dayNumber}</span>
-          <span className="text-[9px] text-white/50">يوم</span>
+          <span className="text-[9px] text-white/60">يوم</span>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-white/90 font-medium text-sm">{day.cityAr}</span>
-            <span className="text-white/20 text-xs">|</span>
-            <span className="text-white/50 text-xs">{day.dateStr}</span>
-            {allDone && <span className="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">✓ مكتمل</span>}
+            <span className="text-white/95 font-medium text-sm">{day.cityAr}</span>
+            <span className="text-white/30 text-xs">|</span>
+            <span className="text-white/60 text-xs">{day.dateStr}</span>
+            {allDone && <span className="text-[10px] bg-green-500/25 text-green-300 px-2 py-0.5 rounded-full font-medium">✓ مكتمل</span>}
           </div>
           <div className="flex items-center gap-3 mt-1">
             {activities.length > 0 && (
-              <span className="text-white/50 text-xs flex items-center gap-1">
+              <span className="text-white/60 text-xs flex items-center gap-1">
                 <Compass className="w-3 h-3" />
-                <span className={completedAct === activities.length && activities.length > 0 ? "text-green-400" : ""}>{completedAct}/{activities.length}</span>
+                <span className={completedAct === activities.length && activities.length > 0 ? "text-green-400 font-medium" : ""}>{completedAct}/{activities.length}</span>
               </span>
             )}
             {restaurants.length > 0 && (
-              <span className="text-white/50 text-xs flex items-center gap-1">
+              <span className="text-white/60 text-xs flex items-center gap-1">
                 <Utensils className="w-3 h-3" />
-                <span className={completedRest === restaurants.length && restaurants.length > 0 ? "text-green-400" : ""}>{completedRest}/{restaurants.length}</span>
+                <span className={completedRest === restaurants.length && restaurants.length > 0 ? "text-green-400 font-medium" : ""}>{completedRest}/{restaurants.length}</span>
               </span>
             )}
             {hotel && (
-              <span className="text-white/40 text-xs flex items-center gap-1">
+              <span className="text-white/50 text-xs flex items-center gap-1">
                 <Bed className="w-3 h-3" />
                 {hotel.nameAr}
               </span>
@@ -462,11 +488,11 @@ function ExpandableDay({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link href={`/dashboard/${day.dayNumber}`}>
-            <Button size="sm" variant="ghost" className="text-white/40 hover:text-white/80 hover:bg-white/[0.08] h-8 px-2 text-xs" data-testid={`day-link-${day.dayNumber}`} onClick={(e: React.MouseEvent) => e.stopPropagation()}>
+            <Button size="sm" variant="ghost" className="text-white/50 hover:text-white hover:bg-white/[0.1] h-8 px-2 text-xs border border-white/10" data-testid={`day-link-${day.dayNumber}`} onClick={(e: React.MouseEvent) => e.stopPropagation()}>
               تعديل
             </Button>
           </Link>
-          <button onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }} className="text-white/40 hover:text-white/80 transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }} className="text-white/50 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/[0.08]" data-testid={`day-toggle-${day.dayNumber}`}>
             {expanded ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
           </button>
         </div>
@@ -477,17 +503,17 @@ function ExpandableDay({
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="border-t border-white/[0.08] p-4"
+          className="border-t border-white/[0.1] p-4"
         >
           {hotel && (
-            <div className="flex items-center gap-3 p-3 rounded-lg mb-4" style={{ backgroundColor: accentColor + "15" }}>
+            <div className="flex items-center gap-3 p-3 rounded-lg mb-4" style={{ backgroundColor: accentColor + "20" }}>
               <Bed className="w-5 h-5 shrink-0" style={{ color: accentColor }} />
               <div className="flex-1">
-                <p className="text-white/85 text-sm font-medium">{hotel.nameAr}</p>
-                <p className="text-white/45 text-xs">{hotel.cityAr}</p>
+                <p className="text-white/90 text-sm font-medium">{hotel.nameAr}</p>
+                <p className="text-white/55 text-xs">{hotel.cityAr}</p>
               </div>
-              {hotel.mapUrl && (
-                <a href={hotel.mapUrl} target="_blank" rel="noreferrer" className="text-white/40 hover:text-white/70 p-1 rounded-md hover:bg-white/[0.08]">
+              {(hotel.directionsUrl || hotel.mapUrl) && (
+                <a href={hotel.directionsUrl || hotel.mapUrl || ""} target="_blank" rel="noreferrer" className="text-white/50 hover:text-white/80 p-1 rounded-md hover:bg-white/[0.1]">
                   <Navigation className="w-4 h-4" />
                 </a>
               )}
@@ -495,7 +521,7 @@ function ExpandableDay({
           )}
           {activities.length > 0 && (
             <div className="mb-3">
-              <p className="text-white/55 text-xs font-medium mb-2 flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-medium mb-2 flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5" /> الفعاليات ({completedAct}/{activities.length})
               </p>
               <div className="space-y-0.5">
@@ -507,7 +533,7 @@ function ExpandableDay({
           )}
           {restaurants.length > 0 && (
             <div>
-              <p className="text-white/55 text-xs font-medium mb-2 flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-medium mb-2 flex items-center gap-1.5">
                 <Utensils className="w-3.5 h-3.5" /> المطاعم ({completedRest}/{restaurants.length})
               </p>
               <div className="space-y-0.5">
@@ -518,7 +544,7 @@ function ExpandableDay({
             </div>
           )}
           {activities.length === 0 && restaurants.length === 0 && (
-            <p className="text-white/25 text-sm text-center py-4">لا توجد فعاليات أو مطاعم بعد</p>
+            <p className="text-white/40 text-sm text-center py-4">لا توجد فعاليات أو مطاعم بعد</p>
           )}
         </motion.div>
       )}
@@ -529,9 +555,9 @@ function ExpandableDay({
 function SectionDivider() {
   return (
     <div className="flex items-center justify-center py-3">
-      <div className="h-px w-32 bg-gradient-to-l from-transparent via-white/12 to-transparent" />
-      <div className="w-1.5 h-1.5 rounded-full bg-white/15 mx-4" />
-      <div className="h-px w-32 bg-gradient-to-r from-transparent via-white/12 to-transparent" />
+      <div className="h-px w-32 bg-gradient-to-l from-transparent via-white/20 to-transparent" />
+      <div className="w-1.5 h-1.5 rounded-full bg-white/25 mx-4" />
+      <div className="h-px w-32 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </div>
   );
 }
@@ -579,12 +605,12 @@ export default function Home() {
   const completedRestaurants = allRestaurants?.filter(r => r.completed).length || 0;
 
   return (
-    <div className="bg-[#0f1923] overflow-x-hidden" dir="rtl">
+    <div className="bg-gradient-to-b from-[#0f1923] via-[#131f2e] to-[#0f1923] overflow-x-hidden" dir="rtl">
 
       <div ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ position: "relative" }} data-testid="hero-section">
         <motion.div className="absolute inset-0" style={{ scale: heroScale }}>
           <img src={bgImg} alt="Background" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-[#0f1923]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[#0f1923]" />
         </motion.div>
         <motion.div style={{ opacity: heroOpacity }} className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.img
@@ -595,7 +621,7 @@ export default function Home() {
             data-testid="logo-image"
           />
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
-            <span className="text-white/60 text-sm md:text-base tracking-[0.3em] uppercase">20 أبريل — 2 مايو 2026</span>
+            <span className="text-white/70 text-sm md:text-base tracking-[0.3em] uppercase">20 أبريل — 2 مايو 2026</span>
           </motion.div>
           <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
             className="text-lg md:text-2xl text-[#2dd4bf] mb-3 mt-4 font-light">
@@ -618,7 +644,7 @@ export default function Home() {
               </Button>
             </Link>
             <Link href="/love-messages">
-              <Button size="lg" variant="outline" className="text-white border-white/25 text-lg px-10 py-7 rounded-full bg-white/[0.06] backdrop-blur-sm hover:bg-white/15" data-testid="button-love-messages">
+              <Button size="lg" variant="outline" className="text-white border-white/30 text-lg px-10 py-7 rounded-full bg-white/[0.08] backdrop-blur-sm hover:bg-white/20" data-testid="button-love-messages">
                 <Heart className="w-5 h-5 ml-2" />
                 رسائل حب
               </Button>
@@ -626,7 +652,7 @@ export default function Home() {
           </motion.div>
         </motion.div>
         <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20" animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
-          <ChevronDown className="w-8 h-8 text-white/40" />
+          <ChevronDown className="w-8 h-8 text-white/50" />
         </motion.div>
       </div>
 
@@ -637,9 +663,9 @@ export default function Home() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto px-4 text-center"
         >
-          <div className="bg-white/[0.04] backdrop-blur-sm rounded-2xl p-5 border border-white/[0.06]">
-            <Star className="w-5 h-5 text-amber-400/70 mx-auto mb-2" />
-            <p className="text-white/60 text-base md:text-lg font-light leading-relaxed italic" data-testid="daily-quote">
+          <div className="bg-white/[0.06] backdrop-blur-sm rounded-2xl p-5 border border-white/[0.1]">
+            <Star className="w-5 h-5 text-amber-400 mx-auto mb-2" />
+            <p className="text-white/70 text-base md:text-lg font-light leading-relaxed italic" data-testid="daily-quote">
               "{getDailyQuote()}"
             </p>
           </div>
@@ -660,13 +686,13 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-24 md:py-32 px-4" data-testid="stats-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#131f2e] to-[#0f1923]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#152030] to-[#0f1923]" />
         <motion.div className="relative max-w-6xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <div className="text-center mb-16">
             <motion.h2 variants={childVariants} className="text-3xl md:text-5xl font-bold text-white mb-4">
               رحلة <span className="text-[#2dd4bf]">{days?.length || 12}</span> يوم عبر جنوب أفريقيا
             </motion.h2>
-            <motion.p variants={childVariants} className="text-white/50 text-lg max-w-2xl mx-auto">
+            <motion.p variants={childVariants} className="text-white/60 text-lg max-w-2xl mx-auto">
               من قمم جبل الطاولة إلى شواطئ المحيط الهندي، رحلة تجمع بين المغامرة والطبيعة والاسترخاء
             </motion.p>
           </div>
@@ -681,14 +707,14 @@ export default function Home() {
             ].map((stat) => (
               <motion.div key={stat.label} variants={childVariants}>
                 <div
-                  className="backdrop-blur-sm rounded-2xl p-5 md:p-6 text-center border border-white/[0.08] hover:border-white/[0.15] transition-all duration-300"
-                  style={{ background: `linear-gradient(135deg, ${stat.color}12, ${stat.color}06)`, boxShadow: `0 4px 30px ${stat.color}10` }}
+                  className="backdrop-blur-sm rounded-2xl p-5 md:p-6 text-center border border-white/[0.1] hover:border-white/[0.2] transition-all duration-300"
+                  style={{ background: `linear-gradient(135deg, ${stat.color}15, ${stat.color}08)`, boxShadow: `0 4px 30px ${stat.color}10` }}
                 >
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: stat.color + "20" }}>
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: stat.color + "25" }}>
                     <stat.icon className="w-6 h-6" style={{ color: stat.color }} />
                   </div>
                   <AnimatedCounter target={stat.value} />
-                  <div className="text-white/50 text-sm mt-1.5">{stat.label}</div>
+                  <div className="text-white/60 text-sm mt-1.5">{stat.label}</div>
                 </div>
               </motion.div>
             ))}
@@ -699,18 +725,18 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-20 md:py-28 px-4" data-testid="message-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#121e2c]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#152030]" />
         <motion.div className="relative max-w-3xl mx-auto text-center" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <motion.div variants={childVariants} className="mb-8">
             <Heart className="w-10 h-10 text-rose-400 fill-rose-400 mx-auto" />
           </motion.div>
-          <motion.p variants={childVariants} className="text-2xl md:text-3xl leading-relaxed text-white/90 font-medium mb-4">
+          <motion.p variants={childVariants} className="text-2xl md:text-3xl leading-relaxed text-white/95 font-medium mb-4">
             زوجتي العزيزة إسراء
           </motion.p>
           <motion.div variants={childVariants} className="relative">
             <div className="absolute inset-0 bg-gradient-to-l from-[#14b8a6]/10 to-[#8b5cf6]/10 rounded-3xl" />
             <div className="relative p-8 md:p-12">
-              <p className="text-lg md:text-xl leading-[2.2] text-white/60 font-light">
+              <p className="text-lg md:text-xl leading-[2.2] text-white/70 font-light">
                 كل يوم يمضي يزيدني يقينًا بأنك أعظم اختياراتي
                 <br />
                 وبداخلي أعماق سكنت وتغلغلت قلبي حبًا وعشقًا
@@ -721,7 +747,7 @@ export default function Home() {
           </motion.div>
           <motion.div variants={childVariants} className="mt-6">
             <p className="text-[#2dd4bf] font-bold text-lg">زوجك وشريكك المحب</p>
-            <p className="text-white/30 text-sm mt-1">سليمان</p>
+            <p className="text-white/40 text-sm mt-1">سليمان</p>
           </motion.div>
         </motion.div>
       </section>
@@ -729,30 +755,30 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-24 md:py-32 px-4" data-testid="map-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#121e2c] to-[#0f1923]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#152030] to-[#0f1923]" />
         <motion.div className="relative max-w-7xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <div className="text-center mb-12">
             <motion.h2 variants={childVariants} className="text-3xl md:text-5xl font-bold text-white mb-4">
               <Globe className="w-8 h-8 inline ml-3 text-[#2dd4bf]" />
               خريطة الرحلة الكاملة
             </motion.h2>
-            <motion.p variants={childVariants} className="text-white/50 text-lg">
+            <motion.p variants={childVariants} className="text-white/60 text-lg">
               كيب تاون ← موسيل باي ← جاردن روت ← كيب تاون
             </motion.p>
             <motion.div variants={childVariants} className="flex justify-center gap-6 mt-6 flex-wrap">
               {stations.map((s, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: s.accentColor }} />
-                  <span className="text-white/50 text-sm">{s.themeAr}</span>
+                  <span className="text-white/60 text-sm">{s.themeAr}</span>
                 </div>
               ))}
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="text-white/50 text-sm">مكتمل</span>
+                <span className="text-white/60 text-sm">مكتمل</span>
               </div>
             </motion.div>
           </div>
-          <motion.div variants={childVariants} className="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/40">
+          <motion.div variants={childVariants} className="rounded-2xl overflow-hidden border border-white/[0.1] shadow-2xl shadow-black/40">
             {allActivities && allActivities.length > 0 && <FullTripMap activities={allActivities} />}
           </motion.div>
         </motion.div>
@@ -761,14 +787,14 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-24 md:py-32 px-4" data-testid="stations-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#131f2e]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#152030]" />
         <motion.div className="relative max-w-7xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <div className="text-center mb-16">
             <motion.h2 variants={childVariants} className="text-3xl md:text-5xl font-bold text-white mb-4">
               <Navigation className="w-8 h-8 inline ml-3 text-[#2dd4bf]" />
               محطات الرحلة
             </motion.h2>
-            <motion.p variants={childVariants} className="text-white/50 text-lg">4 محطات، كل واحدة بروح مختلفة</motion.p>
+            <motion.p variants={childVariants} className="text-white/60 text-lg">4 محطات، كل واحدة بروح مختلفة</motion.p>
           </div>
           <div className="space-y-8 md:space-y-12">
             {stations.map((station, idx) => (
@@ -788,51 +814,51 @@ export default function Home() {
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                       <div>
                         <div className="flex items-center gap-3 mb-2">
-                          <div className="bg-white/15 rounded-xl p-2.5">
+                          <div className="bg-white/20 rounded-xl p-2.5">
                             <station.themeIcon className="w-6 h-6 text-white" />
                           </div>
                           <div>
-                            <span className="text-white/50 text-xs tracking-widest uppercase">{station.theme}</span>
+                            <span className="text-white/60 text-xs tracking-widest uppercase">{station.theme}</span>
                             <h3 className="text-2xl md:text-3xl font-bold text-white">{station.hotel?.cityAr || station.themeAr}</h3>
                           </div>
                         </div>
-                        <p className="text-white/50 text-sm mt-1 mb-2">{station.description}</p>
+                        <p className="text-white/60 text-sm mt-1 mb-2">{station.description}</p>
                         <div className="flex items-center gap-3 mt-2 flex-wrap">
-                          <span className="bg-white/12 rounded-lg px-3 py-1 text-white/80 text-xs flex items-center gap-1.5">
+                          <span className="bg-white/15 rounded-lg px-3 py-1 text-white/90 text-xs flex items-center gap-1.5">
                             <Calendar className="w-3 h-3" />
                             يوم {station.dayNumbers.join("، ")}
                           </span>
-                          <span className="bg-white/12 rounded-lg px-3 py-1 text-white/80 text-xs flex items-center gap-1.5">
+                          <span className="bg-white/15 rounded-lg px-3 py-1 text-white/90 text-xs flex items-center gap-1.5">
                             <Bed className="w-3 h-3" />
                             {station.stationDays.length} {station.stationDays.length === 1 ? "ليلة" : "ليالي"}
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-2">
-                        <div className="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 flex items-center gap-2">
-                          <span className="text-white/90 text-sm font-medium">{station.hotel?.nameAr}</span>
-                          <HotelIcon className="w-4 h-4 text-white/60" />
+                        <div className="bg-white/20 backdrop-blur-sm rounded-xl px-4 py-2 flex items-center gap-2">
+                          <span className="text-white/95 text-sm font-medium">{station.hotel?.nameAr}</span>
+                          <HotelIcon className="w-4 h-4 text-white/70" />
                         </div>
-                        <div className="flex items-center gap-3 text-white/60 text-xs">
+                        <div className="flex items-center gap-3 text-white/70 text-xs">
                           <span className="flex items-center gap-1">
                             <Compass className="w-3 h-3" />
-                            <span className={station.completedActivities === station.activities.length && station.activities.length > 0 ? "text-green-300" : ""}>{station.completedActivities}/{station.activities.length}</span> فعالية
+                            <span className={station.completedActivities === station.activities.length && station.activities.length > 0 ? "text-green-200 font-medium" : ""}>{station.completedActivities}/{station.activities.length}</span> فعالية
                           </span>
-                          <span className="text-white/20">|</span>
+                          <span className="text-white/30">|</span>
                           <span className="flex items-center gap-1">
                             <Utensils className="w-3 h-3" />
-                            <span className={station.completedRestaurants === station.restaurants.length && station.restaurants.length > 0 ? "text-green-300" : ""}>{station.completedRestaurants}/{station.restaurants.length}</span> مطعم
+                            <span className={station.completedRestaurants === station.restaurants.length && station.restaurants.length > 0 ? "text-green-200 font-medium" : ""}>{station.completedRestaurants}/{station.restaurants.length}</span> مطعم
                           </span>
                         </div>
                       </div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-4">
-                      <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5">
+                      <div className="bg-white/12 backdrop-blur-sm rounded-2xl p-5">
                         <h4 className="text-white font-bold text-base mb-3 flex items-center gap-2">
-                          <Compass className="w-4 h-4 text-white/70" />
+                          <Compass className="w-4 h-4 text-white/80" />
                           الفعاليات
-                          <span className="text-white/40 text-xs font-normal mr-auto">
+                          <span className="text-white/50 text-xs font-normal mr-auto">
                             {station.completedActivities}/{station.activities.length}
                           </span>
                         </h4>
@@ -841,15 +867,15 @@ export default function Home() {
                             <InteractiveActivity key={a.id} activity={a} accentColor={station.accentColor} />
                           ))}
                           {station.activities.length === 0 && (
-                            <p className="text-white/25 text-sm py-3 text-center">لا توجد فعاليات</p>
+                            <p className="text-white/35 text-sm py-3 text-center">لا توجد فعاليات</p>
                           )}
                         </div>
                       </div>
-                      <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5">
+                      <div className="bg-white/12 backdrop-blur-sm rounded-2xl p-5">
                         <h4 className="text-white font-bold text-base mb-3 flex items-center gap-2">
-                          <Utensils className="w-4 h-4 text-white/70" />
+                          <Utensils className="w-4 h-4 text-white/80" />
                           المطاعم
-                          <span className="text-white/40 text-xs font-normal mr-auto">
+                          <span className="text-white/50 text-xs font-normal mr-auto">
                             {station.completedRestaurants}/{station.restaurants.length}
                           </span>
                         </h4>
@@ -858,7 +884,7 @@ export default function Home() {
                             <InteractiveRestaurant key={r.id} restaurant={r} accentColor={station.accentColor} />
                           ))}
                           {station.restaurants.length === 0 && (
-                            <p className="text-white/25 text-sm py-3 text-center">لا توجد مطاعم</p>
+                            <p className="text-white/35 text-sm py-3 text-center">لا توجد مطاعم</p>
                           )}
                         </div>
                       </div>
@@ -874,14 +900,14 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-24 md:py-32 px-4" data-testid="schedule-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#131f2e] to-[#0f1923]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#152030] to-[#0f1923]" />
         <motion.div className="relative max-w-5xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <div className="text-center mb-14">
             <motion.h2 variants={childVariants} className="text-3xl md:text-5xl font-bold text-white mb-4">
               <Calendar className="w-8 h-8 inline ml-3 text-[#2dd4bf]" />
               الجدول اليومي
             </motion.h2>
-            <motion.p variants={childVariants} className="text-white/50 text-lg">
+            <motion.p variants={childVariants} className="text-white/60 text-lg">
               {days?.length || 12} يوم من المغامرات والذكريات — اضغط + لعرض التفاصيل
             </motion.p>
           </div>
@@ -890,14 +916,14 @@ export default function Home() {
             {stations.map((station, sIdx) => (
               <motion.div key={sIdx} variants={childVariants}>
                 <div className="flex items-center gap-3 mb-3 px-1">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: station.accentColor + "30" }}>
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: station.accentColor + "35" }}>
                     <station.themeIcon className="w-4.5 h-4.5" style={{ color: station.accentColor }} />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-white/90 font-bold text-sm">{station.hotel?.nameAr || station.themeAr}</h3>
-                    <p className="text-white/40 text-xs">{station.theme} — {station.hotel?.cityAr}</p>
+                    <h3 className="text-white/95 font-bold text-sm">{station.hotel?.nameAr || station.themeAr}</h3>
+                    <p className="text-white/50 text-xs">{station.theme} — {station.hotel?.cityAr}</p>
                   </div>
-                  <div className="h-px flex-1" style={{ background: `linear-gradient(to left, transparent, ${station.accentColor}30)` }} />
+                  <div className="h-px flex-1" style={{ background: `linear-gradient(to left, transparent, ${station.accentColor}40)` }} />
                 </div>
                 <div className="space-y-2">
                   {station.stationDays.map((day) => {
@@ -924,7 +950,7 @@ export default function Home() {
       <SectionDivider />
 
       <section className="relative py-20 md:py-28 px-4" data-testid="flights-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#131f2e]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] to-[#152030]" />
         <motion.div className="relative max-w-4xl mx-auto" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
           <div className="text-center mb-12">
             <motion.h2 variants={childVariants} className="text-3xl md:text-5xl font-bold text-white mb-4">
@@ -938,15 +964,15 @@ export default function Home() {
               { leg: "العودة", route: "كيب تاون ← الدوحة ← الرياض", date: "2 مايو 2026", gradient: "from-[#8b5cf6] to-[#7c3aed]", rotate: "rotate-180" },
             ].map((flight, i) => (
               <motion.div key={i} variants={childVariants}>
-                <div className={`bg-gradient-to-bl ${flight.gradient} rounded-2xl p-6 md:p-8 text-center border border-white/[0.08]`} style={{ boxShadow: i === 0 ? "0 8px 30px rgba(20,184,166,0.2)" : "0 8px 30px rgba(139,92,246,0.2)" }}>
-                  <div className="w-14 h-14 rounded-2xl bg-white/12 flex items-center justify-center mx-auto mb-4">
+                <div className={`bg-gradient-to-bl ${flight.gradient} rounded-2xl p-6 md:p-8 text-center border border-white/[0.1]`} style={{ boxShadow: i === 0 ? "0 8px 30px rgba(20,184,166,0.2)" : "0 8px 30px rgba(139,92,246,0.2)" }}>
+                  <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mx-auto mb-4">
                     <Plane className={`w-7 h-7 text-white ${flight.rotate}`} />
                   </div>
-                  <div className="text-white/50 text-sm mb-2 tracking-wider uppercase">{flight.leg}</div>
+                  <div className="text-white/60 text-sm mb-2 tracking-wider uppercase">{flight.leg}</div>
                   <div className="text-xl md:text-2xl font-bold text-white mb-4">{flight.route}</div>
-                  <div className="bg-white/12 rounded-xl px-4 py-2 inline-flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-white/60" />
-                    <span className="text-white/80 text-sm">{flight.date}</span>
+                  <div className="bg-white/15 rounded-xl px-4 py-2 inline-flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-white/70" />
+                    <span className="text-white/90 text-sm">{flight.date}</span>
                   </div>
                 </div>
               </motion.div>
@@ -954,7 +980,7 @@ export default function Home() {
           </motion.div>
           <motion.div variants={childVariants} className="text-center mt-8">
             <Link href="/flights">
-              <Button variant="outline" className="border-white/15 text-white/60 hover:text-white hover:bg-white/[0.08] rounded-full px-8" data-testid="link-flights-detail">
+              <Button variant="outline" className="border-white/20 text-white/70 hover:text-white hover:bg-white/[0.1] rounded-full px-8" data-testid="link-flights-detail">
                 تفاصيل الرحلات الكاملة
               </Button>
             </Link>
@@ -963,11 +989,15 @@ export default function Home() {
       </section>
 
       <section className="relative py-24 px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#131f2e] to-[#0a1018]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#152030] to-[#0a1018]" />
         <motion.div className="relative max-w-4xl mx-auto text-center" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
-          <motion.img src={logoImg} alt="سليمان وإسراء" className="w-24 md:w-32 mx-auto mb-8 invert opacity-30" variants={childVariants} data-testid="footer-logo" />
+          <motion.img src={logoImg} alt="سليمان وإسراء" className="w-24 md:w-32 mx-auto mb-6 invert opacity-40" variants={childVariants} data-testid="footer-logo" />
 
-          <motion.p variants={childVariants} className="text-white/40 text-base mb-8 italic">
+          <motion.div variants={childVariants} className="mb-6">
+            <CountdownTimer />
+          </motion.div>
+
+          <motion.p variants={childVariants} className="text-white/50 text-base mb-8 italic">
             "الحياة معك هي التي أريدها"
           </motion.p>
 
@@ -981,21 +1011,21 @@ export default function Home() {
               <motion.div key={link.href} variants={childVariants}>
                 <Link href={link.href}>
                   <div
-                    className="hover:bg-white/[0.06] rounded-2xl p-5 cursor-pointer border border-white/[0.05] hover:border-white/[0.12] transition-all duration-300 group"
-                    style={{ background: `linear-gradient(135deg, ${link.color}08, transparent)` }}
+                    className="hover:bg-white/[0.08] rounded-2xl p-5 cursor-pointer border border-white/[0.08] hover:border-white/[0.15] transition-all duration-300 group"
+                    style={{ background: `linear-gradient(135deg, ${link.color}10, transparent)` }}
                     data-testid={`link-${link.label}`}
                   >
                     <link.icon className="w-6 h-6 mx-auto mb-2 group-hover:scale-110 transition-transform" style={{ color: link.color }} />
-                    <h3 className="font-bold text-white/90 text-sm mb-0.5">{link.label}</h3>
-                    <p className="text-white/35 text-xs">{link.desc}</p>
+                    <h3 className="font-bold text-white/95 text-sm mb-0.5">{link.label}</h3>
+                    <p className="text-white/45 text-xs">{link.desc}</p>
                   </div>
                 </Link>
               </motion.div>
             ))}
           </motion.div>
 
-          <motion.div variants={childVariants} className="border-t border-white/[0.06] pt-6">
-            <p className="text-white/15 text-sm">
+          <motion.div variants={childVariants} className="border-t border-white/[0.08] pt-6">
+            <p className="text-white/25 text-sm">
               رحلة العمر — شهر عسل سليمان وإسراء 2026
             </p>
           </motion.div>

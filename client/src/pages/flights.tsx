@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Plane, Clock, Home, Calendar, MapPin, Users } from "lucide-react";
+import { Plane, Clock, Home, Calendar, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import flightImg from "@assets/9_1772358261684.jpg";
@@ -47,7 +47,7 @@ function BoardingPass({ leg, index, isReturn }: { leg: FlightLeg; index: number;
             <Plane className="w-4 h-4 text-white" />
             <span className="text-white font-bold text-sm tracking-wider">BOARDING PASS</span>
           </div>
-          <span className="text-white/80 text-xs font-mono">{leg.flightNo}</span>
+          <span className="text-white/90 text-xs font-mono">{leg.flightNo}</span>
         </div>
 
         <div className="p-5" dir="rtl">
@@ -132,7 +132,7 @@ function BoardingPass({ leg, index, isReturn }: { leg: FlightLeg; index: number;
 export default function Flights() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f8f6f3] to-[#f0ebe5]" dir="rtl">
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200/50">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200/50 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <Link href="/">
             <Button size="icon" variant="ghost" data-testid="button-go-home">
@@ -160,7 +160,7 @@ export default function Flights() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="bg-white/60 backdrop-blur-sm rounded-2xl p-5 border border-gray-200/50 text-center"
+          className="bg-white/70 backdrop-blur-sm rounded-2xl p-5 border border-gray-200/50 text-center shadow-sm"
         >
           <div className="flex items-center justify-center gap-3 mb-2">
             <Users className="w-5 h-5 text-[#14b8a6]" />
@@ -172,7 +172,7 @@ export default function Flights() {
 
         <div>
           <div className="flex items-center gap-3 mb-5">
-            <div className="bg-[#14b8a6] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2">
+            <div className="bg-[#14b8a6] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2 shadow-md shadow-[#14b8a6]/20">
               <Plane className="w-4 h-4" />
               الذهاب
             </div>
@@ -187,7 +187,7 @@ export default function Flights() {
 
         <div>
           <div className="flex items-center gap-3 mb-5">
-            <div className="bg-[#8b5cf6] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2">
+            <div className="bg-[#8b5cf6] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2 shadow-md shadow-[#8b5cf6]/20">
               <Plane className="w-4 h-4 rotate-180" />
               العودة
             </div>

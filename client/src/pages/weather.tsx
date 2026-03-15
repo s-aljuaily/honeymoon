@@ -3,7 +3,7 @@ import { Home, Sun, Cloud, CloudRain, CloudSun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import weatherImg from "@assets/7_1772358261683.jpg";
+
 
 interface WeatherDay {
   date: number;
@@ -47,15 +47,18 @@ const iconColors = {
 
 export default function Weather() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8] dark:from-[#1a1a2e] dark:to-[#16213e]" dir="rtl">
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#1a1a2e]/80 backdrop-blur-lg border-b border-white/30 dark:border-white/10">
+    <div className="min-h-screen bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]" dir="rtl">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200/30 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <Link href="/">
             <Button size="icon" variant="ghost" data-testid="button-go-home">
               <Home className="w-5 h-5" />
             </Button>
           </Link>
-          <h1 className="text-lg font-bold text-[#2a5a6e] dark:text-[#7dd3e8]">الطقس</h1>
+          <div className="flex items-center gap-2">
+            <Sun className="w-5 h-5 text-amber-500" />
+            <h1 className="text-lg font-bold text-[#2a5a6e]">الطقس</h1>
+          </div>
           <div className="w-9" />
         </div>
       </header>
@@ -65,11 +68,11 @@ export default function Weather() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="bg-[#2a7f8f] border-0 text-white">
+          <Card className="bg-gradient-to-l from-[#14b8a6] to-[#0d9488] border-0 text-white shadow-lg shadow-[#14b8a6]/15">
             <CardContent className="p-6 text-center">
               <Sun className="w-10 h-10 mx-auto mb-3 text-amber-300" />
               <h2 className="text-xl font-bold mb-2">الطقس خلال الرحلة</h2>
-              <p className="text-white/80 text-sm leading-relaxed max-w-2xl mx-auto">
+              <p className="text-white/85 text-sm leading-relaxed max-w-2xl mx-auto">
                 يتميز الطقس خلال فترة أواخر أبريل إلى بداية مايو بطقس معتدل ولطيف، يُعد من أفضل أوقات السنة للزيارة. أعلى درجة حرارة: 22° - 25° مئوية خلال النهار. أخفض درجة حرارة: 12° - 15° مئوية خلال الليل.
               </p>
             </CardContent>
@@ -87,15 +90,15 @@ export default function Weather() {
                 transition={{ delay: i * 0.05 }}
                 className="hover-elevate"
               >
-                <Card className="bg-white/80 dark:bg-white/5 backdrop-blur-sm border-0 text-center" data-testid={`weather-day-${day.date}`}>
+                <Card className="bg-white/90 backdrop-blur-sm border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow" data-testid={`weather-day-${day.date}`}>
                   <CardContent className="p-3">
-                    <div className="text-xs text-muted-foreground mb-1">{day.month}</div>
-                    <div className="text-lg font-bold text-[#2a5a6e] dark:text-[#7dd3e8]">{day.date}</div>
+                    <div className="text-xs text-gray-500 mb-1">{day.month}</div>
+                    <div className="text-lg font-bold text-[#2a5a6e]">{day.date}</div>
                     <Icon className={`w-8 h-8 mx-auto my-2 ${iconColors[day.icon]}`} />
-                    <div className="text-sm font-bold text-[#2a5a6e] dark:text-[#7dd3e8]">{day.high}°</div>
-                    <div className="text-xs text-muted-foreground">{day.low}°</div>
+                    <div className="text-sm font-bold text-[#2a5a6e]">{day.high}°</div>
+                    <div className="text-xs text-gray-500">{day.low}°</div>
                     {day.histAvg && (
-                      <div className="text-[10px] text-muted-foreground mt-1">Hist. Avg.</div>
+                      <div className="text-[10px] text-gray-400 mt-1 bg-gray-50 rounded px-1.5 py-0.5 inline-block">معدل تاريخي</div>
                     )}
                   </CardContent>
                 </Card>

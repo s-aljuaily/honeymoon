@@ -68,18 +68,24 @@ function LinkifyText({ text }: { text: string }) {
 function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType; onToggle: () => void; onDelete: () => void }) {
   return (
     <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="hover-elevate">
-      <Card className={`transition-all ${activity.completed ? "opacity-70" : ""}`} data-testid={`activity-card-${activity.id}`}>
+      <Card className={`transition-all ${activity.completed ? "border-green-300 bg-green-50/60" : ""}`} data-testid={`activity-card-${activity.id}`}>
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1">
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${activity.completed ? "bg-green-100" : "bg-[#e8f6f4]"}`}>
+              <motion.div
+                className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${activity.completed ? "bg-green-100" : "bg-[#e8f6f4]"}`}
+                whileTap={{ scale: 0.9 }}
+              >
                 <Activity className={`w-5 h-5 ${activity.completed ? "text-green-600" : "text-[#14b8a6]"}`} />
-              </div>
+              </motion.div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className={`font-bold text-[#2a5a6e] ${activity.completed ? "line-through" : ""}`} data-testid={`text-activity-name-${activity.id}`}>
+                  <h4 className={`font-bold text-[#2a5a6e] ${activity.completed ? "line-through text-green-700" : ""}`} data-testid={`text-activity-name-${activity.id}`}>
                     {activity.nameAr}
                   </h4>
+                  {activity.completed && (
+                    <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">مكتمل ✓</span>
+                  )}
                   {activity.addedBy && (
                     <Badge variant="secondary" className="text-xs gap-1" data-testid={`badge-added-by-${activity.id}`}>
                       <User className="w-3 h-3" />
@@ -88,29 +94,29 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
                   )}
                 </div>
                 {activity.time && (
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1">
+                  <div className="flex items-center gap-1 text-sm text-gray-500 mt-1">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{activity.time}</span>
                     {activity.duration && <span className="mr-2">({activity.duration})</span>}
                   </div>
                 )}
                 {activity.notes && (
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-gray-500 mt-1">
                     <LinkifyText text={activity.notes} />
                   </p>
                 )}
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              {activity.mapUrl && (
-                <a href={activity.mapUrl} target="_blank" rel="noopener noreferrer">
+              {(activity.directionsUrl || activity.mapUrl) && (
+                <a href={activity.directionsUrl || activity.mapUrl || ""} target="_blank" rel="noopener noreferrer">
                   <Button size="icon" variant="ghost" data-testid={`button-map-activity-${activity.id}`}>
                     <MapPin className="w-4 h-4 text-[#14b8a6]" />
                   </Button>
                 </a>
               )}
-              <Button size="icon" variant="ghost" onClick={onToggle} data-testid={`button-toggle-activity-${activity.id}`}>
-                <Check className={`w-4 h-4 ${activity.completed ? "text-green-600" : "text-muted-foreground"}`} />
+              <Button size="icon" variant="ghost" onClick={onToggle} className={activity.completed ? "bg-green-100 hover:bg-green-200" : ""} data-testid={`button-toggle-activity-${activity.id}`}>
+                <Check className={`w-4 h-4 ${activity.completed ? "text-green-600" : "text-gray-400"}`} />
               </Button>
               <Button size="icon" variant="ghost" onClick={onDelete} data-testid={`button-delete-activity-${activity.id}`}>
                 <Trash2 className="w-4 h-4 text-destructive" />
@@ -133,17 +139,20 @@ function ActivityCard({ activity, onToggle, onDelete }: { activity: ActivityType
 function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restaurant; onToggle: () => void; onDelete: () => void }) {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="hover-elevate">
-      <Card className={`transition-all ${restaurant.completed ? "border-green-200 bg-green-50/50" : ""}`} data-testid={`restaurant-card-${restaurant.id}`}>
+      <Card className={`transition-all ${restaurant.completed ? "border-green-300 bg-green-50/60" : ""}`} data-testid={`restaurant-card-${restaurant.id}`}>
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1">
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${restaurant.completed ? "bg-green-100" : "bg-[#fef3e8]"}`}>
+              <motion.div
+                className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${restaurant.completed ? "bg-green-100" : "bg-[#fef3e8]"}`}
+                whileTap={{ scale: 0.9 }}
+              >
                 {restaurant.completed ? (
                   <Check className="w-5 h-5 text-green-600" />
                 ) : (
                   <Utensils className="w-5 h-5 text-[#c07830]" />
                 )}
-              </div>
+              </motion.div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4 className={`font-bold text-[#2a5a6e] ${restaurant.completed ? "line-through text-green-700" : ""}`} data-testid={`text-restaurant-name-${restaurant.id}`}>
@@ -153,9 +162,9 @@ function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restau
                     <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">تمت الزيارة ✓</span>
                   )}
                 </div>
-                {restaurant.typeAr && <span className="text-sm text-muted-foreground">{restaurant.typeAr}</span>}
+                {restaurant.typeAr && <span className="text-sm text-gray-500">{restaurant.typeAr}</span>}
                 {restaurant.notes && (
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-gray-500 mt-1">
                     <LinkifyText text={restaurant.notes} />
                   </p>
                 )}
@@ -169,15 +178,15 @@ function RestaurantCard({ restaurant, onToggle, onDelete }: { restaurant: Restau
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              {restaurant.mapUrl && (
-                <a href={restaurant.mapUrl} target="_blank" rel="noopener noreferrer">
+              {(restaurant.directionsUrl || restaurant.mapUrl) && (
+                <a href={restaurant.directionsUrl || restaurant.mapUrl || ""} target="_blank" rel="noopener noreferrer">
                   <Button size="icon" variant="ghost" data-testid={`button-map-restaurant-${restaurant.id}`}>
                     <MapPin className="w-4 h-4 text-[#14b8a6]" />
                   </Button>
                 </a>
               )}
               <Button size="icon" variant="ghost" onClick={onToggle} className={restaurant.completed ? "bg-green-100 hover:bg-green-200" : ""} data-testid={`button-toggle-restaurant-${restaurant.id}`}>
-                <Check className={`w-4 h-4 ${restaurant.completed ? "text-green-600" : "text-muted-foreground"}`} />
+                <Check className={`w-4 h-4 ${restaurant.completed ? "text-green-600" : "text-gray-400"}`} />
               </Button>
               <Button size="icon" variant="ghost" onClick={onDelete} data-testid={`button-delete-restaurant-${restaurant.id}`}>
                 <Trash2 className="w-4 h-4 text-destructive" />
@@ -392,7 +401,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f5f0eb] to-[#e8e0d8]" dir="rtl">
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-white/30">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200/30 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <Link href="/">
@@ -410,8 +419,8 @@ export default function Dashboard() {
               <Link key={d} href={`/dashboard/${d}`}>
                 <button
                   className={`min-w-[36px] h-9 rounded-full text-sm font-medium transition-all ${d === dayNumber
-                    ? "bg-[#14b8a6] text-white"
-                    : "bg-white/60 text-[#5a7a8a]"
+                    ? "bg-[#14b8a6] text-white shadow-md shadow-[#14b8a6]/20"
+                    : "bg-white/70 text-[#5a7a8a] hover:bg-white"
                   }`}
                   data-testid={`button-day-nav-${d}`}
                 >
@@ -441,7 +450,7 @@ export default function Dashboard() {
           transition={{ duration: 0.3 }}
           className="max-w-5xl mx-auto px-4 py-6 space-y-6"
         >
-          <div className={`bg-gradient-to-l ${themeColor} rounded-2xl p-6 md:p-8 text-white`} data-testid="day-header">
+          <div className={`bg-gradient-to-l ${themeColor} rounded-2xl p-6 md:p-8 text-white shadow-lg`} data-testid="day-header">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>
                 <div className="flex items-center gap-3 mb-2">
@@ -451,26 +460,26 @@ export default function Dashboard() {
                 <h1 className="text-3xl md:text-4xl font-bold mb-2" data-testid="text-day-title">
                   اليوم {dayNumber} - {day?.cityAr}
                 </h1>
-                <p className="text-white/80 text-lg">{day?.dateStr}</p>
-                <p className="text-white/60 text-sm mt-1">{day?.themeAr} - {day?.theme}</p>
+                <p className="text-white/85 text-lg">{day?.dateStr}</p>
+                <p className="text-white/65 text-sm mt-1">{day?.themeAr} - {day?.theme}</p>
               </div>
-              <div className="bg-white/15 backdrop-blur-sm rounded-xl px-5 py-3 text-center">
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl px-5 py-3 text-center">
                 <div className="text-4xl font-bold">{dayNumber}</div>
-                <div className="text-xs text-white/70">من {totalDays}</div>
+                <div className="text-xs text-white/80">من {totalDays}</div>
               </div>
             </div>
           </div>
 
           {hotel && (
-            <Card className="border-0 bg-white/80 backdrop-blur-sm" data-testid="hotel-section">
+            <Card className="border-0 bg-white/90 backdrop-blur-sm shadow-sm" data-testid="hotel-section">
               <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                 <div className="flex items-center gap-2">
                   <Hotel className="w-5 h-5 text-[#14b8a6]" />
                   <h2 className="text-xl font-bold text-[#2a5a6e]">الفندق</h2>
                   <Badge variant="secondary" className="text-xs">ثابت</Badge>
                 </div>
-                {hotel.mapUrl && (
-                  <a href={hotel.mapUrl} target="_blank" rel="noopener noreferrer">
+                {(hotel.directionsUrl || hotel.mapUrl) && (
+                  <a href={hotel.directionsUrl || hotel.mapUrl || ""} target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" data-testid="button-hotel-map">
                       <MapPin className="w-4 h-4 ml-1" /> التوجه للفندق
                     </Button>
@@ -482,16 +491,16 @@ export default function Dashboard() {
                   <h3 className="text-lg font-bold text-[#2a5a6e]" data-testid="text-hotel-name">
                     {hotel.nameAr} - {hotel.name}
                   </h3>
-                  <p className="text-muted-foreground text-sm">{hotel.description}</p>
+                  <p className="text-gray-500 text-sm">{hotel.description}</p>
                   <div className="flex flex-wrap gap-4 text-sm">
                     {hotel.checkIn && (
-                      <div className="flex items-center gap-1 text-muted-foreground">
+                      <div className="flex items-center gap-1 text-gray-500">
                         <ArrowRight className="w-3.5 h-3.5" />
                         <span>الوصول: {hotel.checkIn}</span>
                       </div>
                     )}
                     {hotel.checkOut && (
-                      <div className="flex items-center gap-1 text-muted-foreground">
+                      <div className="flex items-center gap-1 text-gray-500">
                         <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                         <span>المغادرة: {hotel.checkOut}</span>
                       </div>
@@ -534,7 +543,7 @@ export default function Dashboard() {
                 ))}
               </AnimatePresence>
               {(!activities || activities.length === 0) && (
-                <div className="text-center py-8 text-muted-foreground">لا توجد فعاليات بعد</div>
+                <div className="text-center py-8 text-gray-400">لا توجد فعاليات بعد</div>
               )}
               {day && <AddActivityDialog dayId={day.id} />}
             </div>
@@ -555,7 +564,7 @@ export default function Dashboard() {
                 <RestaurantCard key={r.id} restaurant={r} onToggle={() => toggleRestaurant.mutate(r)} onDelete={() => deleteRestaurant.mutate(r.id)} />
               ))}
               {(!restaurants || restaurants.length === 0) && (
-                <div className="text-center py-8 text-muted-foreground">لا توجد مطاعم بعد</div>
+                <div className="text-center py-8 text-gray-400">لا توجد مطاعم بعد</div>
               )}
               {day && <AddRestaurantDialog dayId={day.id} />}
             </div>

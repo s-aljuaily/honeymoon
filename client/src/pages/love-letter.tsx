@@ -74,13 +74,17 @@ function MessageBubble({ message, currentUser }: { message: LoveMessage; current
       className={`flex ${isOwn ? "justify-start" : "justify-end"} mb-4`}
     >
       <div className={`max-w-[80%] ${isOwn ? "order-1" : "order-1"}`}>
-        <div className={`rounded-2xl px-4 py-3 ${isSulaiman ? "bg-[#14b8a6]/10 border border-[#14b8a6]/20" : "bg-rose-50 border border-rose-200"}`}>
+        <div className={`rounded-2xl px-4 py-3 shadow-sm ${
+          isSulaiman
+            ? "bg-gradient-to-bl from-[#14b8a6]/15 to-[#14b8a6]/5 border border-[#14b8a6]/25"
+            : "bg-gradient-to-bl from-rose-50 to-rose-100/50 border border-rose-200"
+        }`}>
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="secondary" className={`text-xs gap-1 ${isSulaiman ? "bg-[#14b8a6]/20 text-[#0d7268]" : "bg-rose-100 text-rose-700"}`}>
               <User className="w-3 h-3" />
               {message.author}
             </Badge>
-            <span className="text-xs text-muted-foreground">{formattedDate}</span>
+            <span className="text-xs text-gray-400">{formattedDate}</span>
           </div>
           <p className="text-[#2a5a6e] leading-relaxed whitespace-pre-wrap" data-testid={`text-message-${message.id}`}>
             {message.content}
@@ -88,7 +92,7 @@ function MessageBubble({ message, currentUser }: { message: LoveMessage; current
           <div className="flex items-center gap-2 mt-2">
             <button
               onClick={() => likeMutation.mutate()}
-              className={`flex items-center gap-1 text-sm transition-all ${isLiked ? "text-rose-500" : "text-muted-foreground hover:text-rose-400"}`}
+              className={`flex items-center gap-1 text-sm transition-all ${isLiked ? "text-rose-500" : "text-gray-400 hover:text-rose-400"}`}
               data-testid={`button-like-message-${message.id}`}
             >
               <Heart className={`w-4 h-4 ${isLiked ? "fill-rose-500" : ""}`} />
@@ -140,7 +144,7 @@ export default function LoveLetter() {
     <div className="min-h-screen bg-gradient-to-b from-[#fdf5f0] to-[#f5e6de]" dir="rtl">
       <FloatingHearts />
 
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-white/30">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-rose-100/50 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <Link href="/">
             <Button size="icon" variant="ghost" data-testid="button-go-home">
@@ -170,7 +174,7 @@ export default function LoveLetter() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white/70 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-white/50"
+            className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-rose-100/50 shadow-lg shadow-rose-100/20"
           >
             <div className="space-y-1">
               {loveLetterLines.map((line, i) => (
@@ -198,7 +202,7 @@ export default function LoveLetter() {
               className="border-t border-[#14b8a6]/20 pt-6 mt-8"
             >
               <p className="text-[#14b8a6] font-bold text-lg">زوجك وشريكك المحب</p>
-              <p className="text-muted-foreground text-sm mt-1">سليمان</p>
+              <p className="text-gray-400 text-sm mt-1">سليمان</p>
             </motion.div>
           </motion.div>
 
@@ -228,12 +232,12 @@ export default function LoveLetter() {
         >
           <div className="text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-[#2a5a6e] mb-2">رسائل بيننا</h2>
-            <p className="text-muted-foreground">شاركوا رسائلكم الخاصة</p>
+            <p className="text-gray-500">شاركوا رسائلكم الخاصة</p>
           </div>
 
-          <div className="bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-white/40">
+          <div className="bg-white/70 backdrop-blur-sm rounded-xl p-4 border border-rose-100/30 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-sm text-muted-foreground">أنت:</span>
+              <span className="text-sm text-gray-500">أنت:</span>
               <Select value={currentUser} onValueChange={setCurrentUser}>
                 <SelectTrigger className="w-36" data-testid="select-current-user">
                   <SelectValue />
@@ -246,14 +250,14 @@ export default function LoveLetter() {
             </div>
 
             <div className="space-y-2 min-h-[200px] max-h-[400px] overflow-y-auto mb-4 px-2" data-testid="messages-container">
-              {isLoading && <div className="text-center text-muted-foreground py-8">جاري التحميل...</div>}
+              {isLoading && <div className="text-center text-gray-400 py-8">جاري التحميل...</div>}
               <AnimatePresence>
                 {messages?.map((msg) => (
                   <MessageBubble key={msg.id} message={msg} currentUser={currentUser} />
                 ))}
               </AnimatePresence>
               {messages && messages.length === 0 && !isLoading && (
-                <div className="text-center text-muted-foreground py-8">لا توجد رسائل بعد، ابدأ بإرسال رسالتك الأولى</div>
+                <div className="text-center text-gray-400 py-8">لا توجد رسائل بعد، ابدأ بإرسال رسالتك الأولى</div>
               )}
             </div>
 

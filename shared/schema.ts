@@ -17,17 +17,25 @@ export const hotels = pgTable("hotels", {
   cityAr: text("city_ar").notNull(),
   description: text("description").notNull(),
   mapUrl: text("map_url"),
+  directionsUrl: text("directions_url"),
+  officialWebsite: text("official_website"),
+  bookingUrl: text("booking_url"),
   checkIn: text("check_in"),
   checkOut: text("check_out"),
   bookingRef: text("booking_ref"),
   notes: text("notes"),
   imageUrl: text("image_url"),
+  stayStart: text("stay_start"),
+  stayEnd: text("stay_end"),
+  nights: integer("nights"),
 });
 
 export const days = pgTable("days", {
   id: serial("id").primaryKey(),
   dayNumber: integer("day_number").notNull(),
   dateStr: text("date_str").notNull(),
+  titleAr: text("title_ar"),
+  summaryAr: text("summary_ar"),
   city: text("city").notNull(),
   cityAr: text("city_ar").notNull(),
   theme: text("theme").notNull(),
@@ -49,11 +57,17 @@ export const activities = pgTable("activities", {
   priority: text("priority").default("medium"),
   completed: boolean("completed").default(false),
   mapUrl: text("map_url"),
+  directionsUrl: text("directions_url"),
+  officialWebsite: text("official_website"),
+  bookingUrl: text("booking_url"),
+  bookingRequired: boolean("booking_required").default(false),
+  bookingStatus: text("booking_status").default("none"),
   notes: text("notes"),
   sortOrder: integer("sort_order").notNull().default(0),
   addedBy: text("added_by").default("سليمان"),
   latitude: real("latitude"),
   longitude: real("longitude"),
+  category: text("category"),
 });
 
 export const restaurants = pgTable("restaurants", {
@@ -65,6 +79,11 @@ export const restaurants = pgTable("restaurants", {
   typeAr: text("type_ar"),
   location: text("location"),
   mapUrl: text("map_url"),
+  directionsUrl: text("directions_url"),
+  officialWebsite: text("official_website"),
+  bookingUrl: text("booking_url"),
+  bookingRequired: boolean("booking_required").default(false),
+  bookingStatus: text("booking_status").default("none"),
   rating: integer("rating").default(0),
   notes: text("notes"),
   sortOrder: integer("sort_order").notNull().default(0),
@@ -80,6 +99,33 @@ export const loveMessages = pgTable("love_messages", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const places = pgTable("places", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  category: text("category"),
+  subcategory: text("subcategory"),
+  city: text("city"),
+  googleMapsUrl: text("google_maps_url"),
+  directionsUrl: text("directions_url"),
+  officialWebsite: text("official_website"),
+  bookingUrl: text("booking_url"),
+  bookingRequired: boolean("booking_required").default(false),
+  weatherSensitive: boolean("weather_sensitive").default(false),
+  honeymoonFit: text("honeymoon_fit"),
+  bestTime: text("best_time"),
+  duration: text("duration"),
+  notesAr: text("notes_ar"),
+});
+
+export const scheduleItems = pgTable("schedule_items", {
+  id: serial("id").primaryKey(),
+  dayId: integer("day_id").notNull(),
+  timeSlot: text("time_slot").notNull(),
+  descriptionAr: text("description_ar").notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -90,6 +136,8 @@ export const insertDaySchema = createInsertSchema(days).omit({ id: true });
 export const insertActivitySchema = createInsertSchema(activities).omit({ id: true });
 export const insertRestaurantSchema = createInsertSchema(restaurants).omit({ id: true });
 export const insertLoveMessageSchema = createInsertSchema(loveMessages).omit({ id: true, likes: true, likedBy: true, createdAt: true });
+export const insertPlaceSchema = createInsertSchema(places).omit({ id: true });
+export const insertScheduleItemSchema = createInsertSchema(scheduleItems).omit({ id: true });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -103,3 +151,7 @@ export type Restaurant = typeof restaurants.$inferSelect;
 export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
 export type LoveMessage = typeof loveMessages.$inferSelect;
 export type InsertLoveMessage = z.infer<typeof insertLoveMessageSchema>;
+export type Place = typeof places.$inferSelect;
+export type InsertPlace = z.infer<typeof insertPlaceSchema>;
+export type ScheduleItem = typeof scheduleItems.$inferSelect;
+export type InsertScheduleItem = z.infer<typeof insertScheduleItemSchema>;
