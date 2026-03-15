@@ -11,6 +11,7 @@ import Bookings from "@/pages/bookings";
 import Flights from "@/pages/flights";
 import Weather from "@/pages/weather";
 import LoveLetter from "@/pages/love-letter";
+import Admin from "@/pages/admin";
 import BottomNav from "@/components/bottom-nav";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/weather" component={Weather} />
       <Route path="/love-messages" component={LoveLetter} />
       <Route path="/love-letter" component={LoveLetter} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -36,6 +36,7 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 5. `/flights` - **Flights**: Flight information with creative boarding pass design (barcode, gate, seat, passenger names). Teal for departure, purple for return.
 6. `/weather` - **Weather**: Weather forecast grid for trip dates
 7. `/love-messages` or `/love-letter` - **Love Messages**: Love letter with animated text + chat-like love messages system with likes
+8. `/admin` - **Admin Panel**: Back-office management with 4 tabs (Days, Itinerary, Places, Hotels). Light theme, clean table layout, inline booking status dropdowns, edit dialogs, places CRUD with search
 
 ## Color Palette
 - **Background**: `#0f1923` (warm dark navy) with gradients to `#162233`
@@ -59,6 +60,7 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 - `POST/PATCH/DELETE /api/activities/:id`
 - `POST/PATCH/DELETE /api/restaurants/:id`
 - `GET /api/love-messages`, `POST /api/love-messages`, `PATCH /api/love-messages/:id/like`
+- `GET /api/places`, `GET /api/places/:id`, `POST /api/places`, `PATCH /api/places/:id`, `DELETE /api/places/:id`
 
 ## Design Features
 - **Trip Progress Bar**: After hero section, shows overall completion % with 4-color gradient bar

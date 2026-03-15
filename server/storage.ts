@@ -5,7 +5,8 @@ import {
   type Activity, type InsertActivity,
   type Restaurant, type InsertRestaurant,
   type LoveMessage, type InsertLoveMessage,
-  users, hotels, days, activities, restaurants, loveMessages,
+  type Place, type InsertPlace,
+  users, hotels, days, activities, restaurants, loveMessages, places,
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { eq, asc, desc, sql } from "drizzle-orm";
@@ -48,6 +49,12 @@ export interface IStorage {
   getAllLoveMessages(): Promise<LoveMessage[]>;
   createLoveMessage(message: InsertLoveMessage): Promise<LoveMessage>;
   likeLoveMessage(id: number, author: string): Promise<LoveMessage | undefined>;
+
+  getAllPlaces(): Promise<Place[]>;
+  getPlace(id: number): Promise<Place | undefined>;
+  createPlace(place: InsertPlace): Promise<Place>;
+  updatePlace(id: number, data: Partial<InsertPlace>): Promise<Place | undefined>;
+  deletePlace(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -179,6 +186,28 @@ export class DatabaseStorage implements IStorage {
         .returning();
       return updated;
     }
+  }
+  async getAllPlaces(): Promise<Place[]> {
+    return db.select().from(places).orderBy(asc(places.id));
+  }
+
+  async getPlace(id: number): Promise<Place | undefined> {
+    const [place] = await db.select().from(places).where(eq(places.id, id));
+    return place;
+  }
+
+  async createPlace(place: InsertPlace): Promise<Place> {
+    const [created] = await db.insert(places).values(place).returning();
+    return created;
+  }
+
+  async updatePlace(id: number, data: Partial<InsertPlace>): Promise<Place | undefined> {
+    const [updated] = await db.update(places).set(data).where(eq(places.id, id)).returning();
+    return updated;
+  }
+
+  async deletePlace(id: number): Promise<void> {
+    await db.delete(places).where(eq(places.id, id));
   }
 }
 

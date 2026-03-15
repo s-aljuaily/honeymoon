@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertActivitySchema, insertRestaurantSchema, insertLoveMessageSchema } from "@shared/schema";
+import { insertActivitySchema, insertRestaurantSchema, insertLoveMessageSchema, insertPlaceSchema } from "@shared/schema";
 import { ZodError } from "zod";
 
 function handleZodError(res: any, error: unknown) {
@@ -155,6 +155,44 @@ export async function registerRoutes(
     const updated = await storage.likeLoveMessage(id, author);
     if (!updated) return res.status(404).json({ message: "Message not found" });
     res.json(updated);
+  });
+
+  app.get("/api/places", async (_req, res) => {
+    const allPlaces = await storage.getAllPlaces();
+    res.json(allPlaces);
+  });
+
+  app.get("/api/places/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid place ID" });
+    const place = await storage.getPlace(id);
+    if (!place) return res.status(404).json({ message: "Place not found" });
+    res.json(place);
+  });
+
+  app.post("/api/places", async (req, res) => {
+    try {
+      const validated = insertPlaceSchema.parse(req.body);
+      const place = await storage.createPlace(validated);
+      res.status(201).json(place);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
+  app.patch("/api/places/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid place ID" });
+    const updated = await storage.updatePlace(id, req.body);
+    if (!updated) return res.status(404).json({ message: "Place not found" });
+    res.json(updated);
+  });
+
+  app.delete("/api/places/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid place ID" });
+    await storage.deletePlace(id);
+    res.status(204).send();
   });
 
   return httpServer;
