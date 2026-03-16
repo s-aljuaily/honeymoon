@@ -64,11 +64,7 @@ export async function registerRoutes(
     if (isNaN(dayNumber)) return res.status(400).json({ message: "Invalid day number" });
     const allVariants = await storage.getDaysByNumber(dayNumber);
     if (allVariants.length === 0) return res.status(404).json({ message: "Day not found" });
-    if (allVariants.length === 1) {
-      res.json(allVariants[0]);
-    } else {
-      res.json(allVariants);
-    }
+    res.json(allVariants);
   });
 
   app.post("/api/days", async (req, res) => {
