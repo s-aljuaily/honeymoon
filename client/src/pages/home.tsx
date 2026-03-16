@@ -305,6 +305,45 @@ export default function Home() {
 
         <section id="hotels">
           <SectionTitle eyebrow="Stay Plan" title="خطة السكن" subtitle="الفنادق الأساسية مع التواريخ والخرائط وروابط الحجز." />
+
+          <div className="mb-8 overflow-hidden rounded-[24px] border border-stone-200 bg-white shadow-sm" data-testid="hotels-table">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-stone-200 bg-stone-50">
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">الفندق</th>
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">المنطقة</th>
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">من</th>
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">إلى</th>
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">الليالي</th>
+                    <th className="px-5 py-3 text-right font-semibold text-slate-700">روابط</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hotels?.map((hotel) => (
+                    <tr key={`table-${hotel.id}`} className="border-b border-stone-100 last:border-0 hover:bg-stone-50/50" data-testid={`hotel-row-${hotel.id}`}>
+                      <td className="px-5 py-3 font-bold text-slate-900" dir="ltr">{hotel.name}</td>
+                      <td className="px-5 py-3 text-slate-600">{hotel.cityAr}</td>
+                      <td className="px-5 py-3 text-slate-600 whitespace-nowrap">{hotel.stayStart || "-"}</td>
+                      <td className="px-5 py-3 text-slate-600 whitespace-nowrap">{hotel.stayEnd || "-"}</td>
+                      <td className="px-5 py-3 text-center">
+                        {hotel.nights ? <ToneBadge tone="blue" icon={Moon}>{hotel.nights}</ToneBadge> : "-"}
+                      </td>
+                      <td className="px-5 py-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          <LinkBtn href={hotel.mapUrl} variant="primary" icon={MapPin}>خريطة</LinkBtn>
+                          <LinkBtn href={hotel.directionsUrl} variant="secondary" icon={Navigation}>اتجاهات</LinkBtn>
+                          <LinkBtn href={hotel.officialWebsite} variant="secondary" icon={ExternalLink}>موقع</LinkBtn>
+                          <LinkBtn href={hotel.bookingUrl} variant="soft" icon={CalendarDays}>حجز</LinkBtn>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4" data-testid="hotels-section">
             {hotels?.map((hotel) => (
               <div key={hotel.id} className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -450,7 +489,7 @@ export default function Home() {
                       ) : (
                         <ToneBadge tone="green" icon={CheckCircle2}>مرن</ToneBadge>
                       )}
-                      {act.priority === "high" && <ToneBadge tone="rose" icon={Heart}>أساسي</ToneBadge>}
+                      {act.priority === "high" && <ToneBadge tone="rose" icon={Heart}>مناسب لشهر العسل</ToneBadge>}
                     </div>
                     <div className="rounded-2xl bg-stone-100 p-2">
                       <Icon className="h-4 w-4 text-slate-700" />
@@ -458,9 +497,9 @@ export default function Home() {
                   </div>
                   <h3 className="text-base font-bold text-slate-900" dir="ltr" data-testid={`activity-name-${act.id}`}>{act.name}</h3>
                   <p className="mt-1 text-sm text-slate-600">{act.nameAr}</p>
-                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-500">
-                    {act.duration && <span>المدة: {act.duration}</span>}
-                    {act.time && <span>• {act.time}</span>}
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    {act.duration && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />المدة: {act.duration}</span>}
+                    {act.time && <ToneBadge tone="soft" icon={Sun}>{act.time}</ToneBadge>}
                   </div>
                   <ActionButtons
                     map={act.mapUrl}
