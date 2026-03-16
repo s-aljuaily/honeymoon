@@ -959,6 +959,7 @@ function RestaurantsTab() {
   const openEdit = (item: Restaurant) => {
     setEditItem(item);
     setIsNew(false);
+    setNewDayId(item.dayId.toString());
     setRestType(item.type || "");
     setRestTypeAr(item.typeAr || "");
     setFormData({
@@ -1049,33 +1050,31 @@ function RestaurantsTab() {
             <DialogTitle>{isNew ? "إضافة مطعم جديد" : "تعديل مطعم"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+              <Select value={newDayId} onValueChange={setNewDayId}>
+                <SelectTrigger data-testid="select-restaurant-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                <SelectContent>
+                  {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
             {isNew && (
-              <>
-                <div>
-                  <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
-                  <Select value={newDayId} onValueChange={setNewDayId}>
-                    <SelectTrigger data-testid="select-restaurant-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
-                    <SelectContent>
-                      {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <PlaceSearchCombobox onSelect={(place) => {
-                  setFormData(p => ({
-                    ...p,
-                    name: place.name,
-                    nameAr: place.nameAr,
-                    mapUrl: place.googleMapsUrl || "",
-                    officialWebsite: place.officialWebsite || "",
-                    bookingUrl: place.bookingUrl || "",
-                    bookingRequired: place.bookingRequired || false,
-                  }));
-                  if (place.category) {
-                    setRestType(place.category);
-                    setRestTypeAr(place.category);
-                  }
-                }} />
-              </>
+              <PlaceSearchCombobox onSelect={(place) => {
+                setFormData(p => ({
+                  ...p,
+                  name: place.name,
+                  nameAr: place.nameAr,
+                  mapUrl: place.googleMapsUrl || "",
+                  officialWebsite: place.officialWebsite || "",
+                  bookingUrl: place.bookingUrl || "",
+                  bookingRequired: place.bookingRequired || false,
+                }));
+                if (place.category) {
+                  setRestType(place.category);
+                  setRestTypeAr(place.category);
+                }
+              }} />
             )}
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
@@ -1127,8 +1126,8 @@ function RestaurantsTab() {
                   directionsUrl: formData.directionsUrl || null, officialWebsite: formData.officialWebsite || null,
                   bookingUrl: formData.bookingUrl || null, bookingRequired: formData.bookingRequired,
                 };
+                data.dayId = parseInt(newDayId);
                 if (isNew) {
-                  data.dayId = parseInt(newDayId);
                   data.sortOrder = (allRestaurants?.filter(r => r.dayId === parseInt(newDayId)).length || 0) + 1;
                   if (restType) {
                     const existingTypes = allRestaurants?.filter(r => r.dayId === parseInt(newDayId)).map(r => r.type?.toLowerCase()) || [];
