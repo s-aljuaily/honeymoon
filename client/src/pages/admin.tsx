@@ -274,6 +274,7 @@ function PlaceSearchCombobox({ onSelect }: { onSelect: (place: Place) => void })
   const { data: allPlaces } = useQuery<Place[]>({ queryKey: ["/api/places"] });
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const containerRef = { current: null as HTMLDivElement | null };
 
   const matches = q.length >= 2
     ? (allPlaces || []).filter(p =>
@@ -282,7 +283,15 @@ function PlaceSearchCombobox({ onSelect }: { onSelect: (place: Place) => void })
     : [];
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      ref={(el) => { containerRef.current = el; }}
+      onBlur={(e) => {
+        if (containerRef.current && !containerRef.current.contains(e.relatedTarget as Node)) {
+          setTimeout(() => setOpen(false), 150);
+        }
+      }}
+    >
       <label className="text-sm text-gray-600 mb-1 block">بحث في الأماكن (اختياري)</label>
       <div className="relative">
         <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -303,13 +312,18 @@ function PlaceSearchCombobox({ onSelect }: { onSelect: (place: Place) => void })
               key={p.id}
               type="button"
               className="w-full text-right px-3 py-2 hover:bg-gray-50 border-b border-gray-100 last:border-b-0"
-              onClick={() => { onSelect(p); setQ(p.name); setOpen(false); }}
+              onClick={() => { onSelect(p); setQ(p.nameAr); setOpen(false); }}
               data-testid={`place-option-${p.id}`}
             >
               <p className="text-sm font-medium text-gray-900">{p.nameAr}</p>
               <p className="text-xs text-gray-400">{p.name} — {p.city} — {p.category}</p>
             </button>
           ))}
+        </div>
+      )}
+      {open && q.length >= 2 && matches.length === 0 && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-center">
+          <p className="text-xs text-gray-400">لا توجد نتائج لـ "{q}"</p>
         </div>
       )}
     </div>

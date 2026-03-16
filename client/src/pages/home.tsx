@@ -3,8 +3,7 @@ import { Link } from "wouter";
 import { useState } from "react";
 import {
   MapPin, Plane, BedDouble, Clock, CalendarDays, ChevronDown,
-  ExternalLink, Heart, Settings, Star, Moon, Ticket, Navigation,
-  CheckCircle2, AlertCircle, Globe
+  ExternalLink, Heart, Settings, Ticket, Globe, Building2, Route
 } from "lucide-react";
 import type { Day, Hotel as HotelType, Activity, ScheduleItem } from "@shared/schema";
 import logoImg from "@assets/Sulaiman_and_Esraa-02_1772359174753.png";
@@ -12,18 +11,18 @@ import logoImg from "@assets/Sulaiman_and_Esraa-02_1772359174753.png";
 const heroImage = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80";
 
 const flights = [
-  { id: "go1", leg: "ذهاب", from: "الرياض → الدوحة", time: "20:25 → 21:50", date: "20 أبريل", airline: "Qatar Airways" },
-  { id: "go2", leg: "ذهاب", from: "الدوحة → كيب تاون", time: "02:40 → 11:30", date: "21 أبريل", airline: "Qatar Airways" },
-  { id: "ret1", leg: "عودة", from: "كيب تاون → الدوحة", time: "13:00 → 23:35", date: "2 مايو", airline: "Qatar Airways" },
-  { id: "ret2", leg: "عودة", from: "الدوحة → الرياض", time: "02:10 → 03:40", date: "3 مايو", airline: "Qatar Airways" },
+  { id: "go1", leg: "ذهاب", from: "الرياض", to: "الدوحة", time: "20:25", date: "20 أبريل", airline: "Qatar Airways" },
+  { id: "go2", leg: "ذهاب", from: "الدوحة", to: "كيب تاون", time: "02:40", date: "21 أبريل", airline: "Qatar Airways" },
+  { id: "ret1", leg: "عودة", from: "كيب تاون", to: "الدوحة", time: "13:00", date: "2 مايو", airline: "Qatar Airways" },
+  { id: "ret2", leg: "عودة", from: "الدوحة", to: "الرياض", time: "02:10", date: "3 مايو", airline: "Qatar Airways" },
 ];
 
 function getDayRegionColor(dayNumber: number) {
-  if (dayNumber <= 0) return { bg: "bg-rose-500/10", text: "text-rose-600", border: "border-rose-200", dot: "bg-rose-500", region: "الرياض / السفر" };
-  if (dayNumber <= 4) return { bg: "bg-sky-500/10", text: "text-sky-600", border: "border-sky-200", dot: "bg-sky-500", region: "كيب تاون" };
-  if (dayNumber === 5) return { bg: "bg-amber-500/10", text: "text-amber-700", border: "border-amber-200", dot: "bg-amber-500", region: "السفاري" };
-  if (dayNumber <= 9) return { bg: "bg-emerald-500/10", text: "text-emerald-700", border: "border-emerald-200", dot: "bg-emerald-500", region: "جاردن روت" };
-  return { bg: "bg-violet-500/10", text: "text-violet-600", border: "border-violet-200", dot: "bg-violet-500", region: "كيب تاون" };
+  if (dayNumber <= 0) return { bg: "bg-rose-500/10", text: "text-rose-600" };
+  if (dayNumber <= 4) return { bg: "bg-sky-500/10", text: "text-sky-600" };
+  if (dayNumber === 5) return { bg: "bg-amber-500/10", text: "text-amber-700" };
+  if (dayNumber <= 9) return { bg: "bg-emerald-500/10", text: "text-emerald-700" };
+  return { bg: "bg-violet-500/10", text: "text-violet-600" };
 }
 
 function getDayLabel(dayNumber: number): string {
@@ -66,11 +65,7 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
       className={`rounded-2xl border bg-white shadow-sm transition-all ${isExpanded ? "border-[#e2c36b]/40 shadow-md" : "border-stone-200 hover:border-stone-300"}`}
       data-testid={`day-card-${day.dayNumber}${day.variant ? `-${day.variant}` : ""}`}
     >
-      <button
-        onClick={onToggle}
-        className="w-full p-4 text-right"
-        data-testid={`day-toggle-${day.dayNumber}`}
-      >
+      <button onClick={onToggle} className="w-full p-4 text-right" data-testid={`day-toggle-${day.dayNumber}`}>
         <div className="flex items-start gap-3">
           <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-bold text-sm ${color.bg} ${color.text}`}>
             {getDayLabel(day.dayNumber)}
@@ -98,13 +93,13 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
       {isExpanded && (
         <div className="border-t border-stone-100 px-4 pb-4">
           {day.summaryAr && (
-            <p className="text-xs leading-6 text-slate-600 mt-3 mb-3 pr-14">{day.summaryAr}</p>
+            <p className="text-xs leading-6 text-slate-600 mt-3 mb-3">{day.summaryAr}</p>
           )}
 
           {scheduleItems.length > 0 && (
             <div className="mb-4">
-              <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2 pr-14">الجدول الزمني</p>
-              <div className="space-y-1.5 pr-14">
+              <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الجدول الزمني</p>
+              <div className="space-y-1.5">
                 {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
                   <div key={item.id} className="flex items-start gap-2 text-xs">
                     <span className="shrink-0 w-20 text-[11px] font-medium text-slate-500 text-left" dir="ltr">{item.timeSlot}</span>
@@ -117,8 +112,8 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
 
           {activities.length > 0 && (
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2 pr-14">الأماكن والأنشطة</p>
-              <div className="space-y-2 pr-14">
+              <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الأماكن والأنشطة</p>
+              <div className="space-y-2">
                 {activities.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
                   <div key={act.id} className="rounded-xl border border-stone-100 bg-stone-50/50 p-3" data-testid={`activity-card-${act.id}`}>
                     <div className="flex items-start justify-between gap-2">
@@ -194,6 +189,7 @@ export default function Home() {
   const sortedDays = days?.slice().sort((a, b) => a.sortOrder - b.sortOrder);
   const setupDays = sortedDays?.filter(d => d.dayNumber <= 0);
   const tripDays = sortedDays?.filter(d => d.dayNumber > 0);
+  const uniqueCities = new Set(tripDays?.map(d => d.cityAr));
 
   if (isLoading) {
     return (
@@ -204,7 +200,7 @@ export default function Home() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#f7f4ee] text-slate-900 pb-20">
+    <div dir="rtl" className="min-h-screen bg-[#f7f4ee] text-slate-900 pb-24">
       <div className="sticky top-0 z-40 border-b border-white/10 bg-[#13202b]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-2.5">
           <div className="flex items-center gap-2.5">
@@ -228,35 +224,67 @@ export default function Home() {
           <img src={heroImage} alt="South Africa" className="h-full w-full object-cover opacity-25" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#13202b]/80 via-[#13202b]/60 to-[#f7f4ee]" />
         </div>
-        <div className="relative mx-auto max-w-2xl px-4 pb-12 pt-8">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-[#e2c36b] mb-2" dir="ltr">South Africa 2026</p>
-          <h1 className="text-3xl font-extrabold leading-tight text-white" data-testid="text-trip-title">رحلة شهر العسل</h1>
-          <p className="mt-1.5 text-sm text-white/70">جنوب أفريقيا • 20 أبريل – 2 مايو 2026</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-white/60 bg-white/10 rounded-full px-3 py-1"><CalendarDays className="w-3 h-3" /> 12 يوم</span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-white/60 bg-white/10 rounded-full px-3 py-1"><BedDouble className="w-3 h-3" /> 4 فنادق</span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-white/60 bg-white/10 rounded-full px-3 py-1"><Heart className="w-3 h-3" /> شهر عسل</span>
+        <div className="relative mx-auto max-w-2xl px-4 pb-10 pt-6">
+          <p className="text-[10px] uppercase tracking-[0.4em] text-[#e2c36b] mb-1.5" dir="ltr">South Africa 2026</p>
+          <h1 className="text-2xl font-extrabold leading-tight text-white" data-testid="text-trip-title">رحلة شهر العسل</h1>
+          <p className="mt-1 text-sm text-white/70">جنوب أفريقيا • 20 أبريل – 2 مايو 2026</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-2xl px-4 -mt-4 mb-5" data-testid="trip-stats">
+        <div className="grid grid-cols-4 gap-2">
+          <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
+            <CalendarDays className="w-4 h-4 mx-auto mb-1 text-sky-500" />
+            <p className="text-lg font-bold text-slate-800">12</p>
+            <p className="text-[10px] text-slate-500">يوم</p>
+          </div>
+          <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
+            <BedDouble className="w-4 h-4 mx-auto mb-1 text-amber-500" />
+            <p className="text-lg font-bold text-slate-800">{hotels?.length || 4}</p>
+            <p className="text-[10px] text-slate-500">فنادق</p>
+          </div>
+          <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
+            <Building2 className="w-4 h-4 mx-auto mb-1 text-emerald-500" />
+            <p className="text-lg font-bold text-slate-800">{uniqueCities.size}</p>
+            <p className="text-[10px] text-slate-500">مدن</p>
+          </div>
+          <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
+            <Heart className="w-4 h-4 mx-auto mb-1 text-rose-500" />
+            <p className="text-lg font-bold text-slate-800">∞</p>
+            <p className="text-[10px] text-slate-500">ذكريات</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-2xl px-4 -mt-4">
-        <div className="grid grid-cols-4 gap-2 mb-6" data-testid="flights-quick">
-          {flights.map(f => (
-            <div key={f.id} className="rounded-xl bg-white border border-stone-200 p-2.5 text-center shadow-sm">
-              <Plane className={`w-3.5 h-3.5 mx-auto mb-1 ${f.leg === "ذهاب" ? "text-sky-500" : "text-violet-500"}`} />
-              <p className="text-[10px] font-medium text-slate-700">{f.from.split(" → ")[0]}</p>
-              <p className="text-[10px] text-slate-400">{f.date}</p>
-              <p className="text-[10px] font-bold text-slate-800 mt-0.5" dir="ltr">{f.time.split(" → ")[0]}</p>
-            </div>
-          ))}
+      <section className="mx-auto max-w-2xl px-4 mb-6" data-testid="travel-accommodation">
+        <div className="flex items-center gap-2 mb-3">
+          <Route className="w-4 h-4 text-[#a67c2e]" />
+          <p className="text-sm font-bold text-slate-800">الطيران والإقامة</p>
         </div>
-      </section>
 
-      <section className="mx-auto max-w-2xl px-4 mb-6">
-        <div className="flex items-center justify-between mb-1">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#a67c2e] font-semibold" dir="ltr">Hotels</p>
+        <div className="rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden mb-3">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-indigo-50/50 border-b border-stone-100">
+            <Plane className="w-4 h-4 text-indigo-500" />
+            <p className="text-sm font-bold text-indigo-900">Qatar Airways</p>
+          </div>
+          <div className="divide-y divide-stone-50">
+            {flights.map(f => (
+              <div key={f.id} className="flex items-center gap-3 px-4 py-2.5">
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${f.leg === "ذهاب" ? "bg-sky-100 text-sky-700" : "bg-violet-100 text-violet-700"}`}>{f.leg}</span>
+                <div className="flex-1 flex items-center gap-1.5 text-xs text-slate-700">
+                  <span>{f.from}</span>
+                  <Plane className="w-3 h-3 text-slate-300 rotate-[-90deg]" />
+                  <span>{f.to}</span>
+                </div>
+                <div className="text-left" dir="ltr">
+                  <p className="text-xs font-bold text-slate-800">{f.time}</p>
+                  <p className="text-[10px] text-slate-400">{f.date}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
+
         <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide" data-testid="hotels-scroll">
           {hotels?.map(hotel => (
             <div key={hotel.id} className="shrink-0 w-56 rounded-xl border border-stone-200 bg-white overflow-hidden shadow-sm" data-testid={`hotel-card-${hotel.id}`}>
@@ -285,7 +313,7 @@ export default function Home() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-[#a67c2e] font-semibold mb-0.5" dir="ltr">Pre-Trip</p>
-              <h2 className="text-lg font-bold text-slate-900" data-testid="text-pretrip-title">قبل الرحلة</h2>
+              <h2 className="text-base font-bold text-slate-900" data-testid="text-pretrip-title">قبل الرحلة</h2>
             </div>
             <span className="text-xs text-slate-500">{setupDays.length} أيام</span>
           </div>
@@ -309,9 +337,9 @@ export default function Home() {
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="text-[10px] uppercase tracking-[0.3em] text-[#a67c2e] font-semibold mb-0.5" dir="ltr">Daily Itinerary</p>
-            <h2 className="text-lg font-bold text-slate-900" data-testid="text-itinerary-title">البرنامج اليومي</h2>
+            <h2 className="text-base font-bold text-slate-900" data-testid="text-itinerary-title">البرنامج اليومي</h2>
           </div>
-          <span className="text-xs text-slate-500">{tripDays?.length} يوم</span>
+          <Link href="/itinerary" className="text-xs text-[#a67c2e] hover:underline" data-testid="link-full-itinerary">عرض التفاصيل</Link>
         </div>
 
         <div className="space-y-2.5" data-testid="days-list">
