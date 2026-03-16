@@ -1,14 +1,15 @@
 import { storage } from "./storage";
 import { log } from "./index";
+import type { Day } from "@shared/schema";
 
 export async function seedDatabase() {
   const existingDays = await storage.getAllDays();
   if (existingDays.length > 0) {
-    log("Database already seeded, skipping", "seed");
+    log("Database already seeded, skipping. To reseed: call clearAllTripData() first.", "seed");
     return;
   }
 
-  log("Seeding database...", "seed");
+  log("Seeding database with complete itinerary data...", "seed");
 
   const hotel1 = await storage.createHotel({
     name: "Living Hotel Lion's Eye",
@@ -98,7 +99,7 @@ export async function seedDatabase() {
     { dayNumber: 12, dateStr: "2 مايو 2026", titleAr: "Greenmarket + Old Biscuit Mill + Waterfront الختامي + المطار", summaryAr: "يوم خفيف جدًا حسب وقت الرحلة. الإقلاع 13:00 - الأفضل جعله مختصرًا.", city: "Cape Town", cityAr: "كيب تاون", theme: "Departure", themeAr: "المغادرة", hotelId: hotel4.id, sortOrder: 13 },
   ];
 
-  const createdDays: any[] = [];
+  const createdDays: Day[] = [];
   for (const d of daysData) {
     const created = await storage.createDay(d);
     createdDays.push(created);

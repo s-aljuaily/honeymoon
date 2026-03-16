@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertActivitySchema, insertRestaurantSchema, insertPlaceSchema, insertScheduleItemSchema } from "@shared/schema";
 import { ZodError } from "zod";
+import { seedDatabase } from "./seed";
 
 function handleZodError(res: any, error: unknown) {
   if (error instanceof ZodError) {
@@ -61,9 +62,13 @@ export async function registerRoutes(
   app.get("/api/days/:dayNumber", async (req, res) => {
     const dayNumber = parseInt(req.params.dayNumber);
     if (isNaN(dayNumber)) return res.status(400).json({ message: "Invalid day number" });
-    const day = await storage.getDayByNumber(dayNumber);
-    if (!day) return res.status(404).json({ message: "Day not found" });
-    res.json(day);
+    const allVariants = await storage.getDaysByNumber(dayNumber);
+    if (allVariants.length === 0) return res.status(404).json({ message: "Day not found" });
+    if (allVariants.length === 1) {
+      res.json(allVariants[0]);
+    } else {
+      res.json(allVariants);
+    }
   });
 
   app.post("/api/days", async (req, res) => {
@@ -229,6 +234,17 @@ export async function registerRoutes(
     if (isNaN(id)) return res.status(400).json({ message: "Invalid schedule item ID" });
     await storage.deleteScheduleItem(id);
     res.status(204).send();
+  });
+
+  app.post("/api/admin/reseed", async (_req, res) => {
+    try {
+      await storage.clearAllTripData();
+      await seedDatabase();
+      res.json({ message: "Database reseeded successfully" });
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : "Unknown error";
+      res.status(500).json({ message: "Reseed failed", error: msg });
+    }
   });
 
   return httpServer;

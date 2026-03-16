@@ -32,6 +32,7 @@ export interface IStorage {
 
   getAllDays(): Promise<Day[]>;
   getDayByNumber(dayNumber: number): Promise<Day | undefined>;
+  getDaysByNumber(dayNumber: number): Promise<Day[]>;
   createDay(day: InsertDay): Promise<Day>;
   updateDay(id: number, data: Partial<InsertDay>): Promise<Day | undefined>;
   deleteDay(id: number): Promise<void>;
@@ -58,9 +59,19 @@ export interface IStorage {
   getScheduleItemsByDay(dayId: number): Promise<ScheduleItem[]>;
   createScheduleItem(item: InsertScheduleItem): Promise<ScheduleItem>;
   deleteScheduleItem(id: number): Promise<void>;
+  clearAllTripData(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
+  async clearAllTripData(): Promise<void> {
+    await db.delete(scheduleItems);
+    await db.delete(activities);
+    await db.delete(restaurants);
+    await db.delete(places);
+    await db.delete(days);
+    await db.delete(hotels);
+  }
+
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
@@ -106,6 +117,10 @@ export class DatabaseStorage implements IStorage {
   async getDayByNumber(dayNumber: number): Promise<Day | undefined> {
     const [day] = await db.select().from(days).where(eq(days.dayNumber, dayNumber));
     return day;
+  }
+
+  async getDaysByNumber(dayNumber: number): Promise<Day[]> {
+    return db.select().from(days).where(eq(days.dayNumber, dayNumber)).orderBy(asc(days.sortOrder));
   }
 
   async createDay(day: InsertDay): Promise<Day> {
