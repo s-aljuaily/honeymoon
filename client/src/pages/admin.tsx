@@ -6,7 +6,7 @@ import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
-  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation,
+  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation, Coffee,
   ChevronDown, AlertTriangle, CheckCircle2, Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,9 +35,8 @@ interface DayStats {
   cityAr: string;
   activityCount: number;
   restaurantCount: number;
-  scheduleItemCount: number;
-  completedActivities: number;
-  completedRestaurants: number;
+  coffeeCount: number;
+  completedCount: number;
 }
 
 const bookingStatusLabels: Record<string, string> = {
@@ -102,6 +101,12 @@ function DaysDashboard({ stats }: { stats: DayStats[] }) {
                 <span className="text-gray-600">{s.restaurantCount}</span>
                 <Utensils className="w-3 h-3 text-gray-400" />
               </div>
+              {s.coffeeCount > 0 && (
+                <div className="flex items-center justify-center gap-1">
+                  <span className="text-amber-600">{s.coffeeCount}</span>
+                  <Coffee className="w-3 h-3 text-amber-400" />
+                </div>
+              )}
             </div>
           );
         })}
@@ -117,6 +122,13 @@ function DaySchedulePanel({ day }: { day: Day }) {
   const { toast } = useToast();
   const [showAddSchedule, setShowAddSchedule] = useState(false);
   const [schedForm, setSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+  const [editingScheduleId, setEditingScheduleId] = useState<number | null>(null);
+  const [editSchedForm, setEditSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+
+  const openEditSchedule = (item: ScheduleItem) => {
+    setEditingScheduleId(item.id);
+    setEditSchedForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder });
+  };
 
   const acts = dayActivities?.filter(a => a.dayId === day.id) || [];
   const rests = dayRestaurants?.filter(r => r.dayId === day.id) || [];
@@ -132,6 +144,19 @@ function DaySchedulePanel({ day }: { day: Day }) {
       setShowAddSchedule(false);
       setSchedForm({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
       toast({ title: "تمت الإضافة" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const updateScheduleItem = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Record<string, unknown> }) => {
+      await apiRequest("PATCH", `/api/schedule-items/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      setEditingScheduleId(null);
+      toast({ title: "تم التعديل" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
@@ -224,13 +249,34 @@ function DaySchedulePanel({ day }: { day: Day }) {
           <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الجدول الزمني</p>
           <div className="space-y-1">
             {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
-              <div key={item.id} className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
-                <Clock className="w-3 h-3 text-gray-400 shrink-0" />
-                <span className="text-gray-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
-                <span className="flex-1 text-gray-700">{item.descriptionAr}</span>
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-red-400 hover:text-red-600" onClick={() => deleteScheduleItem.mutate(item.id)} data-testid={`delete-schedule-${item.id}`}>
-                  <Trash2 className="w-3 h-3" />
-                </Button>
+              <div key={item.id}>
+                {editingScheduleId === item.id ? (
+                  <div className="border border-[#e2c36b]/40 rounded-lg p-2 bg-white space-y-2">
+                    <div className="grid grid-cols-3 gap-2">
+                      <Input placeholder="08:00 AM" value={editSchedForm.timeSlot} onChange={(e) => setEditSchedForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-schedule-timeSlot-${item.id}`} />
+                      <Input placeholder="الوصف" value={editSchedForm.descriptionAr} onChange={(e) => setEditSchedForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid={`edit-schedule-descriptionAr-${item.id}`} />
+                    </div>
+                    <div className="flex justify-end gap-2">
+                      <Button size="sm" variant="ghost" onClick={() => setEditingScheduleId(null)} className="text-xs h-7">إلغاء</Button>
+                      <Button size="sm" className="text-xs h-7" disabled={updateScheduleItem.isPending} onClick={() => updateScheduleItem.mutate({ id: item.id, data: { timeSlot: editSchedForm.timeSlot, descriptionAr: editSchedForm.descriptionAr, sortOrder: editSchedForm.sortOrder } })} data-testid={`save-schedule-${item.id}`}>
+                        <Save className="w-3 h-3 ml-1" />
+                        حفظ
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
+                    <Clock className="w-3 h-3 text-gray-400 shrink-0" />
+                    <span className="text-gray-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
+                    <span className="flex-1 text-gray-700">{item.descriptionAr}</span>
+                    <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-blue-400 hover:text-blue-600" onClick={() => openEditSchedule(item)} data-testid={`edit-schedule-${item.id}`}>
+                      <Pencil className="w-3 h-3" />
+                    </Button>
+                    <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-red-400 hover:text-red-600" onClick={() => deleteScheduleItem.mutate(item.id)} data-testid={`delete-schedule-${item.id}`}>
+                      <Trash2 className="w-3 h-3" />
+                    </Button>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -487,9 +533,11 @@ function DaysTab() {
                     <p className="font-medium text-gray-900">{day.cityAr} — {day.dateStr}</p>
                     <p className="text-sm text-gray-500">{day.themeAr}</p>
                     {stat && (
-                      <div className="flex items-center gap-2 mt-1">
+                      <div className="flex items-center gap-2 mt-1 flex-wrap">
                         <span className={`text-[10px] px-1.5 py-0.5 rounded ${stat.activityCount < 3 && day.dayNumber > 0 ? "bg-red-100 text-red-600 font-bold" : "bg-gray-100 text-gray-600"}`}>{stat.activityCount} فعالية</span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{stat.restaurantCount} مطعم</span>
+                        {stat.coffeeCount > 0 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-600">{stat.coffeeCount} كوفي</span>}
+                        {stat.completedCount > 0 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-50 text-green-600">✓ {stat.completedCount}</span>}
                       </div>
                     )}
                   </div>

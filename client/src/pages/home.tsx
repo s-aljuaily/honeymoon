@@ -15,9 +15,8 @@ interface DayStats {
   cityAr: string;
   activityCount: number;
   restaurantCount: number;
-  scheduleItemCount: number;
-  completedActivities: number;
-  completedRestaurants: number;
+  coffeeCount: number;
+  completedCount: number;
 }
 import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 
@@ -256,7 +255,7 @@ export default function Home() {
           <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
             <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-green-500" />
             <p className="text-lg font-bold text-slate-800">
-              {(allActivities?.filter(a => a.completed).length || 0) + (allRestaurants?.filter(r => r.completed).length || 0)}
+              {allActivities?.filter(a => a.completed).length || 0}
             </p>
             <p className="text-[10px] text-slate-500">إنجاز</p>
           </div>
