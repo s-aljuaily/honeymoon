@@ -221,14 +221,15 @@ export default function Home() {
 
       <section className="relative overflow-hidden bg-[#13202b]" data-testid="hero-section">
         <div className="absolute inset-0">
-          <img src={heroImage} alt="South Africa" className="h-full w-full object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#13202b]/80 via-[#13202b]/60 to-[#f7f4ee]" />
+          <img src={heroImage} alt="South Africa" className="h-full w-full object-cover opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#13202b]/70 via-[#13202b]/50 to-[#13202b]/90" />
         </div>
-        <div className="relative mx-auto max-w-2xl px-4 pb-10 pt-6">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-[#e2c36b] mb-1.5" dir="ltr">South Africa 2026</p>
-          <h1 className="text-2xl font-extrabold leading-tight text-white" data-testid="text-trip-title">رحلة شهر العسل</h1>
-          <p className="mt-1 text-sm text-white/70">جنوب أفريقيا • 20 أبريل – 2 مايو 2026</p>
+        <div className="relative mx-auto max-w-2xl px-4 pt-10 pb-16 text-right">
+          <span className="inline-block text-[10px] uppercase tracking-[0.4em] text-[#e2c36b] border border-[#e2c36b]/40 rounded-full px-3 py-1 mb-4">South Africa 2026</span>
+          <h1 className="text-3xl font-extrabold leading-tight text-white mb-2" data-testid="text-trip-title">رحلة شهر العسل</h1>
+          <p className="text-sm text-white/60">جنوب أفريقيا • 20 أبريل – 2 مايو 2026</p>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-b from-transparent to-[#f7f4ee]" />
       </section>
 
       <section className="mx-auto max-w-2xl px-4 -mt-4 mb-5" data-testid="trip-stats">
