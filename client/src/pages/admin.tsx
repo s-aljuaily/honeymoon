@@ -5,7 +5,7 @@ import { useState } from "react";
 import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 import { useToast } from "@/hooks/use-toast";
 import {
-  Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
+  Calendar, CalendarDays, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
   ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation, Coffee,
   ChevronDown, AlertTriangle, CheckCircle2, Clock
 } from "lucide-react";
@@ -784,10 +784,13 @@ function ActivitiesTab() {
             <DialogTitle>{isNew ? "إضافة فعالية جديدة" : "تعديل فعالية"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+            <div className="bg-amber-50/50 border border-amber-200/60 rounded-lg p-3">
+              <label className="text-sm font-bold text-[#a67c2e] mb-1.5 block flex items-center gap-1.5">
+                <CalendarDays className="w-4 h-4" />
+                اليوم
+              </label>
               <Select value={newDayId} onValueChange={setNewDayId}>
-                <SelectTrigger data-testid="select-activity-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                <SelectTrigger data-testid="select-activity-day" className="bg-white"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
                 <SelectContent>
                   {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
                 </SelectContent>
@@ -1050,10 +1053,13 @@ function RestaurantsTab() {
             <DialogTitle>{isNew ? "إضافة مطعم جديد" : "تعديل مطعم"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+            <div className="bg-amber-50/50 border border-amber-200/60 rounded-lg p-3">
+              <label className="text-sm font-bold text-[#a67c2e] mb-1.5 block flex items-center gap-1.5">
+                <CalendarDays className="w-4 h-4" />
+                اليوم
+              </label>
               <Select value={newDayId} onValueChange={setNewDayId}>
-                <SelectTrigger data-testid="select-restaurant-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                <SelectTrigger data-testid="select-restaurant-day" className="bg-white"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
                 <SelectContent>
                   {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
                 </SelectContent>

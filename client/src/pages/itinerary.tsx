@@ -1,9 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useState, useEffect } from "react";
 import {
   MapPin, BedDouble, ChevronDown, Ticket, Globe, Clock,
-  Filter, CalendarDays
+  CalendarDays, Plus, Pencil, Trash2, Save, X, Settings, Check
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
 import type { Day, Hotel as HotelType, Activity, ScheduleItem } from "@shared/schema";
 
 function getDayRegionColor(dayNumber: number) {
@@ -40,29 +44,166 @@ function getRegionKey(day: Day): string {
   return "cape-town";
 }
 
-function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }: {
+function getTodayDayNumber(): number | null {
+  const tripStart = new Date("2026-04-20T00:00:00");
+  const tripEnd = new Date("2026-05-02T23:59:59");
+  const now = new Date();
+  if (now < tripStart || now > tripEnd) return null;
+  const diff = Math.floor((now.getTime() - tripStart.getTime()) / (1000 * 60 * 60 * 24));
+  return diff + 1;
+}
+
+function InlineScheduleEditor({ day }: { day: Day }) {
+  const { data: scheduleItems } = useQuery<ScheduleItem[]>({
+    queryKey: ["/api/days", day.id, "schedule-items"],
+    queryFn: async () => { const res = await fetch(`/api/days/${day.id}/schedule-items`); return res.json(); }
+  });
+  const { toast } = useToast();
+  const [showAdd, setShowAdd] = useState(false);
+  const [addForm, setAddForm] = useState({ timeSlot: "", descriptionAr: "" });
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+
+  const createItem = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/schedule-items", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      setShowAdd(false);
+      setAddForm({ timeSlot: "", descriptionAr: "" });
+      toast({ title: "تمت الإضافة" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const updateItem = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Record<string, unknown> }) => {
+      await apiRequest("PATCH", `/api/schedule-items/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      setEditingId(null);
+      toast({ title: "تم التعديل" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const deleteItem = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/schedule-items/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      toast({ title: "تم الحذف" });
+    },
+  });
+
+  const sorted = scheduleItems?.slice().sort((a, b) => a.sortOrder - b.sortOrder) || [];
+
+  return (
+    <div className="mt-4 space-y-2" data-testid={`schedule-editor-day-${day.id}`}>
+      <div className="flex items-center justify-between">
+        <p className="text-[11px] uppercase tracking-widest text-[#a67c2e] font-semibold flex items-center gap-1.5">
+          <Settings className="w-3.5 h-3.5" /> تعديل الجدول الزمني
+        </p>
+        <Button size="sm" variant="outline" onClick={() => setShowAdd(true)} className="text-xs h-7 gap-1" data-testid={`add-schedule-itinerary-${day.id}`}>
+          <Plus className="w-3 h-3" /> إضافة
+        </Button>
+      </div>
+
+      {sorted.map(item => (
+        <div key={item.id}>
+          {editingId === item.id ? (
+            <div className="border border-[#e2c36b]/40 rounded-xl p-2.5 bg-white space-y-2">
+              <div className="grid grid-cols-3 gap-2">
+                <Input placeholder="08:00 AM" value={editForm.timeSlot} onChange={(e) => setEditForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-sched-time-${item.id}`} />
+                <Input placeholder="الوصف" value={editForm.descriptionAr} onChange={(e) => setEditForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid={`edit-sched-desc-${item.id}`} />
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button size="sm" variant="ghost" onClick={() => setEditingId(null)} className="text-xs h-7">إلغاء</Button>
+                <Button size="sm" className="text-xs h-7" disabled={updateItem.isPending} onClick={() => updateItem.mutate({ id: item.id, data: { timeSlot: editForm.timeSlot, descriptionAr: editForm.descriptionAr, sortOrder: editForm.sortOrder } })} data-testid={`save-sched-${item.id}`}>
+                  <Save className="w-3 h-3 ml-1" /> حفظ
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-xs bg-stone-50 rounded-xl px-3 py-2 border border-stone-100">
+              <Clock className="w-3 h-3 text-[#a67c2e] shrink-0" />
+              <span className="text-slate-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
+              <span className="flex-1 text-slate-700">{item.descriptionAr}</span>
+              <button onClick={() => { setEditingId(item.id); setEditForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder }); }} className="shrink-0 p-1 text-blue-400 hover:text-blue-600 rounded" data-testid={`edit-sched-btn-${item.id}`}>
+                <Pencil className="w-3 h-3" />
+              </button>
+              <button onClick={() => deleteItem.mutate(item.id)} className="shrink-0 p-1 text-red-400 hover:text-red-600 rounded" data-testid={`del-sched-btn-${item.id}`}>
+                <Trash2 className="w-3 h-3" />
+              </button>
+            </div>
+          )}
+        </div>
+      ))}
+
+      {showAdd && (
+        <div className="border border-stone-200 rounded-xl p-2.5 bg-white space-y-2">
+          <div className="grid grid-cols-3 gap-2">
+            <Input placeholder="08:00 AM" value={addForm.timeSlot} onChange={(e) => setAddForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid="add-sched-time" />
+            <Input placeholder="الوصف بالعربي" value={addForm.descriptionAr} onChange={(e) => setAddForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid="add-sched-desc" />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setShowAdd(false)} className="text-xs h-7">إلغاء</Button>
+            <Button size="sm" className="text-xs h-7" disabled={!addForm.timeSlot || !addForm.descriptionAr || createItem.isPending} onClick={() => createItem.mutate({ dayId: day.id, timeSlot: addForm.timeSlot, descriptionAr: addForm.descriptionAr, sortOrder: (sorted.length || 0) + 1 })} data-testid="save-new-sched">
+              <Save className="w-3 h-3 ml-1" /> إضافة
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {sorted.length === 0 && !showAdd && (
+        <p className="text-xs text-slate-400 text-center py-2">لا يوجد جدول لهذا اليوم — اضغط "إضافة" لإنشاء جدول</p>
+      )}
+    </div>
+  );
+}
+
+function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle, isToday }: {
   day: Day;
   hotel?: HotelType;
   activities: Activity[];
   scheduleItems: ScheduleItem[];
   isExpanded: boolean;
   onToggle: () => void;
+  isToday: boolean;
 }) {
   const color = getDayRegionColor(day.dayNumber);
   const variantLabel = day.variant ? (day.variant === "A" ? " — خيار أ (مع القارب)" : " — خيار ب (بدون قارب)") : "";
+  const [editMode, setEditMode] = useState(false);
 
   return (
     <div
-      className={`rounded-2xl border bg-white shadow-sm transition-all ${isExpanded ? "border-[#e2c36b]/40 shadow-md" : "border-stone-200"}`}
+      className={`rounded-2xl border bg-white shadow-sm transition-all ${isToday ? "border-[#e2c36b] shadow-lg ring-2 ring-[#e2c36b]/20" : isExpanded ? "border-[#e2c36b]/40 shadow-md" : "border-stone-200"}`}
       data-testid={`itinerary-day-${day.dayNumber}${day.variant ? `-${day.variant}` : ""}`}
     >
       <button onClick={onToggle} className="w-full p-4 text-right" data-testid={`itinerary-toggle-${day.dayNumber}`}>
         <div className="flex items-start gap-3">
-          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-bold text-base ${color.bg} ${color.text}`}>
-            {getDayLabel(day.dayNumber)}
+          <div className="relative">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-bold text-base ${isToday ? "bg-[#e2c36b] text-[#13202b]" : `${color.bg} ${color.text}`}`}>
+              {getDayLabel(day.dayNumber)}
+            </div>
+            {isToday && (
+              <span className="absolute -top-1.5 -right-1.5 text-[8px] bg-[#13202b] text-[#e2c36b] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap" data-testid="today-badge">اليوم</span>
+            )}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-slate-900 leading-tight">{day.titleAr}{variantLabel}</h3>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${color.badge}`}>
+                {day.dayNumber > 0 ? `يوم ${day.dayNumber}` : day.dayNumber === 0 ? "يوم السفر" : `تحضير ${Math.abs(day.dayNumber)}`}
+              </span>
+              {isToday && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e2c36b]/20 text-[#a67c2e]">اليوم الحالي</span>}
+            </div>
+            <h3 className="text-base font-bold text-slate-900 leading-tight mt-1">{day.titleAr}{variantLabel}</h3>
             <div className="flex items-center gap-3 mt-1.5 flex-wrap">
               <span className="text-xs text-slate-500 flex items-center gap-1"><CalendarDays className="w-3 h-3" />{day.dateStr}</span>
               <span className="text-xs text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{day.cityAr}</span>
@@ -76,22 +217,39 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
 
       {isExpanded && (
         <div className="border-t border-stone-100 px-4 pb-5">
-          {scheduleItems.length > 0 && (
-            <div className="mt-4 mb-5">
-              <p className="text-[11px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-3 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> الجدول الزمني
-              </p>
-              <div className="space-y-2 relative mr-4">
-                <div className="absolute right-0 top-2 bottom-2 w-0.5 bg-stone-100 rounded-full" />
-                {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
-                  <div key={item.id} className="flex items-start gap-3 relative" data-testid={`schedule-${item.id}`}>
-                    <div className="absolute right-[-3px] top-1.5 w-2 h-2 rounded-full bg-[#e2c36b] border-2 border-white z-10" />
-                    <span className="shrink-0 w-24 text-xs font-medium text-slate-500 text-left pr-4" dir="ltr">{item.timeSlot}</span>
-                    <span className="text-sm text-slate-700">{item.descriptionAr}</span>
+          <div className="flex items-center justify-end mt-3 mb-2">
+            <button
+              onClick={(e) => { e.stopPropagation(); setEditMode(!editMode); }}
+              className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition ${editMode ? "bg-[#13202b] text-[#e2c36b]" : "bg-stone-100 text-slate-500 hover:bg-stone-200"}`}
+              data-testid={`edit-mode-toggle-${day.dayNumber}`}
+            >
+              {editMode ? <X className="w-3 h-3" /> : <Pencil className="w-3 h-3" />}
+              {editMode ? "إغلاق التعديل" : "تعديل الجدول"}
+            </button>
+          </div>
+
+          {editMode ? (
+            <InlineScheduleEditor day={day} />
+          ) : (
+            <>
+              {scheduleItems.length > 0 && (
+                <div className="mt-2 mb-5">
+                  <p className="text-[11px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-3 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" /> الجدول الزمني
+                  </p>
+                  <div className="space-y-2 relative mr-4">
+                    <div className="absolute right-0 top-2 bottom-2 w-0.5 bg-stone-100 rounded-full" />
+                    {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
+                      <div key={item.id} className="flex items-start gap-3 relative" data-testid={`schedule-${item.id}`}>
+                        <div className="absolute right-[-3px] top-1.5 w-2 h-2 rounded-full bg-[#e2c36b] border-2 border-white z-10" />
+                        <span className="shrink-0 w-24 text-xs font-medium text-slate-500 text-left pr-4" dir="ltr">{item.timeSlot}</span>
+                        <span className="text-sm text-slate-700">{item.descriptionAr}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              )}
+            </>
           )}
 
           {activities.length > 0 && (
@@ -155,6 +313,9 @@ export default function Itinerary() {
   const { data: allScheduleItems } = useQuery<ScheduleItem[]>({ queryKey: ["/api/schedule-items"] });
   const [expandedDay, setExpandedDay] = useState<number | null>(null);
   const [regionFilter, setRegionFilter] = useState("all");
+  const [, navigate] = useLocation();
+
+  const todayDayNumber = getTodayDayNumber();
 
   const hotelMap = new Map<number, HotelType>();
   hotels?.forEach(h => hotelMap.set(h.id, h));
@@ -178,6 +339,13 @@ export default function Itinerary() {
     ? sortedDays
     : sortedDays?.filter(d => getRegionKey(d) === regionFilter);
 
+  useEffect(() => {
+    if (todayDayNumber && days && !expandedDay) {
+      const todayDay = days.find(d => d.dayNumber === todayDayNumber);
+      if (todayDay) setExpandedDay(todayDay.id);
+    }
+  }, [todayDayNumber, days]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#f7f4ee]">
@@ -193,6 +361,7 @@ export default function Itinerary() {
           <CalendarDays className="w-5 h-5 text-[#e2c36b]" />
           <h1 className="text-white font-bold text-sm" data-testid="text-itinerary-page-title">البرنامج التفصيلي</h1>
           <span className="text-xs text-white/40 mr-auto">{filteredDays?.length} يوم</span>
+          {todayDayNumber && <span className="text-[10px] bg-[#e2c36b]/20 text-[#e2c36b] px-2 py-0.5 rounded-full font-bold" data-testid="today-indicator">اليوم: يوم {todayDayNumber}</span>}
         </div>
       </div>
 
@@ -224,6 +393,7 @@ export default function Itinerary() {
               scheduleItems={schedByDay.get(day.id) || []}
               isExpanded={expandedDay === day.id}
               onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
+              isToday={day.dayNumber === todayDayNumber}
             />
           ))}
         </div>
