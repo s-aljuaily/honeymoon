@@ -215,7 +215,14 @@ export default function Bookings() {
                           {item.bookingUrl && (
                             <a href={item.bookingUrl} target="_blank" rel="noreferrer">
                               <Button size="icon" variant="ghost" className="h-7 w-7 text-[#14b8a6] hover:text-[#14b8a6] hover:bg-[#14b8a6]/10" data-testid={`booking-url-${item.type}-${item.id}`}>
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <Ticket className="w-3.5 h-3.5" />
+                              </Button>
+                            </a>
+                          )}
+                          {item.officialWebsite && (
+                            <a href={item.officialWebsite} target="_blank" rel="noreferrer">
+                              <Button size="icon" variant="ghost" className="h-7 w-7 text-white/50 hover:text-white hover:bg-white/[0.08]" data-testid={`booking-website-${item.type}-${item.id}`}>
+                                <Globe className="w-3.5 h-3.5" />
                               </Button>
                             </a>
                           )}
@@ -226,12 +233,8 @@ export default function Bookings() {
                               </Button>
                             </a>
                           )}
-                          {item.officialWebsite && (
-                            <a href={item.officialWebsite} target="_blank" rel="noreferrer">
-                              <Button size="icon" variant="ghost" className="h-7 w-7 text-white/50 hover:text-white hover:bg-white/[0.08]">
-                                <Globe className="w-3.5 h-3.5" />
-                              </Button>
-                            </a>
+                          {!item.bookingUrl && !item.officialWebsite && !mapsLink && (
+                            <span className="text-white/30 text-xs" data-testid={`no-link-${item.type}-${item.id}`}>لا يوجد رابط</span>
                           )}
                         </div>
                       </TableCell>

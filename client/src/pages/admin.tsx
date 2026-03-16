@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
-  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket
+  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -270,6 +270,52 @@ interface EditFormData {
   bookingRequired: boolean;
 }
 
+function PlaceSearchCombobox({ onSelect }: { onSelect: (place: Place) => void }) {
+  const { data: allPlaces } = useQuery<Place[]>({ queryKey: ["/api/places"] });
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+
+  const matches = q.length >= 2
+    ? (allPlaces || []).filter(p =>
+        p.name.toLowerCase().includes(q.toLowerCase()) || p.nameAr.includes(q)
+      ).slice(0, 8)
+    : [];
+
+  return (
+    <div className="relative">
+      <label className="text-sm text-gray-600 mb-1 block">بحث في الأماكن (اختياري)</label>
+      <div className="relative">
+        <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Input
+          value={q}
+          onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          placeholder="ابحث عن مكان لملء البيانات تلقائياً..."
+          className="pr-10"
+          dir="auto"
+          data-testid="input-place-search"
+        />
+      </div>
+      {open && matches.length > 0 && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+          {matches.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              className="w-full text-right px-3 py-2 hover:bg-gray-50 border-b border-gray-100 last:border-b-0"
+              onClick={() => { onSelect(p); setQ(p.name); setOpen(false); }}
+              data-testid={`place-option-${p.id}`}
+            >
+              <p className="text-sm font-medium text-gray-900">{p.nameAr}</p>
+              <p className="text-xs text-gray-400">{p.name} — {p.city} — {p.category}</p>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ActivitiesTab() {
   const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
   const { data: allActivities, isLoading } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
@@ -407,15 +453,28 @@ function ActivitiesTab() {
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
             {isNew && (
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
-                <Select value={newDayId} onValueChange={setNewDayId}>
-                  <SelectTrigger><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
-                  <SelectContent>
-                    {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.cityAr}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
+              <>
+                <div>
+                  <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+                  <Select value={newDayId} onValueChange={setNewDayId}>
+                    <SelectTrigger data-testid="select-activity-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                    <SelectContent>
+                      {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <PlaceSearchCombobox onSelect={(place) => {
+                  setFormData(p => ({
+                    ...p,
+                    name: place.name,
+                    nameAr: place.nameAr,
+                    mapUrl: place.googleMapsUrl || "",
+                    officialWebsite: place.officialWebsite || "",
+                    bookingUrl: place.bookingUrl || "",
+                    bookingRequired: place.bookingRequired || false,
+                  }));
+                }} />
+              </>
             )}
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
@@ -436,6 +495,10 @@ function ActivitiesTab() {
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
               <Input value={formData.mapUrl} onChange={(e) => setFormData(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الموقع الرسمي</label>
+              <Input value={formData.officialWebsite} onChange={(e) => setFormData(p => ({ ...p, officialWebsite: e.target.value }))} dir="ltr" />
             </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
@@ -615,15 +678,32 @@ function RestaurantsTab() {
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
             {isNew && (
-              <div>
-                <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
-                <Select value={newDayId} onValueChange={setNewDayId}>
-                  <SelectTrigger><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
-                  <SelectContent>
-                    {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.cityAr}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
+              <>
+                <div>
+                  <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+                  <Select value={newDayId} onValueChange={setNewDayId}>
+                    <SelectTrigger data-testid="select-restaurant-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                    <SelectContent>
+                      {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <PlaceSearchCombobox onSelect={(place) => {
+                  setFormData(p => ({
+                    ...p,
+                    name: place.name,
+                    nameAr: place.nameAr,
+                    mapUrl: place.googleMapsUrl || "",
+                    officialWebsite: place.officialWebsite || "",
+                    bookingUrl: place.bookingUrl || "",
+                    bookingRequired: place.bookingRequired || false,
+                  }));
+                  if (place.category) {
+                    setRestType(place.category);
+                    setRestTypeAr(place.category);
+                  }
+                }} />
+              </>
             )}
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
@@ -650,6 +730,10 @@ function RestaurantsTab() {
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط Google Maps</label>
               <Input value={formData.mapUrl} onChange={(e) => setFormData(p => ({ ...p, mapUrl: e.target.value }))} dir="ltr" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الموقع الرسمي</label>
+              <Input value={formData.officialWebsite} onChange={(e) => setFormData(p => ({ ...p, officialWebsite: e.target.value }))} dir="ltr" />
             </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">رابط الحجز</label>
@@ -696,6 +780,7 @@ function PlacesTab() {
   const { data: places, isLoading } = useQuery<Place[]>({ queryKey: ["/api/places"] });
   const { toast } = useToast();
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [editPlace, setEditPlace] = useState<Place | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [placeForm, setPlaceForm] = useState({
@@ -757,11 +842,14 @@ function PlacesTab() {
     });
   };
 
-  const filteredPlaces = places?.filter(p =>
-    !search || p.nameAr.includes(search) || p.name.toLowerCase().includes(search.toLowerCase()) ||
-    (p.city && p.city.toLowerCase().includes(search.toLowerCase())) ||
-    (p.category && p.category.toLowerCase().includes(search.toLowerCase()))
-  ) || [];
+  const categories = [...new Set((places || []).map(p => p.category).filter(Boolean))].sort();
+
+  const filteredPlaces = places?.filter(p => {
+    const matchesSearch = !search || p.nameAr.includes(search) || p.name.toLowerCase().includes(search.toLowerCase()) ||
+      (p.city && p.city.toLowerCase().includes(search.toLowerCase()));
+    const matchesCategory = categoryFilter === "all" || p.category === categoryFilter;
+    return matchesSearch && matchesCategory;
+  }) || [];
 
   if (isLoading) return <div className="text-center py-8 text-gray-500">جاري التحميل...</div>;
 
@@ -773,11 +861,22 @@ function PlacesTab() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="بحث بالاسم أو المدينة أو الفئة..."
+            placeholder="بحث بالاسم أو المدينة..."
             className="pr-10"
             data-testid="input-search-places"
           />
         </div>
+        <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+          <SelectTrigger className="w-40" data-testid="select-category-filter">
+            <SelectValue placeholder="الفئة" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">جميع الفئات</SelectItem>
+            {categories.map(cat => (
+              <SelectItem key={cat} value={cat!}>{cat}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button onClick={openNew} data-testid="button-add-place">
           <Plus className="w-4 h-4 ml-1" />
           إضافة مكان
@@ -798,6 +897,7 @@ function PlacesTab() {
                 <TableHead className="text-right w-24">المدينة</TableHead>
                 <TableHead className="text-right w-24">الفئة</TableHead>
                 <TableHead className="text-right w-20">حجز</TableHead>
+                <TableHead className="text-right w-24">روابط</TableHead>
                 <TableHead className="text-right w-24">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
@@ -821,16 +921,34 @@ function PlacesTab() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => openEdit(place)} data-testid={`edit-place-${place.id}`}>
-                        <Pencil className="w-3.5 h-3.5" />
-                      </Button>
-                      {place.googleMapsUrl && (
-                        <a href={place.googleMapsUrl} target="_blank" rel="noreferrer">
-                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-teal-600">
-                            <ExternalLink className="w-3.5 h-3.5" />
+                      {place.officialWebsite && (
+                        <a href={place.officialWebsite} target="_blank" rel="noreferrer" aria-label="الموقع الرسمي">
+                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-blue-600 hover:text-blue-800" data-testid={`place-website-${place.id}`}>
+                            <Globe className="w-3.5 h-3.5" />
                           </Button>
                         </a>
                       )}
+                      {place.bookingUrl && (
+                        <a href={place.bookingUrl} target="_blank" rel="noreferrer" aria-label="رابط الحجز">
+                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-amber-600 hover:text-amber-800" data-testid={`place-booking-${place.id}`}>
+                            <Ticket className="w-3.5 h-3.5" />
+                          </Button>
+                        </a>
+                      )}
+                      {place.googleMapsUrl && (
+                        <a href={place.googleMapsUrl} target="_blank" rel="noreferrer" aria-label="خريطة">
+                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-teal-600 hover:text-teal-800" data-testid={`place-map-${place.id}`}>
+                            <Navigation className="w-3.5 h-3.5" />
+                          </Button>
+                        </a>
+                      )}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => openEdit(place)} data-testid={`edit-place-${place.id}`}>
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Button>
                       <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-red-500 hover:text-red-700" onClick={() => deletePlace.mutate(place.id)} data-testid={`delete-place-${place.id}`}>
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
@@ -1128,6 +1246,22 @@ function HotelsTab() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                {hotel.officialWebsite && (
+                  <a href={hotel.officialWebsite} target="_blank" rel="noreferrer" aria-label="الموقع الرسمي">
+                    <Button size="sm" variant="ghost" className="text-blue-600 hover:text-blue-800" data-testid={`hotel-website-${hotel.id}`}>
+                      <Globe className="w-3.5 h-3.5 ml-1" />
+                      الموقع
+                    </Button>
+                  </a>
+                )}
+                {hotel.bookingUrl && (
+                  <a href={hotel.bookingUrl} target="_blank" rel="noreferrer" aria-label="رابط الحجز">
+                    <Button size="sm" variant="ghost" className="text-amber-600 hover:text-amber-800" data-testid={`hotel-booking-${hotel.id}`}>
+                      <Ticket className="w-3.5 h-3.5 ml-1" />
+                      حجز
+                    </Button>
+                  </a>
+                )}
                 <Button size="sm" variant="outline" onClick={() => openEdit(hotel)} data-testid={`edit-hotel-${hotel.id}`}>
                   <Pencil className="w-3.5 h-3.5 ml-1" />
                   تعديل
@@ -1234,13 +1368,29 @@ function BookingsAdminTab() {
                       </Select>
                     </TableCell>
                     <TableCell>
-                      {item.bookingUrl && (
-                        <a href={item.bookingUrl} target="_blank" rel="noreferrer">
-                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-teal-600">
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </Button>
-                        </a>
-                      )}
+                      <div className="flex items-center gap-1">
+                        {item.bookingUrl && (
+                          <a href={item.bookingUrl} target="_blank" rel="noreferrer" aria-label="رابط الحجز">
+                            <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-teal-600" data-testid={`admin-booking-link-${type}-${item.id}`}>
+                              <Ticket className="w-3.5 h-3.5" />
+                            </Button>
+                          </a>
+                        )}
+                        {item.officialWebsite && (
+                          <a href={item.officialWebsite} target="_blank" rel="noreferrer" aria-label="الموقع الرسمي">
+                            <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-blue-600">
+                              <Globe className="w-3.5 h-3.5" />
+                            </Button>
+                          </a>
+                        )}
+                        {item.mapUrl && (
+                          <a href={item.mapUrl} target="_blank" rel="noreferrer" aria-label="خريطة">
+                            <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-gray-500">
+                              <Navigation className="w-3.5 h-3.5" />
+                            </Button>
+                          </a>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 );
@@ -1277,7 +1427,7 @@ export default function Admin() {
         <AdminBreadcrumb />
 
         <Tabs defaultValue="activities" dir="rtl">
-          <TabsList className="grid w-full grid-cols-5 mb-6" data-testid="admin-tabs">
+          <TabsList className="grid w-full grid-cols-6 mb-6" data-testid="admin-tabs">
             <TabsTrigger value="days" className="flex items-center gap-1.5" data-testid="tab-days">
               <Calendar className="w-4 h-4" />
               الأيام
@@ -1289,6 +1439,10 @@ export default function Admin() {
             <TabsTrigger value="restaurants" className="flex items-center gap-1.5" data-testid="tab-restaurants">
               <Utensils className="w-4 h-4" />
               المطاعم
+            </TabsTrigger>
+            <TabsTrigger value="places" className="flex items-center gap-1.5" data-testid="tab-places">
+              <MapPin className="w-4 h-4" />
+              الأماكن
             </TabsTrigger>
             <TabsTrigger value="hotels" className="flex items-center gap-1.5" data-testid="tab-hotels">
               <Hotel className="w-4 h-4" />
@@ -1308,6 +1462,9 @@ export default function Admin() {
           </TabsContent>
           <TabsContent value="restaurants">
             <RestaurantsTab />
+          </TabsContent>
+          <TabsContent value="places">
+            <PlacesTab />
           </TabsContent>
           <TabsContent value="hotels">
             <HotelsTab />
