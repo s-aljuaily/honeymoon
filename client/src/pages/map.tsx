@@ -4,37 +4,28 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
-  MapPin, ExternalLink, Navigation, BedDouble, Ticket, Globe,
-  ChevronDown, Filter
+  MapPin, ExternalLink, Navigation, BedDouble, Ticket, Globe, Utensils
 } from "lucide-react";
-import type { Day, Hotel, Activity } from "@shared/schema";
+import type { Day, Hotel, Activity, Restaurant } from "@shared/schema";
 
-function createColorIcon(color: string) {
+function createTypeIcon(color: string, symbol: string) {
   return L.divIcon({
     className: "custom-marker",
     html: `<div style="
-      width: 28px; height: 28px; border-radius: 50%; background: ${color};
+      width: 30px; height: 30px; border-radius: 50%; background: ${color};
       border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
       display: flex; align-items: center; justify-content: center;
-    "></div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    popupAnchor: [0, -16],
+      font-size: 13px; color: white;
+    ">${symbol}</div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -18],
   });
 }
 
-const hotelIcon = createColorIcon("#f59e0b");
-const capeTownIcon = createColorIcon("#0ea5e9");
-const safariIcon = createColorIcon("#d97706");
-const gardenRouteIcon = createColorIcon("#10b981");
-const returnIcon = createColorIcon("#8b5cf6");
-
-function getActivityIcon(dayNumber: number) {
-  if (dayNumber <= 4) return capeTownIcon;
-  if (dayNumber === 5) return safariIcon;
-  if (dayNumber <= 9) return gardenRouteIcon;
-  return returnIcon;
-}
+const hotelIcon = createTypeIcon("#f59e0b", "🏨");
+const activityIcon = createTypeIcon("#0ea5e9", "📍");
+const restaurantIcon = createTypeIcon("#e11d48", "🍽");
 
 function getDayColor(dayNumber: number) {
   if (dayNumber <= 0) return "bg-rose-100 text-rose-700";
@@ -50,7 +41,7 @@ interface MarkerData {
   lng: number;
   name: string;
   nameAr: string;
-  type: "hotel" | "activity";
+  type: "hotel" | "activity" | "restaurant";
   dayNumber?: number;
   dateStr?: string;
   category?: string | null;
@@ -60,54 +51,67 @@ interface MarkerData {
   icon: L.DivIcon;
 }
 
-const defaultHotelCoords: Record<string, [number, number]> = {
-  "Lion's Eye": [-33.9530, 18.3851],
-  "Botlierskop": [-34.0206, 22.1122],
-  "Views Boutique Hotel & Spa": [-33.9980, 22.5785],
-  "The Rockefeller Hotel by NEWMARK": [-33.9140, 18.4180],
+const coordsDb: Record<string, [number, number]> = {
+  "camps bay beach": [-33.9510, 18.3770],
+  "camps bay": [-33.9510, 18.3770],
+  "table mountain": [-33.9575, 18.4030],
+  "kirstenbosch": [-33.9880, 18.4320],
+  "waterfront": [-33.9036, 18.4215],
+  "v&a waterfront": [-33.9036, 18.4215],
+  "sea point": [-33.9160, 18.3810],
+  "sport helicopters": [-33.9045, 18.4195],
+  "gold restaurant": [-33.9205, 18.4095],
+  "boulders": [-34.1975, 18.4510],
+  "cape point": [-34.3568, 18.4974],
+  "cape of good hope": [-34.3568, 18.4974],
+  "chapman": [-34.0840, 18.3580],
+  "atlantis dunes": [-33.6685, 18.4580],
+  "cool runnings": [-33.8815, 18.4975],
+  "botlierskop": [-34.0206, 22.1122],
+  "mossel bay": [-34.1831, 22.1461],
+  "dolphin point": [-33.9930, 22.5810],
+  "salinas": [-33.9960, 22.5840],
+  "wild oats": [-33.8690, 22.8030],
+  "knysna lagoon": [-34.0410, 23.0465],
+  "knysna heads": [-34.0770, 23.0625],
+  "knysna waterfront": [-34.0375, 23.0435],
+  "knysna": [-34.0375, 23.0435],
+  "monkeyland": [-33.9195, 23.4600],
+  "birds of eden": [-33.9210, 23.4650],
+  "bloukrans": [-33.9700, 23.6435],
+  "tsitsikamma": [-33.9640, 23.6350],
+  "wilderness beach": [-33.9990, 22.5750],
+  "wilderness": [-33.9990, 22.5750],
+  "kaaimans": [-33.9910, 22.5720],
+  "views boutique": [-33.9980, 22.5785],
+  "the girls": [-33.9970, 22.5800],
+  "hermanus": [-34.4200, 19.2350],
+  "southern right": [-34.4190, 19.2370],
+  "bientang": [-34.4170, 19.2340],
+  "cliff path": [-34.4160, 19.2420],
+  "cliff walk": [-34.4160, 19.2420],
+  "canal walk": [-33.8930, 18.5110],
+  "mojo market": [-33.9175, 18.3835],
+  "greenmarket": [-33.9210, 18.4230],
+  "old biscuit mill": [-33.9290, 18.4510],
+  "paranga": [-33.9498, 18.3775],
+  "codfather": [-33.9505, 18.3785],
+  "mantra": [-33.9512, 18.3790],
+  "lion's eye": [-33.9530, 18.3851],
+  "living hotel": [-33.9530, 18.3851],
+  "rockefeller": [-33.9140, 18.4180],
+  "newmark": [-33.9140, 18.4180],
+  "plettenberg": [-34.0580, 23.3720],
+  "sedgefield": [-33.8690, 22.8030],
 };
 
-const defaultActivityCoords: Record<string, [number, number]> = {
-  "Camps Bay Beach": [-33.9510, 18.3770],
-  "Table Mountain Aerial Cableway": [-33.9575, 18.4030],
-  "Kirstenbosch National Botanical Garden": [-33.9880, 18.4320],
-  "V&A Waterfront": [-33.9036, 18.4215],
-  "Sport Helicopters Cape Town": [-33.9045, 18.4195],
-  "Sea Point Promenade": [-33.9160, 18.3810],
-  "GOLD Restaurant": [-33.9205, 18.4095],
-  "Boulders Penguin Colony": [-34.1975, 18.4510],
-  "Cape Point & Cape of Good Hope": [-34.3568, 18.4974],
-  "Chapman's Peak Drive": [-34.0840, 18.3580],
-  "Atlantis Dunes": [-33.6685, 18.4580],
-  "Cool Runnings Toboggan Park": [-33.8815, 18.4975],
-  "Botlierskop Private Game Reserve": [-34.0206, 22.1122],
-  "Mossel Bay": [-34.1831, 22.1461],
-  "Dolphin Point Lookout": [-33.9930, 22.5810],
-  "Salinas Beach Restaurant": [-33.9960, 22.5840],
-  "Wild Oats Community Farmers Market": [-33.8690, 22.8030],
-  "Knysna Lagoon Charters": [-34.0410, 23.0465],
-  "Knysna Heads": [-34.0770, 23.0625],
-  "Knysna Waterfront": [-34.0375, 23.0435],
-  "Monkeyland Primate Sanctuary": [-33.9195, 23.4600],
-  "Birds of Eden": [-33.9210, 23.4650],
-  "Bloukrans Bungy": [-33.9700, 23.6435],
-  "Tsitsikamma Canopy Tour": [-33.9640, 23.6350],
-  "Wilderness Beach": [-33.9990, 22.5750],
-  "Kaaimans Adventures": [-33.9910, 22.5720],
-  "Views Boutique Hotel & Spa": [-33.9980, 22.5785],
-  "The Girls Restaurant": [-33.9970, 22.5800],
-  "Hermanus Whale Watchers": [-34.4210, 19.2350],
-  "Southern Right Charters": [-34.4190, 19.2370],
-  "Bientang's Cave Restaurant": [-34.4170, 19.2340],
-  "Cliff Path / Cliff Walk Hermanus": [-34.4160, 19.2420],
-  "Canal Walk Shopping Centre": [-33.8930, 18.5110],
-  "Mojo Market": [-33.9175, 18.3835],
-  "Greenmarket Square": [-33.9210, 18.4230],
-  "Old Biscuit Mill": [-33.9290, 18.4510],
-  "Paranga": [-33.9498, 18.3775],
-  "The Codfather Seafood & Sushi": [-33.9505, 18.3785],
-  "Mantra Cafe": [-33.9512, 18.3790],
-};
+function findCoords(name: string): [number, number] | null {
+  const lower = name.toLowerCase();
+  for (const [key, coords] of Object.entries(coordsDb)) {
+    if (lower.includes(key)) return coords;
+  }
+  return null;
+}
 
 function FitBounds({ markers }: { markers: MarkerData[] }) {
   const map = useMap();
@@ -124,7 +128,8 @@ export default function MapPage() {
   const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
   const { data: hotels } = useQuery<Hotel[]>({ queryKey: ["/api/hotels"] });
   const { data: activities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
-  const [filter, setFilter] = useState<"all" | "hotels" | "activities">("all");
+  const { data: restaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
+  const [filter, setFilter] = useState<"all" | "hotels" | "activities" | "restaurants">("all");
 
   const sortedDays = days?.slice().sort((a, b) => a.sortOrder - b.sortOrder).filter(d => d.dayNumber > 0);
   const dayMap = new Map<number, Day>();
@@ -132,18 +137,23 @@ export default function MapPage() {
 
   const markers = useMemo(() => {
     const result: MarkerData[] = [];
+    const seen = new Set<string>();
 
     if (filter === "all" || filter === "hotels") {
       hotels?.forEach(h => {
-        const coords = defaultHotelCoords[h.name];
+        const coords = findCoords(h.name);
         if (coords) {
-          result.push({
-            id: `hotel-${h.id}`, lat: coords[0], lng: coords[1],
-            name: h.name, nameAr: h.nameAr, type: "hotel",
-            mapUrl: h.mapUrl, bookingUrl: h.bookingUrl,
-            officialWebsite: h.officialWebsite, icon: hotelIcon,
-            category: `${h.cityAr} • ${h.nights} ليالي`,
-          });
+          const key = `${coords[0].toFixed(3)},${coords[1].toFixed(3)}-hotel`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push({
+              id: `hotel-${h.id}`, lat: coords[0], lng: coords[1],
+              name: h.name, nameAr: h.nameAr, type: "hotel",
+              mapUrl: h.mapUrl, bookingUrl: h.bookingUrl,
+              officialWebsite: h.officialWebsite, icon: hotelIcon,
+              category: `${h.cityAr} • ${h.nights} ليالي`,
+            });
+          }
         }
       });
     }
@@ -152,22 +162,50 @@ export default function MapPage() {
       activities?.forEach(a => {
         const day = dayMap.get(a.dayId);
         if (!day || day.dayNumber <= 0) return;
-        const coords = defaultActivityCoords[a.name];
+        const coords = a.latitude && a.longitude
+          ? [a.latitude, a.longitude] as [number, number]
+          : findCoords(a.name);
         if (coords) {
-          result.push({
-            id: `act-${a.id}`, lat: coords[0], lng: coords[1],
-            name: a.name, nameAr: a.nameAr, type: "activity",
-            dayNumber: day.dayNumber, dateStr: day.dateStr,
-            category: a.category, mapUrl: a.mapUrl,
-            bookingUrl: a.bookingUrl, officialWebsite: a.officialWebsite,
-            icon: getActivityIcon(day.dayNumber),
-          });
+          const key = `${coords[0].toFixed(3)},${coords[1].toFixed(3)}-${a.name.toLowerCase().slice(0, 10)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push({
+              id: `act-${a.id}`, lat: coords[0], lng: coords[1],
+              name: a.name, nameAr: a.nameAr, type: "activity",
+              dayNumber: day.dayNumber, dateStr: day.dateStr,
+              category: a.category, mapUrl: a.mapUrl,
+              bookingUrl: a.bookingUrl, officialWebsite: a.officialWebsite,
+              icon: activityIcon,
+            });
+          }
+        }
+      });
+    }
+
+    if (filter === "all" || filter === "restaurants") {
+      restaurants?.forEach(r => {
+        const day = dayMap.get(r.dayId);
+        if (!day || day.dayNumber <= 0) return;
+        const coords = findCoords(r.name);
+        if (coords) {
+          const key = `${coords[0].toFixed(3)},${coords[1].toFixed(3)}-rest`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push({
+              id: `rest-${r.id}`, lat: coords[0], lng: coords[1],
+              name: r.name, nameAr: r.nameAr, type: "restaurant",
+              dayNumber: day.dayNumber, dateStr: day.dateStr,
+              category: r.typeAr || r.type, mapUrl: r.mapUrl,
+              bookingUrl: r.bookingUrl, officialWebsite: r.officialWebsite,
+              icon: restaurantIcon,
+            });
+          }
         }
       });
     }
 
     return result;
-  }, [hotels, activities, days, filter]);
+  }, [hotels, activities, restaurants, days, filter]);
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#f7f4ee] pb-24">
@@ -180,16 +218,17 @@ export default function MapPage() {
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
-        <div className="flex gap-2 mb-2" data-testid="map-filter">
-          {[
+        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" data-testid="map-filter">
+          {([
             { key: "all" as const, label: "الكل" },
             { key: "hotels" as const, label: "الفنادق" },
             { key: "activities" as const, label: "الأنشطة" },
-          ].map(f => (
+            { key: "restaurants" as const, label: "المطاعم" },
+          ]).map(f => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all ${
+              className={`shrink-0 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all ${
                 filter === f.key
                   ? "bg-[#13202b] text-[#e2c36b] shadow-sm"
                   : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300"
@@ -201,7 +240,7 @@ export default function MapPage() {
           ))}
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm" style={{ height: 350 }} data-testid="map-container">
+        <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm" style={{ height: 380 }} data-testid="map-container">
           <MapContainer
             center={[-33.93, 20.5]}
             zoom={7}
@@ -220,9 +259,7 @@ export default function MapPage() {
                     <p className="font-bold text-sm text-slate-900 mb-0.5">{m.nameAr}</p>
                     <p className="text-[11px] text-slate-500 mb-1" dir="ltr">{m.name}</p>
                     {m.dayNumber && (
-                      <p className="text-[10px] text-slate-400 mb-1">
-                        يوم {m.dayNumber} • {m.dateStr}
-                      </p>
+                      <p className="text-[10px] text-slate-400 mb-1">يوم {m.dayNumber} • {m.dateStr}</p>
                     )}
                     {m.category && (
                       <span className="inline-block text-[10px] bg-stone-100 text-slate-600 px-1.5 py-0.5 rounded-full mb-2">{m.category}</span>
@@ -251,12 +288,10 @@ export default function MapPage() {
           </MapContainer>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap text-[10px] text-slate-500" data-testid="map-legend">
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-amber-500 border-2 border-white shadow" /> فنادق</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-sky-500 border-2 border-white shadow" /> كيب تاون</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-amber-600 border-2 border-white shadow" /> السفاري</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white shadow" /> جاردن روت</div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded-full bg-violet-500 border-2 border-white shadow" /> العودة</div>
+        <div className="flex items-center gap-4 flex-wrap text-[10px] text-slate-500" data-testid="map-legend">
+          <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow flex items-center justify-center text-[8px]">🏨</div> فنادق</div>
+          <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow flex items-center justify-center text-[8px]">📍</div> أنشطة</div>
+          <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white shadow flex items-center justify-center text-[8px]">🍽</div> مطاعم</div>
         </div>
 
         <section>
@@ -289,7 +324,8 @@ export default function MapPage() {
 
         {sortedDays?.map(day => {
           const dayActs = (activities || []).filter(a => a.dayId === day.id && a.mapUrl);
-          if (dayActs.length === 0) return null;
+          const dayRests = (restaurants || []).filter(r => r.dayId === day.id && r.mapUrl);
+          if (dayActs.length === 0 && dayRests.length === 0) return null;
           const variantLabel = day.variant ? ` (${day.variant})` : "";
           const dayColor = getDayColor(day.dayNumber);
 
@@ -298,12 +334,12 @@ export default function MapPage() {
               <div className="flex items-center gap-2 mb-2">
                 <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${dayColor}`}>يوم {day.dayNumber}{variantLabel}</span>
                 <span className="text-[11px] text-slate-500">{day.dateStr}</span>
-                <span className="text-[10px] text-slate-400">{dayActs.length} مكان</span>
+                <span className="text-[10px] text-slate-400">{dayActs.length + dayRests.length} مكان</span>
               </div>
               <div className="space-y-1.5">
                 {dayActs.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
                   <a
-                    key={act.id}
+                    key={`act-${act.id}`}
                     href={act.mapUrl!}
                     target="_blank"
                     rel="noreferrer"
@@ -317,6 +353,27 @@ export default function MapPage() {
                       <div>
                         <p className="text-sm font-medium text-slate-800">{act.nameAr}</p>
                         {act.category && <p className="text-[10px] text-slate-400">{act.category}</p>}
+                      </div>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                  </a>
+                ))}
+                {dayRests.sort((a, b) => a.sortOrder - b.sortOrder).map(rest => (
+                  <a
+                    key={`rest-${rest.id}`}
+                    href={rest.mapUrl!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-rose-200 hover:bg-rose-50/30 transition"
+                    data-testid={`map-restaurant-${rest.id}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-lg bg-rose-50 flex items-center justify-center">
+                        <Utensils className="w-3.5 h-3.5 text-rose-500" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-slate-800">{rest.nameAr}</p>
+                        {rest.typeAr && <p className="text-[10px] text-slate-400">{rest.typeAr}</p>}
                       </div>
                     </div>
                     <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
