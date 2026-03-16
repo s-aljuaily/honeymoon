@@ -254,7 +254,7 @@ export async function registerRoutes(
       const dayActivities = allActivities.filter(a => a.dayId === day.id);
       const dayRestaurants = allRestaurants.filter(r => r.dayId === day.id);
       const coffeeActivities = dayActivities.filter(a => a.category && /كوفي|coffee/i.test(a.category));
-      const coffeeRestaurants = dayRestaurants.filter(r => r.category && /كوفي|coffee/i.test(r.category));
+      const coffeeRestaurants = dayRestaurants.filter(r => (r.type && /كوفي|coffee/i.test(r.type)) || (r.typeAr && /كوفي|coffee/i.test(r.typeAr)));
       return {
         dayId: day.id,
         dayNumber: day.dayNumber,
