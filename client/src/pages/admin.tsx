@@ -5,7 +5,8 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
-  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation
+  ChevronLeft, Search, Plus, Trash2, ExternalLink, Check, Home, Ticket, Globe, Navigation,
+  ChevronDown, AlertTriangle, CheckCircle2, Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,11 +17,27 @@ import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter
 } from "@/components/ui/dialog";
 import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle
+} from "@/components/ui/alert-dialog";
+import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Day, Hotel as HotelType, Activity, Restaurant, Place } from "@shared/schema";
+import type { Day, Hotel as HotelType, Activity, Restaurant, Place, ScheduleItem } from "@shared/schema";
+
+interface DayStats {
+  dayId: number;
+  dayNumber: number;
+  dateStr: string;
+  cityAr: string;
+  activityCount: number;
+  restaurantCount: number;
+  scheduleItemCount: number;
+  completedActivities: number;
+  completedRestaurants: number;
+}
 
 const bookingStatusLabels: Record<string, string> = {
   none: "لا يحتاج",
@@ -49,12 +66,217 @@ function AdminBreadcrumb() {
   );
 }
 
+function DaysDashboard({ stats }: { stats: DayStats[] }) {
+  const tripStats = stats.filter(s => s.dayNumber > 0);
+  const underfilled = tripStats.filter(s => s.activityCount < 3);
+
+  return (
+    <div className="mb-6" data-testid="days-dashboard">
+      <div className="flex items-center gap-2 mb-3">
+        <Calendar className="w-4 h-4 text-[#a67c2e]" />
+        <h3 className="text-sm font-bold text-gray-800">نظرة عامة على الأيام</h3>
+        {underfilled.length > 0 && (
+          <Badge className="bg-red-100 text-red-700 text-[10px]">
+            <AlertTriangle className="w-3 h-3 ml-1" />
+            {underfilled.length} أيام تحتاج تعبئة
+          </Badge>
+        )}
+      </div>
+      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+        {tripStats.map(s => {
+          const isLow = s.activityCount < 3;
+          return (
+            <div
+              key={s.dayId}
+              className={`rounded-lg border p-2 text-center text-xs ${isLow ? "border-red-300 bg-red-50" : "border-gray-200 bg-white"}`}
+              data-testid={`dashboard-day-${s.dayNumber}`}
+            >
+              <p className={`font-bold text-sm ${isLow ? "text-red-600" : "text-gray-800"}`}>{s.dayNumber}</p>
+              <p className="text-[10px] text-gray-400 truncate">{s.cityAr}</p>
+              <div className="flex items-center justify-center gap-1 mt-1">
+                <span className={`${isLow ? "text-red-600 font-bold" : "text-gray-600"}`}>{s.activityCount}</span>
+                <Compass className="w-3 h-3 text-gray-400" />
+              </div>
+              <div className="flex items-center justify-center gap-1">
+                <span className="text-gray-600">{s.restaurantCount}</span>
+                <Utensils className="w-3 h-3 text-gray-400" />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function DaySchedulePanel({ day }: { day: Day }) {
+  const { data: scheduleItems } = useQuery<ScheduleItem[]>({ queryKey: ["/api/days", day.id, "schedule-items"] , queryFn: async () => { const res = await fetch(`/api/days/${day.id}/schedule-items`); return res.json(); }});
+  const { data: dayActivities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
+  const { data: dayRestaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
+  const { toast } = useToast();
+  const [showAddSchedule, setShowAddSchedule] = useState(false);
+  const [schedForm, setSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+
+  const acts = dayActivities?.filter(a => a.dayId === day.id) || [];
+  const rests = dayRestaurants?.filter(r => r.dayId === day.id) || [];
+
+  const createScheduleItem = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/schedule-items", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+      setShowAddSchedule(false);
+      setSchedForm({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+      toast({ title: "تمت الإضافة" });
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const deleteScheduleItem = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/schedule-items/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+      toast({ title: "تم الحذف" });
+    },
+  });
+
+  const toggleActivityComplete = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      await apiRequest("PATCH", `/api/activities/${id}`, { completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+    },
+  });
+
+  const toggleRestaurantComplete = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      await apiRequest("PATCH", `/api/restaurants/${id}`, { completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+    },
+  });
+
+  return (
+    <div className="border-t border-gray-100 mt-3 pt-3 space-y-4">
+      <div className="flex items-center gap-3 text-xs">
+        <Badge className="bg-sky-50 text-sky-700">{acts.length} فعالية</Badge>
+        <Badge className="bg-amber-50 text-amber-700">{rests.length} مطعم</Badge>
+        <Badge className="bg-gray-50 text-gray-600">{scheduleItems?.length || 0} جدول</Badge>
+      </div>
+
+      {acts.length > 0 && (
+        <div>
+          <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الفعاليات</p>
+          <div className="space-y-1">
+            {acts.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
+              <div key={act.id} className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
+                <button
+                  onClick={() => toggleActivityComplete.mutate({ id: act.id, completed: !act.completed })}
+                  className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${act.completed ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-green-400"}`}
+                  data-testid={`toggle-activity-${act.id}`}
+                >
+                  {act.completed && <Check className="w-3 h-3" />}
+                </button>
+                <span className={`flex-1 ${act.completed ? "line-through text-gray-400" : "text-gray-700"}`}>{act.nameAr}</span>
+                {act.time && <span className="text-gray-400">{act.time}</span>}
+                {act.priority === "high" && <Badge className="bg-red-100 text-red-600 text-[10px]">عالية</Badge>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {rests.length > 0 && (
+        <div>
+          <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">المطاعم</p>
+          <div className="space-y-1">
+            {rests.sort((a, b) => a.sortOrder - b.sortOrder).map(rest => (
+              <div key={rest.id} className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
+                <button
+                  onClick={() => toggleRestaurantComplete.mutate({ id: rest.id, completed: !rest.completed })}
+                  className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${rest.completed ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-green-400"}`}
+                  data-testid={`toggle-restaurant-${rest.id}`}
+                >
+                  {rest.completed && <Check className="w-3 h-3" />}
+                </button>
+                <span className={`flex-1 ${rest.completed ? "line-through text-gray-400" : "text-gray-700"}`}>{rest.nameAr}</span>
+                {rest.typeAr && <span className="text-gray-400">{rest.typeAr}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {scheduleItems && scheduleItems.length > 0 && (
+        <div>
+          <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الجدول الزمني</p>
+          <div className="space-y-1">
+            {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
+              <div key={item.id} className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
+                <Clock className="w-3 h-3 text-gray-400 shrink-0" />
+                <span className="text-gray-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
+                <span className="flex-1 text-gray-700">{item.descriptionAr}</span>
+                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-red-400 hover:text-red-600" onClick={() => deleteScheduleItem.mutate(item.id)} data-testid={`delete-schedule-${item.id}`}>
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex justify-end">
+        <Button size="sm" variant="outline" onClick={() => setShowAddSchedule(true)} className="text-xs" data-testid={`add-schedule-day-${day.id}`}>
+          <Plus className="w-3 h-3 ml-1" />
+          إضافة جدول
+        </Button>
+      </div>
+
+      {showAddSchedule && (
+        <div className="border border-gray-200 rounded-lg p-3 space-y-2 bg-white">
+          <div className="grid grid-cols-3 gap-2">
+            <Input placeholder="08:00 AM" value={schedForm.timeSlot} onChange={(e) => setSchedForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid="input-schedule-timeSlot" />
+            <Input placeholder="الوصف" value={schedForm.descriptionAr} onChange={(e) => setSchedForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid="input-schedule-descriptionAr" />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setShowAddSchedule(false)} className="text-xs">إلغاء</Button>
+            <Button
+              size="sm"
+              className="text-xs"
+              disabled={!schedForm.timeSlot || !schedForm.descriptionAr || createScheduleItem.isPending}
+              onClick={() => createScheduleItem.mutate({ dayId: day.id, timeSlot: schedForm.timeSlot, descriptionAr: schedForm.descriptionAr, sortOrder: (scheduleItems?.length || 0) + 1 })}
+              data-testid="button-save-schedule"
+            >
+              <Save className="w-3 h-3 ml-1" />
+              إضافة
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function DaysTab() {
   const { data: days, isLoading } = useQuery<Day[]>({ queryKey: ["/api/days"] });
   const { data: allHotels } = useQuery<HotelType[]>({ queryKey: ["/api/hotels"] });
+  const { data: dayStats } = useQuery<DayStats[]>({ queryKey: ["/api/stats/days"] });
   const { toast } = useToast();
   const [editingDay, setEditingDay] = useState<Day | null>(null);
   const [showAddDay, setShowAddDay] = useState(false);
+  const [showAddDayWarning, setShowAddDayWarning] = useState(false);
+  const [expandedDayId, setExpandedDayId] = useState<number | null>(null);
   const emptyDayForm = { dayNumber: 0, dateStr: "", city: "", cityAr: "", theme: "", themeAr: "", status: "planned", sortOrder: 0, summaryAr: "", titleAr: "", hotelId: "" };
   const [dayForm, setDayForm] = useState(emptyDayForm);
 
@@ -64,6 +286,7 @@ function DaysTab() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
       setShowAddDay(false);
       setDayForm(emptyDayForm);
       toast({ title: "تمت الإضافة" });
@@ -77,6 +300,7 @@ function DaysTab() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
       setEditingDay(null);
       toast({ title: "تم الحفظ" });
     },
@@ -89,6 +313,7 @@ function DaysTab() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/days"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
       toast({ title: "تم الحذف" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
@@ -218,41 +443,72 @@ function DaysTab() {
 
   return (
     <div className="space-y-3" data-testid="days-tab">
+      {dayStats && <DaysDashboard stats={dayStats} />}
+
+      <AlertDialog open={showAddDayWarning} onOpenChange={setShowAddDayWarning}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-amber-500" />
+              تحذير: إضافة يوم جديد
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              إضافة يوم جديد يعني تغيير خطة الرحلة بالكامل. هل أنت متأكد من رغبتك في إضافة يوم جديد؟ هذا القرار يتطلب مراجعة الحجوزات والفنادق.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setDayForm(emptyDayForm); setShowAddDay(true); setShowAddDayWarning(false); }}>
+              نعم، أضف يوم جديد
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <div className="flex justify-end">
-        <Button onClick={() => { setDayForm(emptyDayForm); setShowAddDay(true); }} data-testid="button-add-day">
+        <Button onClick={() => setShowAddDayWarning(true)} data-testid="button-add-day">
           <Plus className="w-4 h-4 ml-1" />
           إضافة يوم
         </Button>
       </div>
-      {days?.map((day) => (
-        <Card key={day.id} className="border border-gray-200" data-testid={`admin-day-${day.dayNumber}`}>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center">
-                  <span className="text-teal-700 font-bold">{day.dayNumber}</span>
-                </div>
-                <div>
-                  <p className="font-medium text-gray-900">{day.cityAr} — {day.dateStr}</p>
-                  <p className="text-sm text-gray-500">{day.themeAr}</p>
+      {days?.map((day) => {
+        const isExpanded = expandedDayId === day.id;
+        const stat = dayStats?.find(s => s.dayId === day.id);
+        return (
+          <Card key={day.id} className={`border ${isExpanded ? "border-[#e2c36b]/40 shadow-md" : "border-gray-200"}`} data-testid={`admin-day-${day.dayNumber}`}>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between gap-3">
+                <button className="flex items-center gap-3 flex-1 text-right" onClick={() => setExpandedDayId(isExpanded ? null : day.id)} data-testid={`expand-day-${day.dayNumber}`}>
+                  <div className="w-10 h-10 rounded-lg bg-[#13202b] flex items-center justify-center">
+                    <span className="text-[#e2c36b] font-bold">{day.dayNumber}</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-medium text-gray-900">{day.cityAr} — {day.dateStr}</p>
+                    <p className="text-sm text-gray-500">{day.themeAr}</p>
+                    {stat && (
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${stat.activityCount < 3 && day.dayNumber > 0 ? "bg-red-100 text-red-600 font-bold" : "bg-gray-100 text-gray-600"}`}>{stat.activityCount} فعالية</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{stat.restaurantCount} مطعم</span>
+                      </div>
+                    )}
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                </button>
+                <div className="flex items-center gap-2">
+                  <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); openEdit(day); }} data-testid={`edit-day-${day.dayNumber}`}>
+                    <Pencil className="w-3.5 h-3.5 ml-1" />
+                    تعديل
+                  </Button>
+                  <Button size="sm" variant="destructive" onClick={(e) => { e.stopPropagation(); deleteDay.mutate(day.id); }} disabled={deleteDay.isPending} data-testid={`delete-day-${day.dayNumber}`}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Button size="sm" variant="outline" onClick={() => openEdit(day)} data-testid={`edit-day-${day.dayNumber}`}>
-                  <Pencil className="w-3.5 h-3.5 ml-1" />
-                  تعديل
-                </Button>
-                <Button size="sm" variant="destructive" onClick={() => deleteDay.mutate(day.id)} disabled={deleteDay.isPending} data-testid={`delete-day-${day.dayNumber}`}>
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
-              </div>
-            </div>
-            {day.summaryAr && (
-              <p className="mt-3 text-sm text-gray-600 bg-gray-50 rounded-lg p-3">{day.summaryAr}</p>
-            )}
-          </CardContent>
-        </Card>
-      ))}
+              {isExpanded && <DaySchedulePanel day={day} />}
+            </CardContent>
+          </Card>
+        );
+      })}
       {dayFormDialog}
     </div>
   );
@@ -341,6 +597,8 @@ function ActivitiesTab() {
   });
   const [newDayId, setNewDayId] = useState<string>("");
   const [activityCategory, setActivityCategory] = useState("");
+  const [showCrowdedWarning, setShowCrowdedWarning] = useState(false);
+  const [pendingSaveData, setPendingSaveData] = useState<Record<string, unknown> | null>(null);
 
   const createActivity = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -448,7 +706,14 @@ function ActivitiesTab() {
                     {item.bookingRequired ? <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge> : <span className="text-xs text-gray-400">لا</span>}
                   </TableCell>
                   <TableCell>
-                    {item.completed ? <Badge className="bg-green-100 text-green-700 text-[10px]"><Check className="w-3 h-3 ml-0.5" />مكتمل</Badge> : <Badge variant="outline" className="text-[10px] text-gray-400">قيد التنفيذ</Badge>}
+                    <button
+                      onClick={() => updateItem.mutate({ id: item.id, data: { completed: !item.completed } })}
+                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium transition ${item.completed ? "bg-green-100 text-green-700 hover:bg-green-200" : "bg-gray-100 text-gray-400 hover:bg-gray-200"}`}
+                      data-testid={`toggle-complete-activity-${item.id}`}
+                    >
+                      {item.completed ? <CheckCircle2 className="w-3 h-3" /> : <div className="w-3 h-3 rounded-full border border-gray-300" />}
+                      {item.completed ? "مكتمل" : "قيد التنفيذ"}
+                    </button>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
@@ -469,30 +734,28 @@ function ActivitiesTab() {
             <DialogTitle>{isNew ? "إضافة فعالية جديدة" : "تعديل فعالية"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
+              <Select value={newDayId} onValueChange={setNewDayId}>
+                <SelectTrigger data-testid="select-activity-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
+                <SelectContent>
+                  {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
             {isNew && (
-              <>
-                <div>
-                  <label className="text-sm text-gray-600 mb-1 block">اليوم</label>
-                  <Select value={newDayId} onValueChange={setNewDayId}>
-                    <SelectTrigger data-testid="select-activity-day"><SelectValue placeholder="اختر اليوم" /></SelectTrigger>
-                    <SelectContent>
-                      {days?.map(d => <SelectItem key={d.id} value={d.id.toString()}>يوم {d.dayNumber} — {d.dateStr} — {d.cityAr}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <PlaceSearchCombobox onSelect={(place) => {
-                  setFormData(p => ({
-                    ...p,
-                    name: place.name,
-                    nameAr: place.nameAr,
-                    mapUrl: place.googleMapsUrl || "",
-                    officialWebsite: place.officialWebsite || "",
-                    bookingUrl: place.bookingUrl || "",
-                    bookingRequired: place.bookingRequired || false,
-                  }));
-                  setActivityCategory(place.category || "");
-                }} />
-              </>
+              <PlaceSearchCombobox onSelect={(place) => {
+                setFormData(p => ({
+                  ...p,
+                  name: place.name,
+                  nameAr: place.nameAr,
+                  mapUrl: place.googleMapsUrl || "",
+                  officialWebsite: place.officialWebsite || "",
+                  bookingUrl: place.bookingUrl || "",
+                  bookingRequired: place.bookingRequired || false,
+                }));
+                setActivityCategory(place.category || "");
+              }} />
             )}
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الاسم بالعربي</label>
@@ -547,6 +810,12 @@ function ActivitiesTab() {
                   data.dayId = parseInt(newDayId);
                   data.sortOrder = (allActivities?.filter(a => a.dayId === parseInt(newDayId)).length || 0) + 1;
                   data.addedBy = "سليمان";
+                  const dayActivityCount = allActivities?.filter(a => a.dayId === parseInt(newDayId)).length || 0;
+                  if (dayActivityCount >= 5) {
+                    setPendingSaveData(data);
+                    setShowCrowdedWarning(true);
+                    return;
+                  }
                   createActivity.mutate(data);
                 } else if (editItem) {
                   updateItem.mutate({ id: editItem.id, data });
@@ -561,6 +830,26 @@ function ActivitiesTab() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={showCrowdedWarning} onOpenChange={setShowCrowdedWarning}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-amber-500" />
+              يوم مكتظ بالفعاليات
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              هذا اليوم يحتوي بالفعل على 5 فعاليات أو أكثر. إضافة المزيد قد يجعل الجدول مرهقًا. هل تريد المتابعة؟
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setPendingSaveData(null)}>إلغاء</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { if (pendingSaveData) createActivity.mutate(pendingSaveData); setPendingSaveData(null); setShowCrowdedWarning(false); }}>
+              نعم، أضف الفعالية
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
@@ -577,6 +866,9 @@ function RestaurantsTab() {
   const [newDayId, setNewDayId] = useState<string>("");
   const [restType, setRestType] = useState("");
   const [restTypeAr, setRestTypeAr] = useState("");
+  const [showDuplicateMealWarning, setShowDuplicateMealWarning] = useState(false);
+  const [duplicateMealType, setDuplicateMealType] = useState("");
+  const [pendingSaveData, setPendingSaveData] = useState<Record<string, unknown> | null>(null);
 
   const createRestaurant = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -679,7 +971,14 @@ function RestaurantsTab() {
                     {item.bookingRequired ? <Badge className="bg-rose-100 text-rose-700 text-[10px]">نعم</Badge> : <span className="text-xs text-gray-400">لا</span>}
                   </TableCell>
                   <TableCell>
-                    {item.completed ? <Badge className="bg-green-100 text-green-700 text-[10px]"><Check className="w-3 h-3 ml-0.5" />مكتمل</Badge> : <Badge variant="outline" className="text-[10px] text-gray-400">قيد التنفيذ</Badge>}
+                    <button
+                      onClick={() => updateItem.mutate({ id: item.id, data: { completed: !item.completed } })}
+                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium transition ${item.completed ? "bg-green-100 text-green-700 hover:bg-green-200" : "bg-gray-100 text-gray-400 hover:bg-gray-200"}`}
+                      data-testid={`toggle-complete-restaurant-${item.id}`}
+                    >
+                      {item.completed ? <CheckCircle2 className="w-3 h-3" /> : <div className="w-3 h-3 rounded-full border border-gray-300" />}
+                      {item.completed ? "مكتمل" : "قيد التنفيذ"}
+                    </button>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
@@ -781,6 +1080,15 @@ function RestaurantsTab() {
                 if (isNew) {
                   data.dayId = parseInt(newDayId);
                   data.sortOrder = (allRestaurants?.filter(r => r.dayId === parseInt(newDayId)).length || 0) + 1;
+                  if (restType) {
+                    const existingTypes = allRestaurants?.filter(r => r.dayId === parseInt(newDayId)).map(r => r.type?.toLowerCase()) || [];
+                    if (existingTypes.includes(restType.toLowerCase())) {
+                      setPendingSaveData(data);
+                      setDuplicateMealType(restTypeAr || restType);
+                      setShowDuplicateMealWarning(true);
+                      return;
+                    }
+                  }
                   createRestaurant.mutate(data);
                 } else if (editItem) {
                   updateItem.mutate({ id: editItem.id, data });
@@ -795,6 +1103,26 @@ function RestaurantsTab() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={showDuplicateMealWarning} onOpenChange={setShowDuplicateMealWarning}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-amber-500" />
+              نوع وجبة مكرر
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              يوجد بالفعل مطعم من نوع "{duplicateMealType}" في هذا اليوم. هل تريد إضافة مطعم آخر من نفس النوع؟
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setPendingSaveData(null)}>إلغاء</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { if (pendingSaveData) createRestaurant.mutate(pendingSaveData); setPendingSaveData(null); setShowDuplicateMealWarning(false); }}>
+              نعم، أضف المطعم
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

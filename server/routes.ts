@@ -225,11 +225,48 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/schedule-items/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid schedule item ID" });
+    try {
+      const updated = await storage.updateScheduleItem(id, req.body);
+      if (!updated) return res.status(404).json({ message: "Schedule item not found" });
+      res.json(updated);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
   app.delete("/api/schedule-items/:id", async (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ message: "Invalid schedule item ID" });
     await storage.deleteScheduleItem(id);
     res.status(204).send();
+  });
+
+  app.get("/api/stats/days", async (_req, res) => {
+    const allDays = await storage.getAllDays();
+    const allActivities = await storage.getAllActivities();
+    const allRestaurants = await storage.getAllRestaurants();
+    const allScheduleItems = await storage.getAllScheduleItems();
+
+    const stats = allDays.map(day => {
+      const dayActivities = allActivities.filter(a => a.dayId === day.id);
+      const dayRestaurants = allRestaurants.filter(r => r.dayId === day.id);
+      const daySchedule = allScheduleItems.filter(s => s.dayId === day.id);
+      return {
+        dayId: day.id,
+        dayNumber: day.dayNumber,
+        dateStr: day.dateStr,
+        cityAr: day.cityAr,
+        activityCount: dayActivities.length,
+        restaurantCount: dayRestaurants.length,
+        scheduleItemCount: daySchedule.length,
+        completedActivities: dayActivities.filter(a => a.completed).length,
+        completedRestaurants: dayRestaurants.filter(r => r.completed).length,
+      };
+    });
+    res.json(stats);
   });
 
   app.post("/api/admin/reseed", async (_req, res) => {

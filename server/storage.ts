@@ -58,6 +58,7 @@ export interface IStorage {
   getAllScheduleItems(): Promise<ScheduleItem[]>;
   getScheduleItemsByDay(dayId: number): Promise<ScheduleItem[]>;
   createScheduleItem(item: InsertScheduleItem): Promise<ScheduleItem>;
+  updateScheduleItem(id: number, data: Partial<InsertScheduleItem>): Promise<ScheduleItem | undefined>;
   deleteScheduleItem(id: number): Promise<void>;
   clearAllTripData(): Promise<void>;
 }
@@ -215,6 +216,11 @@ export class DatabaseStorage implements IStorage {
   async createScheduleItem(item: InsertScheduleItem): Promise<ScheduleItem> {
     const [created] = await db.insert(scheduleItems).values(item).returning();
     return created;
+  }
+
+  async updateScheduleItem(id: number, data: Partial<InsertScheduleItem>): Promise<ScheduleItem | undefined> {
+    const [updated] = await db.update(scheduleItems).set(data).where(eq(scheduleItems.id, id)).returning();
+    return updated;
   }
 
   async deleteScheduleItem(id: number): Promise<void> {
