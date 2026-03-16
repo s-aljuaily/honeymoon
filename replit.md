@@ -1,91 +1,62 @@
 # Honeymoon Trip Planner - رحلة العمر
 
 ## Overview
-A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip to South Africa (April 20 - May 2, 2026). Features a creative home page showcase, day-by-day guide, collaborative trip planning dashboard, interactive maps, love messages chat, boarding pass design, bookings tracker, trip progress tracking, and full Arabic RTL support with mobile bottom navigation.
+A premium honeymoon trip planning app for Sulaiman & Esraa's trip to South Africa (April 20 - May 2, 2026). Features a day-by-day itinerary with expandable schedule/activities, booking tracker, map links, useful links, and admin panel. Full Arabic RTL support with mobile-first design.
 
 ## Tech Stack
-- **Frontend**: React + Vite + Tailwind CSS + Framer Motion
+- **Frontend**: React + Vite + Tailwind CSS
 - **Backend**: Express.js + Node.js
 - **Database**: PostgreSQL with Drizzle ORM
 - **Routing**: Wouter
 - **State**: TanStack React Query
-- **Maps**: Leaflet + CartoDB Voyager tiles (Google Maps-like, light, colorful)
-- **Language**: Full Arabic RTL support with Tajawal font
+- **Language**: Full Arabic RTL support
 
 ## Architecture
-- `shared/schema.ts` - Database schema (users, hotels, days, activities, restaurants, love_messages)
+- `shared/schema.ts` - Database schema (users, hotels, days, activities, restaurants, places, scheduleItems)
 - `server/routes.ts` - REST API endpoints
 - `server/storage.ts` - Database storage layer with Drizzle
-- `server/seed.ts` - Initial data seeding with real trip activities
-- `client/src/pages/` - Page components
-- `client/src/components/trip-map.tsx` - Interactive Leaflet map component (per-day, used in dashboard)
-- `client/src/components/bottom-nav.tsx` - Mobile bottom navigation (5 items)
+- `server/seed.ts` - Complete 12-day itinerary seeding with all activities, schedule items, places, and hotels
+- `client/src/pages/` - Page components (home, bookings, map, links, admin)
+- `client/src/components/bottom-nav.tsx` - Mobile bottom navigation (4 tabs)
 
 ## Database Schema
-- **hotels**: 4 hotels (Lion's Eye, Garden Route Game Lodge, Views Boutique, Rockefeller)
-- **days**: 12 days with city, theme, status, hotel reference
-- **activities**: Per-day activities with time, duration, priority, completion, map URLs, addedBy (سليمان/إسراء), latitude/longitude
-- **restaurants**: Per-day restaurant recommendations with type, rating, map URLs, completion tracking, bookingRequired, bookingStatus
-- **love_messages**: Chat messages between partners with author, content, likes, likedBy array
+- **hotels**: 4 hotels (Lion's Eye, Botlierskop, Views Boutique, Rockefeller)
+- **days**: 13 entries (12 days, with Day 7 having A/B variants via `variant` field)
+- **activities**: 45 per-day activities with category, mapUrl, bookingUrl, officialWebsite, bookingRequired/bookingStatus
+- **scheduleItems**: 75 time-slotted entries per day (timeSlot, descriptionAr, sortOrder)
+- **places**: 38 master place records for admin search
+- **restaurants**: Per-day restaurant recommendations (currently unused in new UI)
 
 ## Pages
-1. `/` - **Home**: Premium Arabic travel guide with warm cream (#f7f4ee) background, dark navy (#13202b) hero with Unsplash cover photo, gold (#e2c36b) accents. Sections: hero with stats, 4 destination overview cards, flight timeline (Qatar Airways), hotel cards with images/booking links, expandable daily itinerary with color-coded days (teal/amber/emerald/violet), filterable activities by region, restaurants, quick links, closing banner
-2. `/day/:dayNumber` - **Day Guide**: Mobile-friendly daily itinerary with station-colored header, interactive map, activities/restaurants with completion toggles, hotel info, day navigation arrows
-3. `/dashboard` or `/dashboard/:dayNumber` - **Dashboard/Planning**: Day-by-day management with hotel info, per-day interactive map, activities/restaurants CRUD operations, completion toggles, smart URL detection in notes
-4. `/bookings` - **Bookings**: Track booking status for activities and restaurants that require reservations, PATCH with bookingStatus
-5. `/flights` - **Flights**: Flight information with creative boarding pass design (barcode, gate, seat, passenger names). Teal for departure, purple for return.
-6. `/weather` - **Weather**: Weather forecast grid for trip dates
-7. `/love-messages` or `/love-letter` - **Love Messages**: Love letter with animated text + chat-like love messages system with likes
-8. `/admin` - **Admin Panel**: Back-office management with 4 tabs (Days, Itinerary, Places, Hotels). Light theme, clean table layout, inline booking status dropdowns, edit dialogs, places CRUD with search
+1. `/` - **Home**: Hero section, countdown timer, flight summary cards, horizontal hotel scroll, expandable day-by-day itinerary cards with schedule items and activity cards showing map/booking/website links
+2. `/bookings` - **Bookings**: Booking tracker with summary stats, progress bar, and card-based list with inline status dropdown (none/pending/booked)
+3. `/map` - **Map**: All map links organized by hotels and days, direct Google Maps links
+4. `/links` - **Links**: Emergency contacts, tourism links, hotel links, quick booking links
+5. `/admin` - **Admin Panel**: Back-office management with tabs (Days, Itinerary, Places, Hotels)
 
 ## Color Palette
-- **Home Page Background**: `#f7f4ee` (warm cream)
-- **Hero/Nav/Closing**: `#13202b` (dark navy)
-- **Gold Accent**: `#e2c36b` (highlights, CTAs, badges)
-- **Day Colors**: teal (days 1-4 Cape Town), amber (day 5 safari), emerald (days 6-9 Garden Route), violet (days 10-12 return)
-- **Cards**: White with `border-stone-200`, `rounded-[24px]-[28px]`
-- **Logo**: Invert filter on dark backgrounds
+- **Background**: `#f7f4ee` (warm cream)
+- **Header/Nav**: `#13202b` (dark navy)
+- **Gold Accent**: `#e2c36b` (highlights, labels)
+- **Day Colors**: sky (days 1-4 Cape Town), amber (day 5 safari), emerald (days 6-9 Garden Route), violet (days 10-12 return)
+- **Cards**: White with `border-stone-200`, rounded-xl/2xl
 
 ## API Endpoints
-- `GET /api/days`, `GET /api/days/:dayNumber`
-- `GET /api/activities` (all activities for home page map + stations)
-- `GET /api/restaurants` (all restaurants for home page stations)
-- `GET /api/days/:dayId/activities`, `GET /api/days/:dayId/restaurants`
-- `GET /api/hotels`, `GET /api/hotels/:id`
-- `POST/PATCH/DELETE /api/activities/:id`
-- `POST/PATCH/DELETE /api/restaurants/:id`
-- `GET /api/love-messages`, `POST /api/love-messages`, `PATCH /api/love-messages/:id/like`
-- `GET /api/places`, `GET /api/places/:id`, `POST /api/places`, `PATCH /api/places/:id`, `DELETE /api/places/:id`
+- `GET /api/days`, `GET /api/hotels`, `GET /api/activities`, `GET /api/places`
+- `GET /api/schedule-items`, `GET /api/days/:dayId/schedule-items`
+- `POST /api/schedule-items`, `DELETE /api/schedule-items/:id`
+- `POST/PATCH/DELETE /api/activities/:id`, `POST/PATCH/DELETE /api/places/:id`
+- `GET /api/restaurants`
 
-## Design Features
-- **Trip Progress Bar**: After hero section, shows overall completion % with 4-color gradient bar
-- **Daily Quote**: Romantic Arabic quote that changes daily, displayed above progress bar
-- **Boarding Pass Flight Cards**: Realistic boarding pass design with barcode, gate, seat, passenger names
-- **Bottom Navigation**: Fixed mobile 5-item nav (Home, Day Guide, Bookings, Flights, Love Messages)
-- **Day Guide**: Station-colored day pages with map, activities, restaurants, and navigation
-- **Bookings Page**: Track and update booking status for all bookable items
-- **Station Cards**: Each station has a descriptive Arabic subtitle
-- **Restaurant Completion**: Green checkmark with bounce animation, green background on completion
-- **Stats Section**: 6 cards (days, hotels, activities, restaurants, completed activities, visited restaurants)
-- **Maps**: CartoDB Voyager tiles (light, Google Maps-like colors), 32px Arabic markers, scroll zoom, route polylines, enhanced popups with completion badges and direction links
-- **CSS Animations**: shimmer, pulse-glow, safe-area-bottom for mobile
-
-## Interactive Features
-- **Activity dual actions**: Toggle completion (checkmark) + Navigate to map (compass icon) + Smart URL link in notes
-- **Restaurant dual actions**: Toggle completion (visited checkmark with spring animation) + Navigate to map
-- **Smart URL detection**: Notes containing URLs show clickable link icons
-- **Love messages**: Send as either user, like/unlike toggle with filled heart indicator
-- **Expandable Schedule**: Day items show "✓ مكتمل" badge when all activities+restaurants completed
-
-## Data Sync Architecture
-- `staleTime: Infinity` in queryClient means cache never auto-refetches
-- Dashboard mutations invalidate both per-day keys and global keys to keep home page in sync
-- Home page toggle mutations also invalidate both global and per-day keys
-- Query keys: `["/api/activities"]`, `["/api/restaurants"]`, `["/api/days", String(dayId), "activities"]`
-
-## Station Configs (Home Page)
-- Groups days by hotelId: hotelId 1→days 1-4 (Adventure), hotelId 2→day 5 (Nature), hotelId 3→days 6-9 (Chilling), hotelId 4→days 10-12 (Exploring)
-- Each station config includes: hotelId, dayNumbers, theme/themeAr, themeIcon, gradient, accentColor, glowColor, description
+## Day 7 Variants
+Day 7 has two variants stored as separate rows:
+- **7A** (variant="A"): Includes Knysna Lagoon boat charter
+- **7B** (variant="B"): Same route without boat
 
 ## Seed Data
-- Does NOT re-run if DB already has data; to reset: drop tables then run db:push
+- Does NOT re-run if DB already has data; to reset: clear tables then restart app
+- Contains complete 12-day itinerary from reference files with all correct activities, schedule items, and places
+
+## Bottom Navigation
+4 tabs: الرئيسية (Home), الحجوزات (Bookings), الخريطة (Map), روابط (Links)
+Admin hidden from nav, accessible via settings icon in header.

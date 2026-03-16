@@ -43,6 +43,7 @@ export const days = pgTable("days", {
   status: text("status").notNull().default("planned"),
   hotelId: integer("hotel_id"),
   sortOrder: integer("sort_order").notNull(),
+  variant: text("variant"),
 });
 
 export const activities = pgTable("activities", {

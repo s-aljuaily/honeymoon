@@ -5,7 +5,8 @@ import {
   type Activity, type InsertActivity,
   type Restaurant, type InsertRestaurant,
   type Place, type InsertPlace,
-  users, hotels, days, activities, restaurants, places,
+  type ScheduleItem, type InsertScheduleItem,
+  users, hotels, days, activities, restaurants, places, scheduleItems,
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { eq, asc, desc, sql } from "drizzle-orm";
@@ -52,6 +53,11 @@ export interface IStorage {
   createPlace(place: InsertPlace): Promise<Place>;
   updatePlace(id: number, data: Partial<InsertPlace>): Promise<Place | undefined>;
   deletePlace(id: number): Promise<void>;
+
+  getAllScheduleItems(): Promise<ScheduleItem[]>;
+  getScheduleItemsByDay(dayId: number): Promise<ScheduleItem[]>;
+  createScheduleItem(item: InsertScheduleItem): Promise<ScheduleItem>;
+  deleteScheduleItem(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -181,6 +187,23 @@ export class DatabaseStorage implements IStorage {
 
   async deletePlace(id: number): Promise<void> {
     await db.delete(places).where(eq(places.id, id));
+  }
+
+  async getAllScheduleItems(): Promise<ScheduleItem[]> {
+    return db.select().from(scheduleItems).orderBy(asc(scheduleItems.dayId), asc(scheduleItems.sortOrder));
+  }
+
+  async getScheduleItemsByDay(dayId: number): Promise<ScheduleItem[]> {
+    return db.select().from(scheduleItems).where(eq(scheduleItems.dayId, dayId)).orderBy(asc(scheduleItems.sortOrder));
+  }
+
+  async createScheduleItem(item: InsertScheduleItem): Promise<ScheduleItem> {
+    const [created] = await db.insert(scheduleItems).values(item).returning();
+    return created;
+  }
+
+  async deleteScheduleItem(id: number): Promise<void> {
+    await db.delete(scheduleItems).where(eq(scheduleItems.id, id));
   }
 }
 

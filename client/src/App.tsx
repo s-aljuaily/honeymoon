@@ -5,10 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
-import DayGuide from "@/pages/day-guide";
 import Bookings from "@/pages/bookings";
-import Flights from "@/pages/flights";
-import Weather from "@/pages/weather";
+import MapPage from "@/pages/map";
+import LinksPage from "@/pages/links";
 import Admin from "@/pages/admin";
 import BottomNav from "@/components/bottom-nav";
 
@@ -16,10 +15,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/day/:dayNumber" component={DayGuide} />
       <Route path="/bookings" component={Bookings} />
-      <Route path="/flights" component={Flights} />
-      <Route path="/weather" component={Weather} />
+      <Route path="/map" component={MapPage} />
+      <Route path="/links" component={LinksPage} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

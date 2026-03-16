@@ -11,39 +11,37 @@ export async function seedDatabase() {
   log("Seeding database...", "seed");
 
   const hotel1 = await storage.createHotel({
-    name: "Lion's Eye",
-    nameAr: "لايونز آي",
-    city: "Cape Town Camps Bay",
+    name: "Living Hotel Lion's Eye",
+    nameAr: "لايونز آي - Camps Bay",
+    city: "Cape Town - Camps Bay",
     cityAr: "كيب تاون - كامبس باي",
-    description: "فندق فاخر يقع في قلب كامبس باي مع إطلالة خلابة على المحيط الأطلسي وجبل الطاولة. يوفر تجربة إقامة رومانسية استثنائية مع خدمات متميزة.",
-    mapUrl: "https://maps.google.com/?q=Living+Hotel+Lions+Eye+Camps+Bay",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Living+Hotel+Lion%27s+Eye+Camps+Bay+Cape+Town",
-    officialWebsite: "https://lionseye.co.za/",
+    description: "فندق فاخر يقع في قلب كامبس باي مع إطلالة خلابة على المحيط الأطلسي وجبل الطاولة.",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Living%20Hotel%20Lion%27s%20Eye%20Camps%20Bay%20Cape%20Town",
+    officialWebsite: "https://lionseye.co.za/contacts/",
     bookingUrl: "https://lionseye.co.za/book-a-room/",
     imageUrl: "https://images.unsplash.com/photo-1576485290814-1c72aa4bbb8e?auto=format&fit=crop&w=1200&q=80",
     stayStart: "2026-04-21",
     stayEnd: "2026-04-25",
     nights: 4,
-    notes: "افتتاحية بحرية راقية بإطلالة جميلة ومناسبة لبداية شهر العسل.",
+    notes: "إقامة بحرية راقية - بداية شهر العسل",
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
   });
 
   const hotel2 = await storage.createHotel({
-    name: "Garden Route Game Lodge",
-    nameAr: "جاردن روت جيم لودج",
+    name: "Botlierskop Private Game Reserve",
+    nameAr: "بوتليرسكوب - محمية سفاري خاصة",
     city: "Near Mossel Bay",
     cityAr: "قرب موسيل باي",
-    description: "لودج طبيعي يقع بالقرب من موسيل باي، يوفر تجربة سفاري أفريقية أصيلة وسط الطبيعة البرية مع إطلالات على المحمية الطبيعية.",
-    mapUrl: "https://maps.google.com/?q=Botlierskop+Private+Game+Reserve",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Botlierskop+Private+Game+Reserve",
+    description: "محمية طبيعية خاصة توفر تجربة سفاري أفريقية أصيلة مع إطلالات على الطبيعة البرية.",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay",
     officialWebsite: "https://www.botlierskop.co.za/",
-    bookingUrl: "https://www.botlierskop.co.za/contact/",
+    bookingUrl: "https://www.botlierskop.co.za/bush-villas/",
     imageUrl: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
     stayStart: "2026-04-25",
     stayEnd: "2026-04-26",
     nights: 1,
-    notes: "ليلة سفاري مستهدفة للغروب والشروق وتحتاج الوصول في وقت مريح.",
+    notes: "ليلة سفاري - غروب وشروق",
     checkIn: "2:00 PM",
     checkOut: "10:00 AM",
   });
@@ -53,52 +51,51 @@ export async function seedDatabase() {
     nameAr: "فيوز بوتيك هوتيل آند سبا",
     city: "Wilderness, Garden Route",
     cityAr: "ويلدرنس - جاردن روت",
-    description: "فندق بوتيك أنيق يقع على طريق الحديقة، يوفر إطلالات بانورامية على المحيط مع خدمات سبا فاخرة وأجواء هادئة ومريحة.",
-    mapUrl: "https://maps.google.com/?q=Views+Boutique+Hotel+Wilderness",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Views+Boutique+Hotel+Wilderness",
+    description: "فندق بوتيك أنيق على طريق الحديقة، إطلالات بانورامية على المحيط مع خدمات سبا فاخرة.",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Views%20Boutique%20Hotel%20Spa%20Wilderness",
     officialWebsite: "https://www.viewshotel.co.za/",
-    bookingUrl: "https://www.viewshotel.co.za/contact-us/",
+    bookingUrl: "https://www.viewshotel.co.za/",
     imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     stayStart: "2026-04-26",
     stayEnd: "2026-04-30",
     nights: 4,
-    notes: "إقامة هادئة على البحر بطابع مريح وسبا وإطلالة رومانسية.",
+    notes: "إقامة هادئة على البحر - سبا وإطلالة رومانسية",
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
   });
 
   const hotel4 = await storage.createHotel({
-    name: "Rockefeller",
-    nameAr: "روكفلر",
-    city: "Cape Town Foreshore",
-    cityAr: "كيب تاون - فورشور",
-    description: "فندق عصري أنيق يقع في منطقة فورشور بكيب تاون، قريب من الواجهة البحرية V&A Waterfront ومعالم المدينة الرئيسية.",
-    mapUrl: "https://maps.google.com/?q=The+Rockefeller+Hotel+Cape+Town",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=The+Rockefeller+Hotel+Cape+Town",
+    name: "The Rockefeller Hotel by NEWMARK",
+    nameAr: "ذا روكفلر - NEWMARK",
+    city: "Cape Town",
+    cityAr: "كيب تاون",
+    description: "فندق عصري أنيق في كيب تاون، قريب من الواجهة البحرية V&A Waterfront.",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=The%20Rockefeller%20Hotel%20by%20NEWMARK%20Cape%20Town",
     officialWebsite: "https://newmarkhotels.com/accommodation/the-rockefeller-hotel",
-    bookingUrl: "https://newmarkhotels.com/accommodation/the-rockefeller-hotel/rooms",
+    bookingUrl: "https://newmarkhotels.com/accommodation/the-rockefeller-hotel",
     imageUrl: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
     stayStart: "2026-04-30",
     stayEnd: "2026-05-02",
     nights: 2,
-    notes: "خيار عملي وأنيق لليالي الختامية والتسوق قبل العودة.",
+    notes: "ليالي ختامية - تسوق وودّاع كيب تاون",
     checkIn: "3:00 PM",
     checkOut: "11:00 AM",
   });
 
   const daysData = [
-    { dayNumber: 1, dateStr: "21 أبريل 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 1 },
-    { dayNumber: 2, dateStr: "22 أبريل 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 2 },
-    { dayNumber: 3, dateStr: "23 أبريل 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 3 },
-    { dayNumber: 4, dateStr: "24 أبريل 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 4 },
-    { dayNumber: 5, dateStr: "25 أبريل 2026", city: "Mossel Bay", cityAr: "موسيل باي", theme: "Nature", themeAr: "الطبيعة", hotelId: hotel2.id, sortOrder: 5 },
-    { dayNumber: 6, dateStr: "26 أبريل 2026", city: "Garden Route", cityAr: "جاردن روت", theme: "Chilling", themeAr: "الاسترخاء", hotelId: hotel3.id, sortOrder: 6 },
-    { dayNumber: 7, dateStr: "27 أبريل 2026", city: "Garden Route", cityAr: "جاردن روت", theme: "Chilling", themeAr: "الاسترخاء", hotelId: hotel3.id, sortOrder: 7 },
-    { dayNumber: 8, dateStr: "28 أبريل 2026", city: "Garden Route", cityAr: "جاردن روت", theme: "Chilling", themeAr: "الاسترخاء", hotelId: hotel3.id, sortOrder: 8 },
-    { dayNumber: 9, dateStr: "29 أبريل 2026", city: "Garden Route", cityAr: "جاردن روت", theme: "Chilling", themeAr: "الاسترخاء", hotelId: hotel3.id, sortOrder: 9 },
-    { dayNumber: 10, dateStr: "30 أبريل 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel4.id, sortOrder: 10 },
-    { dayNumber: 11, dateStr: "1 مايو 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel4.id, sortOrder: 11 },
-    { dayNumber: 12, dateStr: "2 مايو 2026", city: "Cape Town", cityAr: "كيب تاون", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel4.id, sortOrder: 12 },
+    { dayNumber: 1, dateStr: "21 أبريل 2026", titleAr: "وصول خفيف - Camps Bay", summaryAr: "استلام السيارة، الوصول للفندق، راحة، تمشية خفيفة على البحر، غداء/عشاء قريب.", city: "Cape Town", cityAr: "كيب تاون", theme: "Arrival", themeAr: "الوصول", hotelId: hotel1.id, sortOrder: 1 },
+    { dayNumber: 2, dateStr: "22 أبريل 2026", titleAr: "Table Mountain + Kirstenbosch + Waterfront", summaryAr: "يوم مدينة متوازن يبدأ بهدوء: فطور، جبل الطاولة بالتلفريك، كريستنبوش، ثم الووترفرونت مساءً.", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 2 },
+    { dayNumber: 3, dateStr: "23 أبريل 2026", titleAr: "Helicopter + Waterfront + Sea Point + Gold", summaryAr: "يوم فاخر: هليكوبتر، تمشية Waterfront، Sea Point Promenade، ثم عشاء تجربة أفريقية.", city: "Cape Town", cityAr: "كيب تاون", theme: "Luxury", themeAr: "الفخامة", hotelId: hotel1.id, sortOrder: 3 },
+    { dayNumber: 4, dateStr: "24 أبريل 2026", titleAr: "Cape Peninsula + Penguins + Chapman's Peak + Atlantis Dunes + Toboggan", summaryAr: "يوم كبير يبدأ مبكرًا: بطاريق، كيب بوينت، الطريق الساحلي، دبابات، ثم Toboggan.", city: "Cape Town", cityAr: "كيب تاون", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel1.id, sortOrder: 4 },
+    { dayNumber: 5, dateStr: "25 أبريل 2026", titleAr: "الانتقال إلى Botlierskop + سفاري الغروب", summaryAr: "قيادة مريحة من كيب تاون إلى المحمية ثم Check-in وسفاري غروب.", city: "Mossel Bay", cityAr: "موسيل باي", theme: "Safari", themeAr: "السفاري", hotelId: hotel2.id, sortOrder: 5 },
+    { dayNumber: 6, dateStr: "26 أبريل 2026", titleAr: "سفاري الشروق + Mossel Bay + Dolphin Point + الوصول إلى Wilderness", summaryAr: "شروق في المحمية ثم طريق لطيف إلى Wilderness مع توقفات بسيطة ووصول مبكر نسبيًا.", city: "Garden Route", cityAr: "جاردن روت", theme: "Nature", themeAr: "الطبيعة", hotelId: hotel3.id, sortOrder: 6 },
+    { dayNumber: 7, dateStr: "27 أبريل 2026", titleAr: "Sedgefield + Wild Oats + Knysna + قارب", summaryAr: "خيار A إذا حبيتم القارب: سوق المزارعين ثم Knysna Lagoon cruise ثم Heads وواجهة Knysna.", city: "Garden Route", cityAr: "جاردن روت", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel3.id, sortOrder: 7, variant: "A" },
+    { dayNumber: 7, dateStr: "27 أبريل 2026", titleAr: "Sedgefield + Wild Oats + Knysna بدون قارب", summaryAr: "خيار B إذا ما حبيتم القارب: نفس المحور الجغرافي بدون رحلة القارب.", city: "Garden Route", cityAr: "جاردن روت", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel3.id, sortOrder: 8, variant: "B" },
+    { dayNumber: 8, dateStr: "28 أبريل 2026", titleAr: "Monkeyland + Birds of Eden + Bungy + Zipline/Tsitsikamma", summaryAr: "يوم مغامرات شرق الجاردن روت، بخط مستقيم من Wilderness إلى Plettenberg ثم Tsitsikamma.", city: "Garden Route", cityAr: "جاردن روت", theme: "Adventure", themeAr: "المغامرة", hotelId: hotel3.id, sortOrder: 9 },
+    { dayNumber: 9, dateStr: "29 أبريل 2026", titleAr: "Wilderness Beach + Kayaking + Spa", summaryAr: "يوم استرخاء قبل العودة: بحر، كاياك، سبا، غروب وعشاء.", city: "Garden Route", cityAr: "جاردن روت", theme: "Relaxation", themeAr: "الاسترخاء", hotelId: hotel3.id, sortOrder: 10 },
+    { dayNumber: 10, dateStr: "30 أبريل 2026", titleAr: "العودة إلى كيب تاون عبر Hermanus", summaryAr: "طريق رجعة جميل: Hermanus للغداء والقارب والتمشية ثم الوصول إلى كيب تاون.", city: "Cape Town", cityAr: "كيب تاون", theme: "Exploring", themeAr: "الاستكشاف", hotelId: hotel4.id, sortOrder: 11 },
+    { dayNumber: 11, dateStr: "1 مايو 2026", titleAr: "Canal Walk + Sea Point + عشاء", summaryAr: "يوم خفيف للتسوق والتمشية البحرية.", city: "Cape Town", cityAr: "كيب تاون", theme: "Shopping", themeAr: "التسوق", hotelId: hotel4.id, sortOrder: 12 },
+    { dayNumber: 12, dateStr: "2 مايو 2026", titleAr: "Greenmarket + Old Biscuit Mill + Waterfront الختامي + المطار", summaryAr: "يوم خفيف جدًا حسب وقت الرحلة. الإقلاع 13:00 - الأفضل جعله مختصرًا.", city: "Cape Town", cityAr: "كيب تاون", theme: "Departure", themeAr: "المغادرة", hotelId: hotel4.id, sortOrder: 13 },
   ];
 
   const createdDays: any[] = [];
@@ -107,91 +104,258 @@ export async function seedDatabase() {
     createdDays.push(created);
   }
 
+  // Schedule Items for each day
+  const scheduleData: { dayIdx: number; items: { timeSlot: string; descriptionAr: string }[] }[] = [
+    // Day 1 (idx 0)
+    { dayIdx: 0, items: [
+      { timeSlot: "11:30", descriptionAr: "الوصول إلى مطار كيب تاون" },
+      { timeSlot: "بعد الجوازات", descriptionAr: "استلام السيارة والتوجه للفندق" },
+      { timeSlot: "العصر", descriptionAr: "Check-in وراحة" },
+      { timeSlot: "المغرب", descriptionAr: "تمشية خفيفة على Camps Bay Beach" },
+      { timeSlot: "العشاء", descriptionAr: "Paranga أو The Codfather أو Mantra Cafe" },
+    ]},
+    // Day 2 (idx 1)
+    { dayIdx: 1, items: [
+      { timeSlot: "10:00", descriptionAr: "فطور" },
+      { timeSlot: "11:30", descriptionAr: "التوجه إلى Table Mountain" },
+      { timeSlot: "12:00", descriptionAr: "الصعود بالتلفريك" },
+      { timeSlot: "14:00", descriptionAr: "التوجه إلى Kirstenbosch" },
+      { timeSlot: "16:30", descriptionAr: "الوصول إلى V&A Waterfront" },
+      { timeSlot: "20:00", descriptionAr: "عشاء في الووترفرونت" },
+    ]},
+    // Day 3 (idx 2)
+    { dayIdx: 2, items: [
+      { timeSlot: "صباح متأخر", descriptionAr: "فطور في Camps Bay" },
+      { timeSlot: "12:00-14:00", descriptionAr: "رحلة هليكوبتر" },
+      { timeSlot: "بعد الظهر", descriptionAr: "تمشية Waterfront" },
+      { timeSlot: "المغرب", descriptionAr: "Sea Point Promenade" },
+      { timeSlot: "19:00", descriptionAr: "عشاء GOLD" },
+    ]},
+    // Day 4 (idx 3)
+    { dayIdx: 3, items: [
+      { timeSlot: "07:30", descriptionAr: "الاستيقاظ" },
+      { timeSlot: "08:00", descriptionAr: "فطور سريع" },
+      { timeSlot: "09:45", descriptionAr: "Boulders Beach" },
+      { timeSlot: "11:45", descriptionAr: "Cape Point" },
+      { timeSlot: "14:30", descriptionAr: "Chapman's Peak Drive" },
+      { timeSlot: "16:00", descriptionAr: "Atlantis Dunes" },
+      { timeSlot: "17:45", descriptionAr: "Cool Runnings Toboggan" },
+      { timeSlot: "19:30", descriptionAr: "عشاء" },
+    ]},
+    // Day 5 (idx 4)
+    { dayIdx: 4, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور وتسجيل خروج" },
+      { timeSlot: "09:30 تقريبًا", descriptionAr: "الانطلاق إلى Botlierskop" },
+      { timeSlot: "15:30", descriptionAr: "الوصول وCheck-in" },
+      { timeSlot: "17:00", descriptionAr: "Sunset Safari" },
+      { timeSlot: "ليلًا", descriptionAr: "عشاء بالمحمية" },
+    ]},
+    // Day 6 (idx 5)
+    { dayIdx: 5, items: [
+      { timeSlot: "06:30", descriptionAr: "Sunrise Safari" },
+      { timeSlot: "09:00", descriptionAr: "فطور" },
+      { timeSlot: "10:30", descriptionAr: "تسجيل الخروج" },
+      { timeSlot: "11:00", descriptionAr: "الانطلاق" },
+      { timeSlot: "ظهر", descriptionAr: "Mossel Bay توقف خفيف" },
+      { timeSlot: "قبل الوصول", descriptionAr: "Dolphin Point" },
+      { timeSlot: "15:00 تقريبًا", descriptionAr: "Check-in في Views" },
+      { timeSlot: "المساء", descriptionAr: "شاطئ/كوفي/عشاء" },
+    ]},
+    // Day 7A (idx 6)
+    { dayIdx: 6, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور" },
+      { timeSlot: "صباح", descriptionAr: "Wild Oats Market" },
+      { timeSlot: "قبل الظهر", descriptionAr: "التوجه إلى Knysna" },
+      { timeSlot: "الظهر", descriptionAr: "قارب في Knysna Lagoon" },
+      { timeSlot: "العصر", descriptionAr: "Knysna Heads" },
+      { timeSlot: "المساء", descriptionAr: "Waterfront + عشاء" },
+    ]},
+    // Day 7B (idx 7)
+    { dayIdx: 7, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور" },
+      { timeSlot: "صباح", descriptionAr: "Wild Oats Market" },
+      { timeSlot: "الظهر", descriptionAr: "Knysna Waterfront" },
+      { timeSlot: "العصر", descriptionAr: "Knysna Heads" },
+      { timeSlot: "المساء", descriptionAr: "كوفي/عشاء ثم العودة" },
+    ]},
+    // Day 8 (idx 8)
+    { dayIdx: 8, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور" },
+      { timeSlot: "10:00", descriptionAr: "Monkeyland" },
+      { timeSlot: "11:30", descriptionAr: "Birds of Eden" },
+      { timeSlot: "13:00", descriptionAr: "غداء في Plettenberg Bay" },
+      { timeSlot: "15:30", descriptionAr: "Bloukrans Bungy / Skywalk" },
+      { timeSlot: "16:30", descriptionAr: "Tsitsikamma Canopy Tour أو نشاط قريب" },
+    ]},
+    // Day 9 (idx 9)
+    { dayIdx: 9, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور" },
+      { timeSlot: "صباح", descriptionAr: "Wilderness Beach Walk" },
+      { timeSlot: "ظهر", descriptionAr: "Kayaking" },
+      { timeSlot: "عصر", descriptionAr: "سبا بالفندق" },
+      { timeSlot: "المغرب", descriptionAr: "غروب" },
+      { timeSlot: "العشاء", descriptionAr: "عشاء رومانسي" },
+    ]},
+    // Day 10 (idx 10)
+    { dayIdx: 10, items: [
+      { timeSlot: "09:00", descriptionAr: "فطور وتسجيل خروج" },
+      { timeSlot: "10:00", descriptionAr: "الانطلاق" },
+      { timeSlot: "12:30", descriptionAr: "الوصول إلى Hermanus" },
+      { timeSlot: "13:00", descriptionAr: "غداء" },
+      { timeSlot: "14:30", descriptionAr: "Boat Tour" },
+      { timeSlot: "16:00", descriptionAr: "Cliff Walk" },
+      { timeSlot: "18:00", descriptionAr: "الانطلاق إلى كيب تاون" },
+      { timeSlot: "20:00", descriptionAr: "الوصول للفندق" },
+    ]},
+    // Day 11 (idx 11)
+    { dayIdx: 11, items: [
+      { timeSlot: "صباح", descriptionAr: "فطور" },
+      { timeSlot: "صباح", descriptionAr: "Canal Walk" },
+      { timeSlot: "ظهر", descriptionAr: "غداء داخل/قرب Canal Walk" },
+      { timeSlot: "عصر", descriptionAr: "Sea Point Promenade" },
+      { timeSlot: "المساء", descriptionAr: "عشاء جميل" },
+    ]},
+    // Day 12 (idx 12)
+    { dayIdx: 12, items: [
+      { timeSlot: "قبل الرحلة", descriptionAr: "تأكيد وقت الخروج والتوجه للمطار" },
+      { timeSlot: "في حال توفر وقت فقط", descriptionAr: "Greenmarket أو Waterfront خفيف جدًا" },
+    ]},
+  ];
+
+  for (const { dayIdx, items } of scheduleData) {
+    for (let i = 0; i < items.length; i++) {
+      await storage.createScheduleItem({
+        dayId: createdDays[dayIdx].id,
+        timeSlot: items[i].timeSlot,
+        descriptionAr: items[i].descriptionAr,
+        sortOrder: i + 1,
+      });
+    }
+  }
+
+  // Activities/Places for each day (from reference files)
   const activitiesData = [
-    { dayId: createdDays[0].id, name: "Helicopter Tour V&A Waterfront", nameAr: "جولة الهليكوبتر من V&A Waterfront", time: "09:00 AM", duration: "45 دقيقة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Helipad+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208, bookingRequired: true, officialWebsite: "https://www.capetownhelicopters.co.za/", bookingUrl: "https://www.capetownhelicopters.co.za/" },
-    { dayId: createdDays[0].id, name: "Table Mountain Cable Car", nameAr: "جبل الطاولة - التلفريك", time: "11:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034, bookingRequired: true, officialWebsite: "https://www.tablemountain.net/", bookingUrl: "https://www.webtickets.co.za/v2/event.aspx?itemid=681080" },
-    { dayId: createdDays[0].id, name: "Camps Bay Beach Walk", nameAr: "المشي الصباحي على شاطئ Camps Bay", time: "04:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Camps+Bay+Beach", sortOrder: 3, addedBy: "إسراء", latitude: -33.9505, longitude: 18.3777 },
+    // Day 1 - Camps Bay arrival
+    { dayId: createdDays[0].id, name: "Camps Bay Beach", nameAr: "شاطئ كامبس باي", category: "تمشية", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Camps%20Bay%20Beach%20Cape%20Town", officialWebsite: "https://www.capetown.travel/neighbourhood/camps-bay/", bookingRequired: false },
+    { dayId: createdDays[0].id, name: "Paranga", nameAr: "مطعم بارانقا", category: "عشاء", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Paranga%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://paranga.co.za/", bookingRequired: true, bookingUrl: "https://paranga.co.za/", notes: "يفضل حجز" },
+    { dayId: createdDays[0].id, name: "The Codfather Seafood & Sushi", nameAr: "ذا كودفاذر", category: "عشاء", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=The%20Codfather%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://thecodfather.co.za/", bookingRequired: true, bookingUrl: "https://thecodfather.co.za/", notes: "يفضل حجز" },
+    { dayId: createdDays[0].id, name: "Mantra Cafe", nameAr: "مانترا كافيه", category: "غداء/كوفي", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Mantra%20Cafe%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://www.mantracafe.co.za/", bookingRequired: true, bookingUrl: "https://www.mantracafe.co.za/", notes: "يفضل حجز وقت الغروب" },
 
-    { dayId: createdDays[1].id, name: "Boulders Beach Penguins", nameAr: "شاطئ البطاريق - Boulders Beach", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Boulders+Beach+Penguins", sortOrder: 1, addedBy: "إسراء", latitude: -34.1969, longitude: 18.4510, bookingRequired: true, officialWebsite: "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony", bookingUrl: "https://www.sanparks.org/tickets/tickets.php" },
-    { dayId: createdDays[1].id, name: "Cape Point / Cape of Good Hope", nameAr: "رأس الرجاء الصالح - Cape Point", time: "12:00 PM", duration: "4 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Cape+Point", sortOrder: 2, addedBy: "سليمان", latitude: -34.3568, longitude: 18.4970, bookingRequired: true, officialWebsite: "https://capepoint.co.za/", bookingUrl: "https://www.sanparks.org/tickets/tickets.php" },
-    { dayId: createdDays[1].id, name: "Couple Photoshoot at Sunset", nameAr: "جلسة تصوير Couple Photoshoot وقت الغروب", time: "05:30 PM", duration: "1.5 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Camps+Bay+Beach", sortOrder: 3, addedBy: "سليمان", latitude: -33.9505, longitude: 18.3777, bookingRequired: true },
+    // Day 2 - Table Mountain + Kirstenbosch + Waterfront
+    { dayId: createdDays[1].id, name: "Table Mountain Aerial Cableway", nameAr: "تلفريك جبل الطاولة", category: "فعالية رئيسية", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Table%20Mountain%20Aerial%20Cableway%20Cape%20Town", officialWebsite: "https://www.tablemountain.net/plan-your-visit/buy-tickets", bookingRequired: true, bookingUrl: "https://www.webtickets.co.za/v2/event.aspx?itemid=681080", notes: "يفضل شراء التذاكر مسبقًا" },
+    { dayId: createdDays[1].id, name: "Kirstenbosch National Botanical Garden", nameAr: "حدائق كريستنبوش الوطنية", category: "حدائق", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Kirstenbosch%20National%20Botanical%20Garden%20Cape%20Town", officialWebsite: "https://www.sanbi.org/gardens/kirstenbosch/", bookingRequired: false, notes: "لا يلزم عادة، لكن التذاكر متاحة أونلاين" },
+    { dayId: createdDays[1].id, name: "V&A Waterfront", nameAr: "الووترفرونت", category: "تمشية/تسوق", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town", officialWebsite: "https://www.waterfront.co.za/", bookingRequired: false },
 
-    { dayId: createdDays[2].id, name: "Boat Tour from Waterfront", nameAr: "جولة قارب من الووترفرونت", time: "10:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.9036, longitude: 18.4208, bookingRequired: true },
-    { dayId: createdDays[2].id, name: "Bo-Kaap Colorful Houses", nameAr: "حي بو-كاب الملون", time: "01:00 PM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Bo-Kaap+Cape+Town", sortOrder: 2, addedBy: "إسراء", latitude: -33.9209, longitude: 18.4145 },
-    { dayId: createdDays[2].id, name: "Toboggan Summer Slide", nameAr: "الزحليقة الصيفية - Toboggan", time: "03:30 PM", duration: "1 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Cool+Runnings+Toboggan+Cape+Town", sortOrder: 3, addedBy: "سليمان", latitude: -34.0244, longitude: 18.4344 },
+    // Day 3 - Helicopter + Waterfront + Sea Point + Gold
+    { dayId: createdDays[2].id, name: "Sport Helicopters Cape Town", nameAr: "رحلة هليكوبتر", category: "هليكوبتر", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Sport%20Helicopters%20Cape%20Town%20V%26A%20Waterfront", officialWebsite: "https://sporthelicopterscapetown.co.za/", bookingRequired: true, bookingUrl: "https://sporthelicopterscapetown.co.za/", notes: "يفضل الحجز المبكر" },
+    { dayId: createdDays[2].id, name: "V&A Waterfront", nameAr: "تمشية الووترفرونت", category: "تمشية", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town", officialWebsite: "https://www.waterfront.co.za/", bookingRequired: false },
+    { dayId: createdDays[2].id, name: "Sea Point Promenade", nameAr: "ممشى سي بوينت", category: "تمشية مسائية", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Sea%20Point%20Promenade%20Cape%20Town", officialWebsite: "https://www.capetown.travel/neighbourhood/sea-point/", bookingRequired: false },
+    { dayId: createdDays[2].id, name: "GOLD Restaurant", nameAr: "مطعم GOLD - تجربة أفريقية", category: "عشاء", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Gold%20Restaurant%20Cape%20Town", officialWebsite: "https://goldrestaurant.co.za/", bookingRequired: true, bookingUrl: "https://www.dineplan.com/restaurants/gold-restaurant", notes: "يفضل قبلها بعدة أيام" },
 
-    { dayId: createdDays[3].id, name: "Atlantis Dunes Quad Biking", nameAr: "الدبابات - Atlantis Dunes", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Atlantis+Dunes+Cape+Town", sortOrder: 1, addedBy: "سليمان", latitude: -33.6280, longitude: 18.4690, bookingRequired: true, officialWebsite: "https://atlantisdunes.com/", bookingUrl: "https://atlantisdunes.com/" },
-    { dayId: createdDays[3].id, name: "V&A Waterfront Shopping", nameAr: "تسوق V&A Waterfront", time: "01:00 PM", duration: "3 ساعات", priority: "medium", mapUrl: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town", sortOrder: 2, addedBy: "إسراء", latitude: -33.9036, longitude: 18.4208 },
+    // Day 4 - Cape Peninsula + Penguins + Chapman's Peak + Atlantis Dunes + Toboggan
+    { dayId: createdDays[3].id, name: "Boulders Penguin Colony", nameAr: "محمية البطاريق", category: "بطاريق", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Boulders%20Penguin%20Colony%20Cape%20Town", officialWebsite: "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony", bookingRequired: true, bookingUrl: "https://www.sanparks.org/tickets/tickets.php", notes: "يفضل شراء التذاكر أونلاين" },
+    { dayId: createdDays[3].id, name: "Cape Point & Cape of Good Hope", nameAr: "كيب بوينت ورأس الرجاء الصالح", category: "طبيعة/إطلالة", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Cape%20Point%20Cape%20Town", officialWebsite: "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/cape-of-good-hope-cape-point", bookingRequired: true, bookingUrl: "https://www.sanparks.org/tickets/tickets.php", notes: "يفضل شراء التذاكر أونلاين" },
+    { dayId: createdDays[3].id, name: "Chapman's Peak Drive", nameAr: "طريق تشابمانز بيك الساحلي", category: "طريق ساحلي", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Chapman%27s%20Peak%20Drive%20Cape%20Town", officialWebsite: "https://www.chapmanspeakdrive.co.za/", bookingRequired: false, notes: "طريق برسوم عبور" },
+    { dayId: createdDays[3].id, name: "Atlantis Dunes", nameAr: "كثبان أتلانتس - دبابات/رمال", category: "دبابات/رمال", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Atlantis%20Dunes%20Cape%20Town", officialWebsite: "https://atlantisdunes.com/", bookingRequired: true, bookingUrl: "https://atlantisdunes.com/", notes: "يفضل الحجز + تصريح/رسوم محمية" },
+    { dayId: createdDays[3].id, name: "Cool Runnings Toboggan Park", nameAr: "كول رننقز - زحليقة", category: "Toboggan", sortOrder: 5, mapUrl: "https://www.google.com/maps/search/?api=1&query=Cool%20Runnings%20Cape%20Town", officialWebsite: "https://coolrunnings.capetown/", bookingRequired: true, bookingUrl: "https://coolrunnings-capetown.palisis.com/", notes: "يفضل الحجز للأوقات المفضلة" },
 
-    { dayId: createdDays[4].id, name: "Game Drive Safari", nameAr: "رحلة سفاري - Game Drive", time: "06:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Garden+Route+Game+Lodge", sortOrder: 1, addedBy: "سليمان", latitude: -33.9190, longitude: 21.7870, bookingRequired: true, officialWebsite: "https://www.botlierskop.co.za/", bookingUrl: "https://www.botlierskop.co.za/day-visitors/" },
-    { dayId: createdDays[4].id, name: "Nature Walk", nameAr: "جولة في الطبيعة", time: "04:00 PM", duration: "2 ساعة", priority: "medium", sortOrder: 2, addedBy: "إسراء", latitude: -33.9190, longitude: 21.7870 },
+    // Day 5 - Botlierskop safari
+    { dayId: createdDays[4].id, name: "Botlierskop Private Game Reserve", nameAr: "محمية بوتليرسكوب", category: "فندق/محمية", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay", officialWebsite: "https://www.botlierskop.co.za/", bookingRequired: false, bookingStatus: "booked", notes: "تم الحجز" },
 
-    { dayId: createdDays[5].id, name: "Cango Caves", nameAr: "كهوف كانجو - Cango Caves", time: "08:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Cango+Caves", sortOrder: 1, addedBy: "سليمان", latitude: -33.3942, longitude: 22.2136, bookingRequired: true, officialWebsite: "https://www.cango-caves.co.za/", bookingUrl: "https://www.cango-caves.co.za/" },
-    { dayId: createdDays[5].id, name: "Wilderness Kayaking", nameAr: "التجديف في نهر Wilderness", time: "02:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Wilderness+Kayaking", sortOrder: 2, addedBy: "إسراء", latitude: -33.9983, longitude: 22.5795 },
-    { dayId: createdDays[5].id, name: "Cloud Watching Wilderness", nameAr: "مشاهدة الغيوم والضباب في Wilderness", time: "05:00 PM", duration: "1 ساعة", priority: "medium", sortOrder: 3, addedBy: "إسراء", latitude: -33.9983, longitude: 22.5795 },
+    // Day 6 - Sunrise Safari + Mossel Bay + Dolphin Point + Wilderness
+    { dayId: createdDays[5].id, name: "Mossel Bay", nameAr: "موسيل باي - توقف خفيف", category: "توقف خفيف", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Mossel%20Bay%20South%20Africa", officialWebsite: "https://www.visitmosselbay.co.za/", bookingRequired: false },
+    { dayId: createdDays[5].id, name: "Dolphin Point Lookout", nameAr: "نقطة الدلافين", category: "إطلالة", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Dolphin%20Point%20Wilderness%20South%20Africa", bookingRequired: false },
+    { dayId: createdDays[5].id, name: "Salinas Beach Restaurant", nameAr: "مطعم سالينا بيتش", category: "عشاء", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Salinas%20Beach%20Restaurant%20Wilderness", officialWebsite: "https://www.salinas.co.za/", bookingRequired: false, notes: "لا يقبل حجز مسبق دائمًا - الوصول مبكرًا أفضل" },
 
-    { dayId: createdDays[6].id, name: "Monkey Land", nameAr: "حديقة القرود - Monkey Land", time: "09:00 AM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Monkeyland+Plettenberg+Bay", sortOrder: 1, addedBy: "إسراء", latitude: -33.9270, longitude: 23.4650, bookingRequired: true, officialWebsite: "https://www.monkeyland.co.za/", bookingUrl: "https://www.monkeyland.co.za/" },
-    { dayId: createdDays[6].id, name: "Birds of Eden", nameAr: "حديقة الطيور - Birds of Eden", time: "11:30 AM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Birds+of+Eden+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9290, longitude: 23.4620, bookingRequired: true, officialWebsite: "https://www.birdsofeden.co.za/", bookingUrl: "https://www.birdsofeden.co.za/" },
-    { dayId: createdDays[6].id, name: "Knysna Boat Cruise", nameAr: "جولة قارب كنيسنا - Knysna Boat", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Knysna+Waterfront", sortOrder: 3, addedBy: "سليمان", latitude: -34.0372, longitude: 23.0488, bookingRequired: true, officialWebsite: "https://www.knysnafeatherbed.com/", bookingUrl: "https://www.knysnafeatherbed.com/book-now/" },
+    // Day 7A - Sedgefield + Wild Oats + Knysna + boat
+    { dayId: createdDays[6].id, name: "Wild Oats Community Farmers Market", nameAr: "سوق وايلد أوتس", category: "سوق", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Wild%20Oats%20Community%20Farmers%20Market%20Sedgefield", officialWebsite: "https://www.wildoatsmarket.co.za/", bookingRequired: false, notes: "فقط السبت صباحًا" },
+    { dayId: createdDays[6].id, name: "Knysna Lagoon Charters", nameAr: "قارب لاقون كنيسنا", category: "قارب", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Lagoon%20Charters", officialWebsite: "https://knysnalagooncharters.co.za/", bookingRequired: true, bookingUrl: "https://knysnalagooncharters.co.za/", notes: "يفضل الحجز" },
+    { dayId: createdDays[6].id, name: "Knysna Heads", nameAr: "رؤوس كنيسنا", category: "إطلالة", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Heads", officialWebsite: "https://www.visitknysna.co.za/experiences/nature-wildlife/the-knysna-heads/", bookingRequired: false },
+    { dayId: createdDays[6].id, name: "Knysna Waterfront", nameAr: "واجهة كنيسنا البحرية", category: "تمشية/عشاء", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Waterfront", officialWebsite: "https://www.visitknysna.co.za/", bookingRequired: false },
 
-    { dayId: createdDays[7].id, name: "Tsitsikamma National Park", nameAr: "تسيتسيكاما National Park + Bungy Bridge", time: "08:00 AM", duration: "يوم كامل", priority: "high", mapUrl: "https://maps.google.com/?q=Tsitsikamma+National+Park", sortOrder: 1, addedBy: "سليمان", latitude: -33.9716, longitude: 23.8908, bookingRequired: true, officialWebsite: "https://www.sanparks.org/", bookingUrl: "https://www.sanparks.org/" },
-    { dayId: createdDays[7].id, name: "Elephant Sanctuary", nameAr: "حديقة الفيلة", time: "02:00 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Elephant+Sanctuary+Plettenberg+Bay", sortOrder: 2, addedBy: "إسراء", latitude: -33.9546, longitude: 23.3774, bookingRequired: true, officialWebsite: "https://www.elephantsanctuary.co.za/", bookingUrl: "https://www.elephantsanctuary.co.za/booking/" },
+    // Day 7B - Sedgefield + Wild Oats + Knysna without boat
+    { dayId: createdDays[7].id, name: "Wild Oats Community Farmers Market", nameAr: "سوق وايلد أوتس", category: "سوق", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Wild%20Oats%20Community%20Farmers%20Market%20Sedgefield", officialWebsite: "https://www.wildoatsmarket.co.za/", bookingRequired: false, notes: "فقط السبت صباحًا" },
+    { dayId: createdDays[7].id, name: "Knysna Waterfront", nameAr: "واجهة كنيسنا البحرية", category: "تمشية/غداء", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Waterfront", officialWebsite: "https://www.visitknysna.co.za/", bookingRequired: false },
+    { dayId: createdDays[7].id, name: "Knysna Heads", nameAr: "رؤوس كنيسنا", category: "إطلالة", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Heads", officialWebsite: "https://www.visitknysna.co.za/experiences/nature-wildlife/the-knysna-heads/", bookingRequired: false },
 
-    { dayId: createdDays[8].id, name: "Sky Diving Plettenberg Bay", nameAr: "القفز المظلي - Sky Diving", time: "09:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Skydive+Plettenberg+Bay", sortOrder: 1, addedBy: "سليمان", latitude: -34.0880, longitude: 23.3280, bookingRequired: true, officialWebsite: "https://www.skydiveplettenbergbay.com/", bookingUrl: "https://www.skydiveplettenbergbay.com/" },
-    { dayId: createdDays[8].id, name: "Zipline Adventure", nameAr: "زيبلاين - Zipline", time: "02:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Tsitsikamma+Zipline", sortOrder: 2, addedBy: "سليمان", latitude: -33.9500, longitude: 23.8500, bookingRequired: true, officialWebsite: "https://www.canopytour.co.za/", bookingUrl: "https://www.canopytour.co.za/book-now/" },
-    { dayId: createdDays[8].id, name: "Garden Route Scenic Drive", nameAr: "أجمل طريق في العالم - جاردن روت", time: "04:00 PM", duration: "2 ساعة", priority: "high", sortOrder: 3, addedBy: "إسراء", latitude: -33.9830, longitude: 22.5000 },
+    // Day 8 - Monkeyland + Birds of Eden + Bungy + Zipline
+    { dayId: createdDays[8].id, name: "Monkeyland Primate Sanctuary", nameAr: "حديقة القرود", category: "حديقة", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Monkeyland%20Primate%20Sanctuary%20Plettenberg%20Bay", officialWebsite: "https://www.monkeyland.co.za/", bookingRequired: true, bookingUrl: "https://www.monkeyland.co.za/", notes: "يفضل أونلاين" },
+    { dayId: createdDays[8].id, name: "Birds of Eden", nameAr: "حديقة الطيور", category: "حديقة", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Birds%20of%20Eden%20Plettenberg%20Bay", officialWebsite: "https://www.birdsofeden.co.za/", bookingRequired: true, bookingUrl: "https://www.birdsofeden.co.za/", notes: "يفضل أونلاين" },
+    { dayId: createdDays[8].id, name: "Bloukrans Bungy", nameAr: "بانجي بلوكرانس", category: "Bungy / Skywalk", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Bloukrans%20Bungy%20South%20Africa", officialWebsite: "https://bloukransbungy.com/", bookingRequired: true, bookingUrl: "https://bloukransbungy.activitar.com/", notes: "ضروري تقريبًا" },
+    { dayId: createdDays[8].id, name: "Tsitsikamma Canopy Tour", nameAr: "زيبلاين تسيتسيكاما", category: "Zipline", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Tsitsikamma%20Canopy%20Tour%20Storms%20River", officialWebsite: "https://www.canopytour.co.za/locations/tsitsikamma/", bookingRequired: true, bookingUrl: "https://www.canopytour.co.za/locations/tsitsikamma/", notes: "يفضل الحجز" },
 
-    { dayId: createdDays[9].id, name: "Franschhoek Wine Tram", nameAr: "ترام فرانشوك - Franschhoek Wine Tram", time: "10:00 AM", duration: "5 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Franschhoek+Wine+Tram", sortOrder: 1, addedBy: "سليمان", latitude: -33.9130, longitude: 19.1170, bookingRequired: true, officialWebsite: "https://winetram.co.za/", bookingUrl: "https://winetram.co.za/" },
-    { dayId: createdDays[9].id, name: "Canal Walk Shopping", nameAr: "التسوق في Canal Walk", time: "05:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Canal+Walk+Shopping+Centre", sortOrder: 2, addedBy: "إسراء", latitude: -33.8935, longitude: 18.5126 },
+    // Day 9 - Wilderness Beach + Kayaking + Spa
+    { dayId: createdDays[9].id, name: "Wilderness Beach", nameAr: "شاطئ ويلدرنس", category: "شاطئ", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Wilderness%20Beach%20South%20Africa", officialWebsite: "https://www.visitgeorge.co.za/regions/wilderness/", bookingRequired: false },
+    { dayId: createdDays[9].id, name: "Kaaimans Adventures", nameAr: "كاياك كاايمانز", category: "Kayaking", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Kaaimans%20Adventures%20Wilderness", officialWebsite: "https://kaaimansadventures.com/", bookingRequired: true, bookingUrl: "https://kaaimansadventures.com/", notes: "يفضل التواصل/الحجز" },
+    { dayId: createdDays[9].id, name: "Views Boutique Hotel & Spa", nameAr: "سبا فيوز", category: "Spa", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Views%20Boutique%20Hotel%20Spa%20Wilderness", officialWebsite: "https://www.viewshotel.co.za/", bookingRequired: true, bookingUrl: "https://www.viewshotel.co.za/", notes: "يفضل التنسيق مع الفندق" },
+    { dayId: createdDays[9].id, name: "The Girls Restaurant", nameAr: "مطعم ذا قيرلز", category: "عشاء", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=The%20Girls%20Restaurant%20Wilderness", officialWebsite: "https://www.thegirls.co.za/", bookingRequired: true, bookingUrl: "https://www.thegirls.co.za/", notes: "يفضل الحجز" },
 
-    { dayId: createdDays[10].id, name: "Old Biscuit Mill Market", nameAr: "Old Biscuit Mill - Neighbourgoods Market", time: "09:00 AM", duration: "3 ساعات", priority: "high", mapUrl: "https://maps.google.com/?q=Old+Biscuit+Mill+Woodstock", sortOrder: 1, addedBy: "إسراء", latitude: -33.9282, longitude: 18.4494 },
-    { dayId: createdDays[10].id, name: "Cableway Sunset Ride", nameAr: "Cableway Sunset Ride", time: "04:30 PM", duration: "2 ساعة", priority: "high", mapUrl: "https://maps.google.com/?q=Table+Mountain+Cableway", sortOrder: 2, addedBy: "سليمان", latitude: -33.9575, longitude: 18.4034, bookingRequired: true, officialWebsite: "https://www.tablemountain.net/", bookingUrl: "https://www.webtickets.co.za/v2/event.aspx?itemid=681080" },
-    { dayId: createdDays[10].id, name: "Long Street Cafes", nameAr: "كافيهات Long Street", time: "07:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Long+Street+Cape+Town", sortOrder: 3, addedBy: "إسراء", latitude: -33.9216, longitude: 18.4164 },
+    // Day 10 - Hermanus
+    { dayId: createdDays[10].id, name: "Hermanus Whale Watchers", nameAr: "قارب مشاهدة الحيتان", category: "قارب", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Whale%20Watchers", officialWebsite: "https://hermanuswhalewatchers.co.za/", bookingRequired: true, bookingUrl: "https://hermanuswhalewatchers.co.za/", notes: "أبريل خارج موسم الحيتان الرئيسي" },
+    { dayId: createdDays[10].id, name: "Southern Right Charters", nameAr: "ساذرن رايت - بديل للقارب", category: "بديل للقارب", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Southern%20Right%20Charters%20Hermanus", officialWebsite: "https://www.southernrightcharters.co.za/", bookingRequired: true, bookingUrl: "https://www.southernrightcharters.co.za/" },
+    { dayId: createdDays[10].id, name: "Bientang's Cave Restaurant", nameAr: "مطعم بينتانقز كيف", category: "غداء", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Bientang%27s%20Cave%20Restaurant%20Hermanus", officialWebsite: "https://bientangscave.com/", bookingRequired: true, bookingUrl: "https://bientangscave.com/", notes: "يفضل الحجز" },
+    { dayId: createdDays[10].id, name: "Cliff Path / Cliff Walk Hermanus", nameAr: "ممشى الهيرمانوس الساحلي", category: "تمشية", sortOrder: 4, mapUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Cliff%20Path", officialWebsite: "https://www.hermanus.co.za/", bookingRequired: false },
 
-    { dayId: createdDays[11].id, name: "Greenmarket Square", nameAr: "ساحة Greenmarket Square", time: "10:00 AM", duration: "1.5 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Greenmarket+Square+Cape+Town", sortOrder: 1, addedBy: "إسراء", latitude: -33.9217, longitude: 18.4191 },
-    { dayId: createdDays[11].id, name: "Mojo Market", nameAr: "سوق Mojo Market", time: "12:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Mojo+Market+Sea+Point", sortOrder: 2, addedBy: "إسراء", latitude: -33.9164, longitude: 18.3923 },
-    { dayId: createdDays[11].id, name: "Norval Foundation Sculpture Garden", nameAr: "Norval Foundation Sculpture Garden", time: "03:00 PM", duration: "2 ساعة", priority: "medium", mapUrl: "https://maps.google.com/?q=Norval+Foundation+Cape+Town", sortOrder: 3, addedBy: "سليمان", latitude: -34.0183, longitude: 18.4440 },
+    // Day 11 - Canal Walk + Sea Point
+    { dayId: createdDays[11].id, name: "Canal Walk Shopping Centre", nameAr: "كانال ووك مول", category: "تسوق", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Canal%20Walk%20Shopping%20Centre%20Cape%20Town", officialWebsite: "https://canalwalk.co.za/", bookingRequired: false },
+    { dayId: createdDays[11].id, name: "Sea Point Promenade", nameAr: "ممشى سي بوينت", category: "تمشية", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Sea%20Point%20Promenade%20Cape%20Town", officialWebsite: "https://www.capetown.travel/neighbourhood/sea-point/", bookingRequired: false },
+    { dayId: createdDays[11].id, name: "Mojo Market", nameAr: "سوق موجو", category: "كوفي/سوق/عشاء بديل", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=Mojo%20Market%20Sea%20Point", officialWebsite: "https://mojomarket.co.za/", bookingRequired: false },
+
+    // Day 12 - Departure
+    { dayId: createdDays[12].id, name: "Greenmarket Square", nameAr: "ساحة جرين ماركت", category: "سوق", sortOrder: 1, mapUrl: "https://www.google.com/maps/search/?api=1&query=Greenmarket%20Square%20Cape%20Town", officialWebsite: "https://www.southafrica.net/gl/en/travel/article/cape-town-s-greenmarket-square", bookingRequired: false },
+    { dayId: createdDays[12].id, name: "Old Biscuit Mill", nameAr: "أولد بسكت ميل", category: "سوق/مطاعم", sortOrder: 2, mapUrl: "https://www.google.com/maps/search/?api=1&query=Old%20Biscuit%20Mill%20Cape%20Town", officialWebsite: "https://theoldbiscuitmill.co.za/", bookingRequired: false },
+    { dayId: createdDays[12].id, name: "V&A Waterfront", nameAr: "الووترفرونت - ختام بديل", category: "ختام بديل", sortOrder: 3, mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town", officialWebsite: "https://www.waterfront.co.za/", bookingRequired: false },
   ];
 
   for (const a of activitiesData) {
     await storage.createActivity(a);
   }
 
-  const restaurantsData = [
-    { dayId: createdDays[0].id, name: "Gold Restaurant", nameAr: "مطعم Gold - تجربة أفريقية + عرض فلكلوري", type: "African Experience", typeAr: "تجربة أفريقية", mapUrl: "https://maps.google.com/?q=Gold+Restaurant+Cape+Town", sortOrder: 1, bookingRequired: true, officialWebsite: "https://goldrestaurant.co.za/", bookingUrl: "https://goldrestaurant.co.za/" },
-    { dayId: createdDays[0].id, name: "Ocean Basket", nameAr: "أوشن باسكت - Waterfront", type: "Seafood", typeAr: "مأكولات بحرية", mapUrl: "https://maps.google.com/?q=Ocean+Basket+Waterfront+Cape+Town", sortOrder: 2 },
-
-    { dayId: createdDays[1].id, name: "Jerry's Burger Bar", nameAr: "Jerry's Burger Bar - Heritage Square", type: "Burgers", typeAr: "برجر", mapUrl: "https://maps.google.com/?q=Jerry's+Burger+Bar+Cape+Town", sortOrder: 1 },
-    { dayId: createdDays[1].id, name: "Col'Cacchio", nameAr: "Col'Cacchio - V&A Waterfront (حلال)", type: "Italian", typeAr: "إيطالي", mapUrl: "https://maps.google.com/?q=Col'Cacchio+V%26A+Waterfront", sortOrder: 2 },
-
-    { dayId: createdDays[2].id, name: "Coco Safar", nameAr: "كوكو صفار - Sea Point", type: "Cafe", typeAr: "كافيه", mapUrl: "https://maps.google.com/?q=Coco+Safar+Sea+Point", sortOrder: 1, officialWebsite: "https://www.cocosafar.com/", bookingUrl: "https://www.cocosafar.com/" },
-    { dayId: createdDays[2].id, name: "Bootlegger Coffee Company", nameAr: "Bootlegger Coffee Company", type: "Coffee", typeAr: "قهوة", mapUrl: "https://maps.google.com/?q=Bootlegger+Coffee+Cape+Town", sortOrder: 2 },
-
-    { dayId: createdDays[3].id, name: "The Company's Garden Restaurant", nameAr: "The Company's Garden Restaurant", type: "Cafe & Garden", typeAr: "كافيه وحديقة", mapUrl: "https://maps.google.com/?q=The+Company's+Garden+Restaurant+Cape+Town", sortOrder: 1 },
-
-    { dayId: createdDays[4].id, name: "Lodge Restaurant", nameAr: "مطعم اللودج", type: "African Cuisine", typeAr: "مطبخ أفريقي", sortOrder: 1 },
-
-    { dayId: createdDays[5].id, name: "Pomodoro Restaurant", nameAr: "مطعم بومودورو - Wilderness", type: "Italian", typeAr: "إيطالي", mapUrl: "https://maps.google.com/?q=Pomodoro+Wilderness", sortOrder: 1 },
-    { dayId: createdDays[5].id, name: "Salinas Beach Restaurant", nameAr: "مطعم Salinas Beach", type: "Beach Restaurant", typeAr: "مطعم شاطئي", mapUrl: "https://maps.google.com/?q=Salinas+Beach+Restaurant", sortOrder: 2 },
-
-    { dayId: createdDays[6].id, name: "Enrico Restaurant", nameAr: "مطعم إنريكو - على البحر", type: "Mediterranean", typeAr: "متوسطي", mapUrl: "https://maps.google.com/?q=Enrico+Restaurant+Keurboomstrand", sortOrder: 1 },
-    { dayId: createdDays[6].id, name: "Zinzi Restaurant", nameAr: "مطعم Zinzi", type: "Fine Dining", typeAr: "مطعم فاخر", mapUrl: "https://maps.google.com/?q=Zinzi+Restaurant+Plettenberg+Bay", sortOrder: 2, bookingRequired: true },
-
-    { dayId: createdDays[7].id, name: "Peppermill Restaurant", nameAr: "مطعم Peppermill", type: "International", typeAr: "عالمي", mapUrl: "https://maps.google.com/?q=Peppermill+Restaurant", sortOrder: 1 },
-    { dayId: createdDays[7].id, name: "Ilali Restaurant", nameAr: "مطعم Ilali", type: "Local Cuisine", typeAr: "مطبخ محلي", mapUrl: "https://maps.google.com/?q=Ilali+Restaurant", sortOrder: 2 },
-
-    { dayId: createdDays[9].id, name: "Eastern Food Bazaar", nameAr: "Eastern Food Bazaar", type: "Street Food", typeAr: "طعام شارع", mapUrl: "https://maps.google.com/?q=Eastern+Food+Bazaar+Cape+Town", sortOrder: 1 },
-    { dayId: createdDays[9].id, name: "Nineteen 89", nameAr: "مطعم Nineteen 89", type: "Contemporary", typeAr: "معاصر", mapUrl: "https://maps.google.com/?q=Nineteen+89+Cape+Town", sortOrder: 2 },
-
-    { dayId: createdDays[10].id, name: "Moro Gelato", nameAr: "Moro Gelato - Long Street", type: "Dessert", typeAr: "حلويات", mapUrl: "https://maps.google.com/?q=Moro+Gelato+Long+Street+Cape+Town", sortOrder: 1 },
-    { dayId: createdDays[10].id, name: "Trinity Premium Coffee", nameAr: "Trinity Premium Coffee", type: "Coffee", typeAr: "قهوة", mapUrl: "https://maps.google.com/?q=Trinity+Premium+Coffee+Cape+Town", sortOrder: 2 },
-
-    { dayId: createdDays[11].id, name: "The Pot Luck Club", nameAr: "The Pot Luck Club", type: "Tapas", typeAr: "تاباس", mapUrl: "https://maps.google.com/?q=The+Pot+Luck+Club+Cape+Town", sortOrder: 1, bookingRequired: true, officialWebsite: "https://thepotluckclub.co.za/", bookingUrl: "https://thepotluckclub.co.za/" },
+  // Places database (master reference for admin search)
+  const placesData = [
+    { name: "Table Mountain Aerial Cableway", nameAr: "تلفريك جبل الطاولة", category: "فعالية رئيسية", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Table%20Mountain%20Aerial%20Cableway%20Cape%20Town", officialWebsite: "https://www.tablemountain.net/plan-your-visit/buy-tickets", bookingUrl: "https://www.webtickets.co.za/v2/event.aspx?itemid=681080", bookingRequired: true },
+    { name: "Kirstenbosch National Botanical Garden", nameAr: "حدائق كريستنبوش", category: "حدائق", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Kirstenbosch%20National%20Botanical%20Garden%20Cape%20Town", officialWebsite: "https://www.sanbi.org/gardens/kirstenbosch/", bookingRequired: false },
+    { name: "V&A Waterfront", nameAr: "الووترفرونت", category: "تمشية/تسوق", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town", officialWebsite: "https://www.waterfront.co.za/", bookingRequired: false },
+    { name: "Sport Helicopters Cape Town", nameAr: "رحلة هليكوبتر", category: "هليكوبتر", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Sport%20Helicopters%20Cape%20Town%20V%26A%20Waterfront", officialWebsite: "https://sporthelicopterscapetown.co.za/", bookingUrl: "https://sporthelicopterscapetown.co.za/", bookingRequired: true },
+    { name: "Sea Point Promenade", nameAr: "ممشى سي بوينت", category: "تمشية", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Sea%20Point%20Promenade%20Cape%20Town", officialWebsite: "https://www.capetown.travel/neighbourhood/sea-point/", bookingRequired: false },
+    { name: "GOLD Restaurant", nameAr: "مطعم GOLD", category: "عشاء", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Gold%20Restaurant%20Cape%20Town", officialWebsite: "https://goldrestaurant.co.za/", bookingUrl: "https://www.dineplan.com/restaurants/gold-restaurant", bookingRequired: true },
+    { name: "Boulders Penguin Colony", nameAr: "محمية البطاريق", category: "بطاريق", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Boulders%20Penguin%20Colony%20Cape%20Town", officialWebsite: "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony", bookingUrl: "https://www.sanparks.org/tickets/tickets.php", bookingRequired: true },
+    { name: "Cape Point & Cape of Good Hope", nameAr: "كيب بوينت ورأس الرجاء الصالح", category: "طبيعة/إطلالة", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Cape%20Point%20Cape%20Town", officialWebsite: "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/cape-of-good-hope-cape-point", bookingUrl: "https://www.sanparks.org/tickets/tickets.php", bookingRequired: true },
+    { name: "Chapman's Peak Drive", nameAr: "طريق تشابمانز بيك", category: "طريق ساحلي", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Chapman%27s%20Peak%20Drive%20Cape%20Town", officialWebsite: "https://www.chapmanspeakdrive.co.za/", bookingRequired: false },
+    { name: "Atlantis Dunes", nameAr: "كثبان أتلانتس", category: "دبابات/رمال", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Atlantis%20Dunes%20Cape%20Town", officialWebsite: "https://atlantisdunes.com/", bookingUrl: "https://atlantisdunes.com/", bookingRequired: true },
+    { name: "Cool Runnings Toboggan Park", nameAr: "كول رننقز", category: "Toboggan", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Cool%20Runnings%20Cape%20Town", officialWebsite: "https://coolrunnings.capetown/", bookingUrl: "https://coolrunnings-capetown.palisis.com/", bookingRequired: true },
+    { name: "Camps Bay Beach", nameAr: "شاطئ كامبس باي", category: "شاطئ", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Camps%20Bay%20Beach%20Cape%20Town", officialWebsite: "https://www.capetown.travel/neighbourhood/camps-bay/", bookingRequired: false },
+    { name: "Paranga", nameAr: "مطعم بارانقا", category: "عشاء", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Paranga%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://paranga.co.za/", bookingRequired: true },
+    { name: "The Codfather Seafood & Sushi", nameAr: "ذا كودفاذر", category: "عشاء", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=The%20Codfather%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://thecodfather.co.za/", bookingRequired: true },
+    { name: "Mantra Cafe", nameAr: "مانترا كافيه", category: "كوفي", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mantra%20Cafe%20Camps%20Bay%20Cape%20Town", officialWebsite: "https://www.mantracafe.co.za/", bookingRequired: true },
+    { name: "Botlierskop Private Game Reserve", nameAr: "محمية بوتليرسكوب", category: "محمية/سفاري", city: "Mossel Bay", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay", officialWebsite: "https://www.botlierskop.co.za/", bookingRequired: false },
+    { name: "Mossel Bay", nameAr: "موسيل باي", category: "مدينة", city: "Mossel Bay", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mossel%20Bay%20South%20Africa", officialWebsite: "https://www.visitmosselbay.co.za/", bookingRequired: false },
+    { name: "Dolphin Point Lookout", nameAr: "نقطة الدلافين", category: "إطلالة", city: "Wilderness", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Dolphin%20Point%20Wilderness%20South%20Africa", bookingRequired: false },
+    { name: "Salinas Beach Restaurant", nameAr: "مطعم سالينا بيتش", category: "عشاء", city: "Wilderness", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Salinas%20Beach%20Restaurant%20Wilderness", officialWebsite: "https://www.salinas.co.za/", bookingRequired: false },
+    { name: "Wild Oats Community Farmers Market", nameAr: "سوق وايلد أوتس", category: "سوق", city: "Sedgefield", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Wild%20Oats%20Community%20Farmers%20Market%20Sedgefield", officialWebsite: "https://www.wildoatsmarket.co.za/", bookingRequired: false },
+    { name: "Knysna Lagoon Charters", nameAr: "قارب لاقون كنيسنا", category: "قارب", city: "Knysna", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Lagoon%20Charters", officialWebsite: "https://knysnalagooncharters.co.za/", bookingUrl: "https://knysnalagooncharters.co.za/", bookingRequired: true },
+    { name: "Knysna Heads", nameAr: "رؤوس كنيسنا", category: "إطلالة", city: "Knysna", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Heads", officialWebsite: "https://www.visitknysna.co.za/experiences/nature-wildlife/the-knysna-heads/", bookingRequired: false },
+    { name: "Knysna Waterfront", nameAr: "واجهة كنيسنا", category: "تمشية", city: "Knysna", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Waterfront", officialWebsite: "https://www.visitknysna.co.za/", bookingRequired: false },
+    { name: "Monkeyland Primate Sanctuary", nameAr: "حديقة القرود", category: "حديقة", city: "Plettenberg Bay", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Monkeyland%20Primate%20Sanctuary%20Plettenberg%20Bay", officialWebsite: "https://www.monkeyland.co.za/", bookingUrl: "https://www.monkeyland.co.za/", bookingRequired: true },
+    { name: "Birds of Eden", nameAr: "حديقة الطيور", category: "حديقة", city: "Plettenberg Bay", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Birds%20of%20Eden%20Plettenberg%20Bay", officialWebsite: "https://www.birdsofeden.co.za/", bookingUrl: "https://www.birdsofeden.co.za/", bookingRequired: true },
+    { name: "Bloukrans Bungy", nameAr: "بانجي بلوكرانس", category: "Bungy", city: "Tsitsikamma", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Bloukrans%20Bungy%20South%20Africa", officialWebsite: "https://bloukransbungy.com/", bookingUrl: "https://bloukransbungy.activitar.com/", bookingRequired: true },
+    { name: "Tsitsikamma Canopy Tour", nameAr: "زيبلاين تسيتسيكاما", category: "Zipline", city: "Storms River", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Tsitsikamma%20Canopy%20Tour%20Storms%20River", officialWebsite: "https://www.canopytour.co.za/locations/tsitsikamma/", bookingUrl: "https://www.canopytour.co.za/locations/tsitsikamma/", bookingRequired: true },
+    { name: "Wilderness Beach", nameAr: "شاطئ ويلدرنس", category: "شاطئ", city: "Wilderness", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Wilderness%20Beach%20South%20Africa", officialWebsite: "https://www.visitgeorge.co.za/regions/wilderness/", bookingRequired: false },
+    { name: "Kaaimans Adventures", nameAr: "كاياك كاايمانز", category: "Kayaking", city: "Wilderness", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Kaaimans%20Adventures%20Wilderness", officialWebsite: "https://kaaimansadventures.com/", bookingUrl: "https://kaaimansadventures.com/", bookingRequired: true },
+    { name: "The Girls Restaurant", nameAr: "مطعم ذا قيرلز", category: "عشاء", city: "Wilderness", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=The%20Girls%20Restaurant%20Wilderness", officialWebsite: "https://www.thegirls.co.za/", bookingRequired: true },
+    { name: "Hermanus Whale Watchers", nameAr: "قارب مشاهدة الحيتان", category: "قارب", city: "Hermanus", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Whale%20Watchers", officialWebsite: "https://hermanuswhalewatchers.co.za/", bookingUrl: "https://hermanuswhalewatchers.co.za/", bookingRequired: true },
+    { name: "Southern Right Charters", nameAr: "ساذرن رايت", category: "قارب", city: "Hermanus", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Southern%20Right%20Charters%20Hermanus", officialWebsite: "https://www.southernrightcharters.co.za/", bookingUrl: "https://www.southernrightcharters.co.za/", bookingRequired: true },
+    { name: "Bientang's Cave Restaurant", nameAr: "مطعم بينتانقز كيف", category: "غداء", city: "Hermanus", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Bientang%27s%20Cave%20Restaurant%20Hermanus", officialWebsite: "https://bientangscave.com/", bookingRequired: true },
+    { name: "Cliff Path Hermanus", nameAr: "ممشى هيرمانوس", category: "تمشية", city: "Hermanus", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Cliff%20Path", officialWebsite: "https://www.hermanus.co.za/", bookingRequired: false },
+    { name: "Canal Walk Shopping Centre", nameAr: "كانال ووك مول", category: "تسوق", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Canal%20Walk%20Shopping%20Centre%20Cape%20Town", officialWebsite: "https://canalwalk.co.za/", bookingRequired: false },
+    { name: "Mojo Market", nameAr: "سوق موجو", category: "سوق/كوفي", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mojo%20Market%20Sea%20Point", officialWebsite: "https://mojomarket.co.za/", bookingRequired: false },
+    { name: "Greenmarket Square", nameAr: "ساحة جرين ماركت", category: "سوق", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Greenmarket%20Square%20Cape%20Town", officialWebsite: "https://www.southafrica.net/gl/en/travel/article/cape-town-s-greenmarket-square", bookingRequired: false },
+    { name: "Old Biscuit Mill", nameAr: "أولد بسكت ميل", category: "سوق/مطاعم", city: "Cape Town", googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Old%20Biscuit%20Mill%20Cape%20Town", officialWebsite: "https://theoldbiscuitmill.co.za/", bookingRequired: false },
   ];
 
-  for (const r of restaurantsData) {
-    await storage.createRestaurant(r);
+  for (const p of placesData) {
+    await storage.createPlace(p);
   }
 
-  log("Database seeded successfully!", "seed");
+  log("Database seeded successfully with complete itinerary data!", "seed");
 }

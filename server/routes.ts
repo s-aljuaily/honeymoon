@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertActivitySchema, insertRestaurantSchema, insertPlaceSchema } from "@shared/schema";
+import { insertActivitySchema, insertRestaurantSchema, insertPlaceSchema, insertScheduleItemSchema } from "@shared/schema";
 import { ZodError } from "zod";
 
 function handleZodError(res: any, error: unknown) {
@@ -199,6 +199,35 @@ export async function registerRoutes(
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ message: "Invalid place ID" });
     await storage.deletePlace(id);
+    res.status(204).send();
+  });
+
+  app.get("/api/schedule-items", async (_req, res) => {
+    const allItems = await storage.getAllScheduleItems();
+    res.json(allItems);
+  });
+
+  app.get("/api/days/:dayId/schedule-items", async (req, res) => {
+    const dayId = parseInt(req.params.dayId);
+    if (isNaN(dayId)) return res.status(400).json({ message: "Invalid day ID" });
+    const items = await storage.getScheduleItemsByDay(dayId);
+    res.json(items);
+  });
+
+  app.post("/api/schedule-items", async (req, res) => {
+    try {
+      const validated = insertScheduleItemSchema.parse(req.body);
+      const item = await storage.createScheduleItem(validated);
+      res.status(201).json(item);
+    } catch (error) {
+      handleZodError(res, error);
+    }
+  });
+
+  app.delete("/api/schedule-items/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid schedule item ID" });
+    await storage.deleteScheduleItem(id);
     res.status(204).send();
   });
 
