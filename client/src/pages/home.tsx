@@ -1,10 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import {
   MapPin, Plane, BedDouble, Clock, CalendarDays, ChevronDown,
   ExternalLink, Heart, Settings, Ticket, Globe, Building2, Route,
-  CheckCircle2, AlertTriangle, Compass, Calendar, ChevronLeft
+  CheckCircle2, AlertTriangle, Compass, Calendar, ChevronLeft, Check
 } from "lucide-react";
 import type { Day, Hotel as HotelType, Activity, Restaurant, ScheduleItem } from "@shared/schema";
 
@@ -67,6 +68,16 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
   isExpanded: boolean;
   onToggle: () => void;
 }) {
+  const toggleScheduleComplete = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      await apiRequest("PATCH", `/api/schedule-items/${id}`, { completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+    },
+  });
+
   const color = getDayRegionColor(day.dayNumber);
   const bookingNeeded = activities.filter(a => a.bookingRequired);
   const bookedCount = bookingNeeded.filter(a => a.bookingStatus === "booked").length;
@@ -113,9 +124,23 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
               <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2">الجدول الزمني</p>
               <div className="space-y-1.5">
                 {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
-                  <div key={item.id} className="flex items-start gap-2 text-xs">
-                    <span className="shrink-0 w-20 text-[11px] font-medium text-slate-500 text-left" dir="ltr">{item.timeSlot}</span>
-                    <span className="text-slate-700">{item.descriptionAr}</span>
+                  <div key={item.id} className="flex items-center gap-2 text-xs">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); toggleScheduleComplete.mutate({ id: item.id, completed: !item.completed }); }}
+                      className={`shrink-0 w-4 h-4 rounded-full border-2 flex items-center justify-center transition ${item.completed ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-green-400"}`}
+                      data-testid={`toggle-schedule-${item.id}`}
+                    >
+                      {item.completed && <Check className="w-2.5 h-2.5" />}
+                    </button>
+                    <span className="shrink-0 w-16 text-[11px] font-medium text-slate-500 text-left" dir="ltr">{item.timeSlot}</span>
+                    {item.mapUrl ? (
+                      <a href={item.mapUrl} target="_blank" rel="noreferrer" className={`flex items-center gap-1 ${item.completed ? "line-through text-slate-400" : "text-sky-700 hover:text-sky-800 underline decoration-sky-300 underline-offset-2"}`} data-testid={`schedule-link-${item.id}`}>
+                        <MapPin className="w-3 h-3 shrink-0 text-sky-500" />
+                        {item.descriptionAr}
+                      </a>
+                    ) : (
+                      <span className={item.completed ? "line-through text-slate-400" : "text-slate-700"}>{item.descriptionAr}</span>
+                    )}
                   </div>
                 ))}
               </div>

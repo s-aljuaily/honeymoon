@@ -1,6 +1,6 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -163,6 +163,9 @@ function AddToDayDialog({ place, days, onClose }: { place: Place; days: Day[]; o
   const [addType, setAddType] = useState<"activity" | "restaurant">(
     restaurantCategories.includes(place.category || "") ? "restaurant" : "activity"
   );
+  const [showSuccess, setShowSuccess] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => { return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }; }, []);
 
   const addMutation = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -172,8 +175,9 @@ function AddToDayDialog({ place, days, onClose }: { place: Place; days: Day[]; o
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
       queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
-      toast({ title: `تمت إضافة ${place.nameAr} بنجاح` });
-      onClose();
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+      setShowSuccess(true);
+      timeoutRef.current = setTimeout(() => { onClose(); }, 1200);
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
   });
@@ -215,71 +219,85 @@ function AddToDayDialog({ place, days, onClose }: { place: Place; days: Day[]; o
     }
   };
 
+  const selectedDay = availableDays.find(d => d.id === selectedDayId);
+
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl" dir="rtl" onClick={(e) => e.stopPropagation()} data-testid="add-to-day-dialog">
-        <div className="p-4 border-b border-stone-100 flex items-center justify-between">
-          <h3 className="font-bold text-sm text-slate-800">إضافة للبرنامج</h3>
-          <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded-lg" data-testid="close-add-dialog">
-            <X className="w-4 h-4 text-slate-400" />
-          </button>
-        </div>
-        <div className="p-4 space-y-4">
-          <div className="bg-violet-50 rounded-xl p-3">
-            <p className="font-semibold text-sm text-violet-900">{place.nameAr}</p>
-            <p className="text-[11px] text-violet-600" dir="ltr">{place.name}</p>
-            {place.category && <span className="inline-block text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full mt-1">{place.category}</span>}
+        {showSuccess ? (
+          <div className="p-8 flex flex-col items-center gap-3 animate-in fade-in" data-testid="add-success">
+            <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
+              <svg className="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
+            </div>
+            <p className="text-base font-bold text-green-800">تمت الإضافة ✓</p>
+            <p className="text-xs text-slate-500">{place.nameAr} → يوم {selectedDay?.dayNumber}</p>
           </div>
-
-          <div>
-            <label className="text-xs font-medium text-slate-600 mb-1 block">اختر اليوم</label>
-            <select
-              value={selectedDayId}
-              onChange={(e) => setSelectedDayId(Number(e.target.value))}
-              className="w-full text-xs border border-stone-200 rounded-lg px-3 py-2 bg-white"
-              data-testid="select-day"
-            >
-              {availableDays.map(d => (
-                <option key={d.id} value={d.id}>يوم {d.dayNumber} — {d.titleAr} ({d.dateStr})</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="text-xs font-medium text-slate-600 mb-1 block">الوقت (اختياري)</label>
-            <Input placeholder="10:00 صباحاً" value={time} onChange={(e) => setTime(e.target.value)} className="text-xs" data-testid="input-time" />
-          </div>
-
-          <div>
-            <label className="text-xs font-medium text-slate-600 mb-1 block">نوع الإضافة</label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setAddType("activity")}
-                className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "activity" ? "bg-sky-100 text-sky-700 border border-sky-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
-                data-testid="type-activity"
-              >
-                📍 نشاط
-              </button>
-              <button
-                onClick={() => setAddType("restaurant")}
-                className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "restaurant" ? "bg-rose-100 text-rose-700 border border-rose-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
-                data-testid="type-restaurant"
-              >
-                🍽 مطعم
+        ) : (
+          <>
+            <div className="p-4 border-b border-stone-100 flex items-center justify-between">
+              <h3 className="font-bold text-sm text-slate-800">إضافة للبرنامج</h3>
+              <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded-lg" data-testid="close-add-dialog">
+                <X className="w-4 h-4 text-slate-400" />
               </button>
             </div>
-          </div>
+            <div className="p-4 space-y-4">
+              <div className="bg-violet-50 rounded-xl p-3">
+                <p className="font-semibold text-sm text-violet-900">{place.nameAr}</p>
+                <p className="text-[11px] text-violet-600" dir="ltr">{place.name}</p>
+                {place.category && <span className="inline-block text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full mt-1">{place.category}</span>}
+              </div>
 
-          <Button
-            className="w-full text-sm"
-            disabled={!selectedDayId || addMutation.isPending}
-            onClick={handleAdd}
-            data-testid="button-add-to-day"
-          >
-            <Plus className="w-4 h-4 ml-1" />
-            {addMutation.isPending ? "جاري الإضافة..." : "أضف"}
-          </Button>
-        </div>
+              <div>
+                <label className="text-xs font-medium text-slate-600 mb-1 block">اختر اليوم</label>
+                <select
+                  value={selectedDayId}
+                  onChange={(e) => setSelectedDayId(Number(e.target.value))}
+                  className="w-full text-xs border border-stone-200 rounded-lg px-3 py-2 bg-white"
+                  data-testid="select-day"
+                >
+                  {availableDays.map(d => (
+                    <option key={d.id} value={d.id}>يوم {d.dayNumber} — {d.titleAr} ({d.dateStr})</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-medium text-slate-600 mb-1 block">الوقت (اختياري)</label>
+                <Input placeholder="10:00 صباحاً" value={time} onChange={(e) => setTime(e.target.value)} className="text-xs" data-testid="input-time" />
+              </div>
+
+              <div>
+                <label className="text-xs font-medium text-slate-600 mb-1 block">نوع الإضافة</label>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setAddType("activity")}
+                    className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "activity" ? "bg-sky-100 text-sky-700 border border-sky-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
+                    data-testid="type-activity"
+                  >
+                    📍 نشاط
+                  </button>
+                  <button
+                    onClick={() => setAddType("restaurant")}
+                    className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "restaurant" ? "bg-rose-100 text-rose-700 border border-rose-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
+                    data-testid="type-restaurant"
+                  >
+                    🍽 مطعم
+                  </button>
+                </div>
+              </div>
+
+              <Button
+                className="w-full text-sm"
+                disabled={!selectedDayId || addMutation.isPending}
+                onClick={handleAdd}
+                data-testid="button-add-to-day"
+              >
+                <Plus className="w-4 h-4 ml-1" />
+                {addMutation.isPending ? "جاري الإضافة..." : "أضف"}
+              </Button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

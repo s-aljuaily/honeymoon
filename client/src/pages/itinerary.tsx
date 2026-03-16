@@ -180,6 +180,16 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
   onToggle: () => void;
   isToday: boolean;
 }) {
+  const toggleScheduleComplete = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      await apiRequest("PATCH", `/api/schedule-items/${id}`, { completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+    },
+  });
+
   const color = getDayRegionColor(day.dayNumber);
   const variantLabel = day.variant ? (day.variant === "A" ? " — خيار أ (مع القارب)" : " — خيار ب (بدون قارب)") : "";
   const [editMode, setEditMode] = useState(false);
@@ -243,16 +253,23 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
                   <div className="space-y-2 relative mr-4">
                     <div className="absolute right-0 top-2 bottom-2 w-0.5 bg-stone-100 rounded-full" />
                     {scheduleItems.sort((a, b) => a.sortOrder - b.sortOrder).map(item => (
-                      <div key={item.id} className="flex items-start gap-3 relative" data-testid={`schedule-${item.id}`}>
+                      <div key={item.id} className="flex items-center gap-3 relative" data-testid={`schedule-${item.id}`}>
                         <div className="absolute right-[-3px] top-1.5 w-2 h-2 rounded-full bg-[#e2c36b] border-2 border-white z-10" />
-                        <span className="shrink-0 w-24 text-xs font-medium text-slate-500 text-left pr-4" dir="ltr">{item.timeSlot}</span>
+                        <button
+                          onClick={() => toggleScheduleComplete.mutate({ id: item.id, completed: !item.completed })}
+                          className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${item.completed ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-green-400"}`}
+                          data-testid={`toggle-schedule-${item.id}`}
+                        >
+                          {item.completed && <Check className="w-3 h-3" />}
+                        </button>
+                        <span className="shrink-0 w-20 text-xs font-medium text-slate-500 text-left pr-2" dir="ltr">{item.timeSlot}</span>
                         {item.mapUrl ? (
-                          <a href={item.mapUrl} target="_blank" rel="noreferrer" className="text-sm text-sky-700 hover:text-sky-800 underline decoration-sky-300 underline-offset-2 flex items-center gap-1" data-testid={`schedule-link-${item.id}`}>
+                          <a href={item.mapUrl} target="_blank" rel="noreferrer" className={`text-sm flex items-center gap-1 ${item.completed ? "line-through text-slate-400" : "text-sky-700 hover:text-sky-800 underline decoration-sky-300 underline-offset-2"}`} data-testid={`schedule-link-${item.id}`}>
                             <MapPin className="w-3 h-3 shrink-0 text-sky-500" />
                             {item.descriptionAr}
                           </a>
                         ) : (
-                          <span className="text-sm text-slate-700">{item.descriptionAr}</span>
+                          <span className={`text-sm ${item.completed ? "line-through text-slate-400" : "text-slate-700"}`}>{item.descriptionAr}</span>
                         )}
                       </div>
                     ))}
