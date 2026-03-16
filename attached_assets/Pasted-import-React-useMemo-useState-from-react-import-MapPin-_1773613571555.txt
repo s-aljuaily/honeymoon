@@ -1,0 +1,1943 @@
+import React, { useMemo, useState } from "react";
+import {
+  MapPin,
+  Plane,
+  BedDouble,
+  Compass,
+  Coffee,
+  Camera,
+  ShoppingBag,
+  Waves,
+  Car,
+  Clock3,
+  CalendarDays,
+  ChevronDown,
+  ExternalLink,
+  Navigation,
+  Heart,
+  Route,
+  Trees,
+  ShipWheel,
+  UtensilsCrossed,
+  Info,
+  Sparkles,
+  Luggage,
+  Sun,
+  Moon,
+  Filter,
+  CheckCircle2,
+  AlertCircle,
+  Star,
+} from "lucide-react";
+
+const tripMeta = {
+  projectName: "South Africa Honeymoon Journey",
+  travelers: ["Sulaiman", "Esraa"],
+  destinationCountry: "South Africa",
+  tripStyle: ["Honeymoon", "Luxury", "Self-drive", "Balanced", "Scenic", "Romantic"],
+  startDate: "2026-04-17",
+  endDate: "2026-05-03",
+  primaryCities: ["Cape Town", "Wilderness", "Knysna", "Hermanus", "Garden Route"],
+  transportMode: "Rental Car",
+  heroTitleEN: "Our First Journey Together",
+  heroTitleAR: "رحلة شهر العسل",
+  coupleNamesAR: "سليمان & إسراء",
+  subtitleAR: "دليل فاخر وعملي وسهل أثناء السفر",
+};
+
+const heroImages = {
+  cover:
+    "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+  capeTown:
+    "https://images.unsplash.com/photo-1576485290814-1c72aa4bbb8e?auto=format&fit=crop&w=1200&q=80",
+  safari:
+    "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
+  wilderness:
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+  finale:
+    "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+};
+
+const flights = [
+  {
+    id: "flight-1",
+    from: "الرياض",
+    to: "الدوحة",
+    airline: "Qatar Airways",
+    departureDateTime: "20 أبريل 2026 • 20:25",
+    arrivalDateTime: "20 أبريل 2026 • 21:50",
+    airportFrom: "مطار الملك خالد الدولي",
+    airportTo: "مطار حمد الدولي",
+    status: "مؤكد",
+  },
+  {
+    id: "flight-2",
+    from: "الدوحة",
+    to: "كيب تاون",
+    airline: "Qatar Airways",
+    departureDateTime: "21 أبريل 2026 • 02:40",
+    arrivalDateTime: "21 أبريل 2026 • 11:30",
+    airportFrom: "مطار حمد الدولي",
+    airportTo: "مطار كيب تاون الدولي",
+    status: "مؤكد",
+  },
+  {
+    id: "flight-3",
+    from: "كيب تاون",
+    to: "الدوحة",
+    airline: "Qatar Airways",
+    departureDateTime: "2 مايو 2026 • 13:00",
+    arrivalDateTime: "2 مايو 2026 • 23:35",
+    airportFrom: "مطار كيب تاون الدولي",
+    airportTo: "مطار حمد الدولي",
+    status: "مؤكد",
+  },
+  {
+    id: "flight-4",
+    from: "الدوحة",
+    to: "الرياض",
+    airline: "Qatar Airways",
+    departureDateTime: "3 مايو 2026 • 02:10",
+    arrivalDateTime: "3 مايو 2026 • 03:40",
+    airportFrom: "مطار حمد الدولي",
+    airportTo: "مطار الملك خالد الدولي",
+    status: "مؤكد",
+  },
+];
+
+const hotels = [
+  {
+    id: "hotel-lions-eye",
+    name: "Living Hotel Lion’s Eye",
+    region: "كيب تاون",
+    area: "Camps Bay",
+    stayStart: "2026-04-21",
+    stayEnd: "2026-04-25",
+    nights: 4,
+    officialWebsite: "https://lionseye.co.za/",
+    bookingUrl: "https://lionseye.co.za/book-a-room/",
+    googleMaps: "https://maps.google.com/?q=Living+Hotel+Lions+Eye+Camps+Bay",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Living+Hotel+Lion%27s+Eye+Camps+Bay+Cape+Town",
+    notes: "افتتاحية بحرية راقية بإطلالة جميلة ومناسبة لبداية شهر العسل.",
+    image: heroImages.capeTown,
+  },
+  {
+    id: "hotel-botlierskop",
+    name: "Botlierskop Private Game Reserve",
+    region: "جاردن روت",
+    area: "Near Mossel Bay / George Corridor",
+    stayStart: "2026-04-25",
+    stayEnd: "2026-04-26",
+    nights: 1,
+    officialWebsite: "https://www.botlierskop.co.za/",
+    bookingUrl: "https://www.botlierskop.co.za/contact/",
+    googleMaps: "https://maps.google.com/?q=Botlierskop+Private+Game+Reserve",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Botlierskop+Private+Game+Reserve",
+    notes: "ليلة سفاري مستهدفة للغروب والشروق وتحتاج الوصول في وقت مريح.",
+    image: heroImages.safari,
+  },
+  {
+    id: "hotel-views",
+    name: "Views Boutique Hotel & Spa",
+    region: "جاردن روت",
+    area: "Wilderness",
+    stayStart: "2026-04-26",
+    stayEnd: "2026-04-30",
+    nights: 4,
+    officialWebsite: "https://www.viewshotel.co.za/",
+    bookingUrl: "https://www.viewshotel.co.za/contact-us/",
+    googleMaps: "https://maps.google.com/?q=Views+Boutique+Hotel+Wilderness",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Views+Boutique+Hotel+Wilderness",
+    notes: "إقامة هادئة على البحر بطابع مريح وسبا وإطلالة رومانسية.",
+    image: heroImages.wilderness,
+  },
+  {
+    id: "hotel-rockefeller",
+    name: "The Rockefeller Hotel by Newmark",
+    region: "كيب تاون",
+    area: "Foreshore / CBD",
+    stayStart: "2026-04-30",
+    stayEnd: "2026-05-02",
+    nights: 2,
+    officialWebsite: "https://newmarkhotels.com/accommodation/the-rockefeller-hotel",
+    bookingUrl:
+      "https://newmarkhotels.com/accommodation/the-rockefeller-hotel/rooms",
+    googleMaps: "https://maps.google.com/?q=The+Rockefeller+Hotel+Cape+Town",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=The+Rockefeller+Hotel+Cape+Town",
+    notes: "خيار عملي وأنيق لليالي الختامية والتسوق قبل العودة.",
+    image: heroImages.finale,
+  },
+];
+
+const activities = [
+  {
+    id: "activity-table-mountain",
+    name: "Table Mountain Cableway",
+    city: "كيب تاون",
+    category: "Nature",
+    subcategory: "جبل / تلفريك",
+    honeymoonFit: "Yes",
+    bestTime: "صباح",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://www.tablemountain.net/",
+    bookingUrl: "https://www.webtickets.co.za/v2/event.aspx?itemid=681080",
+    googleMaps: "https://maps.google.com/?q=Table+Mountain+Aerial+Cableway",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Table+Mountain+Aerial+Cableway",
+    duration: "2-3 ساعات",
+    notes: "التجربة المقترحة بالتلفريك فقط وليس بالمشي الجبلي.",
+  },
+  {
+    id: "activity-kirstenbosch",
+    name: "Kirstenbosch National Botanical Garden",
+    city: "كيب تاون",
+    category: "Nature",
+    subcategory: "حديقة نباتية",
+    honeymoonFit: "Yes",
+    bestTime: "صباح / ظهر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://www.sanbi.org/gardens/kirstenbosch/",
+    bookingUrl:
+      "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/",
+    googleMaps: "https://maps.google.com/?q=Kirstenbosch+National+Botanical+Garden",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Kirstenbosch+National+Botanical+Garden",
+    duration: "1.5-2.5 ساعة",
+    notes: "مثالي مع يوم جبل الطاولة.",
+  },
+  {
+    id: "activity-waterfront",
+    name: "V&A Waterfront",
+    city: "كيب تاون",
+    category: "Walk",
+    subcategory: "منطقة واجهة بحرية",
+    honeymoonFit: "Yes",
+    bestTime: "عصر / مساء",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://www.waterfront.co.za/",
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=V%26A+Waterfront+Cape+Town",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=V%26A+Waterfront+Cape+Town",
+    duration: "مرن",
+    notes: "منطقة قوية للمشي والمطاعم والتسوق والانطلاق للهليكوبتر.",
+  },
+  {
+    id: "activity-helicopter",
+    name: "Cape Town Helicopter Experience",
+    city: "كيب تاون",
+    category: "Activity",
+    subcategory: "جولة هليكوبتر",
+    honeymoonFit: "Yes",
+    bestTime: "قبل الظهر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://www.capetownhelicopters.co.za/",
+    bookingUrl: "https://www.capetownhelicopters.co.za/",
+    googleMaps: "https://maps.google.com/?q=Cape+Town+Helicopters",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Cape+Town+Helicopters",
+    duration: "15-30 دقيقة + وقت الحضور",
+    notes: "إضافة فاخرة لرؤية المدينة من الأعلى.",
+  },
+  {
+    id: "activity-sea-point",
+    name: "Sea Point Promenade",
+    city: "كيب تاون",
+    category: "Walk",
+    subcategory: "ممشى بحري",
+    honeymoonFit: "Yes",
+    bestTime: "غروب / مساء",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Sea+Point+Promenade",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Sea+Point+Promenade+Cape+Town",
+    duration: "45-90 دقيقة",
+    notes: "ممتاز لنهاية يوم خفيفة وهادئة.",
+  },
+  {
+    id: "activity-boulders",
+    name: "Boulders Beach Penguin Colony",
+    city: "كيب تاون",
+    category: "Nature",
+    subcategory: "شاطئ / بطاريق",
+    honeymoonFit: "Yes",
+    bestTime: "صباح",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite:
+      "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony",
+    bookingUrl: "https://www.sanparks.org/tickets/tickets.php",
+    googleMaps: "https://maps.google.com/?q=Boulders+Beach+Penguin+Colony",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Boulders+Beach+Penguin+Colony",
+    duration: "1-1.5 ساعة",
+    notes: "الأفضل الوصول مبكرًا.",
+  },
+  {
+    id: "activity-cape-point",
+    name: "Cape Point",
+    city: "كيب تاون",
+    category: "Nature",
+    subcategory: "معلم ساحلي",
+    honeymoonFit: "Yes",
+    bestTime: "قبل الظهر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://capepoint.co.za/",
+    bookingUrl: "https://www.sanparks.org/tickets/tickets.php",
+    googleMaps: "https://maps.google.com/?q=Cape+Point",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Cape+Point",
+    duration: "2-3 ساعات",
+    notes: "يناسب نفس يوم البطاريق.",
+  },
+  {
+    id: "activity-chapmans",
+    name: "Chapman’s Peak Drive",
+    city: "كيب تاون",
+    category: "Drive",
+    subcategory: "طريق بانورامي",
+    honeymoonFit: "Yes",
+    bestTime: "عصر / غروب",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite: "https://www.chapmanspeakdrive.co.za/",
+    bookingUrl: "https://www.chapmanspeakdrive.co.za/",
+    googleMaps: "https://maps.google.com/?q=Chapmans+Peak+Drive",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Chapmans+Peak+Drive",
+    duration: "30-60 دقيقة مع التوقفات",
+    notes: "طريق برسوم وإطلالاته جميلة جدًا.",
+  },
+  {
+    id: "activity-atlantis",
+    name: "Atlantis Dunes Quad Biking",
+    city: "كيب تاون",
+    category: "Adventure",
+    subcategory: "كواد / كثبان",
+    honeymoonFit: "Maybe",
+    bestTime: "عصر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://atlantisdunes.com/",
+    bookingUrl: "https://atlantisdunes.com/",
+    googleMaps: "https://maps.google.com/?q=Atlantis+Dunes",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Atlantis+Dunes",
+    duration: "1-2 ساعة",
+    notes: "مغامرة اختيارية تعتمد على النشاط والطاقة.",
+  },
+  {
+    id: "activity-toboggan",
+    name: "Cool Runnings Toboggan Park",
+    city: "كيب تاون",
+    category: "Activity",
+    subcategory: "منزلق جبلي",
+    honeymoonFit: "Yes",
+    bestTime: "عصر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://www.coolrunnings.capetown/",
+    bookingUrl: "https://www.coolrunnings.capetown/",
+    googleMaps: "https://maps.google.com/?q=Cool+Runnings+Toboggan+Park",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Cool+Runnings+Toboggan+Park",
+    duration: "45-90 دقيقة",
+    notes: "خيار أخف من الدبابات إذا كان اليوم طويلًا.",
+  },
+  {
+    id: "activity-safari",
+    name: "Botlierskop Safari Game Drives",
+    city: "جاردن روت",
+    category: "Safari",
+    subcategory: "رحلة سفاري",
+    honeymoonFit: "Yes",
+    bestTime: "شروق / غروب",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite: "https://www.botlierskop.co.za/",
+    bookingUrl: "https://www.botlierskop.co.za/day-visitors/",
+    googleMaps: "https://maps.google.com/?q=Botlierskop+Private+Game+Reserve",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Botlierskop+Private+Game+Reserve",
+    duration: "2-3 ساعات",
+    notes: "الهدف هو جمع تجربة الغروب والشروق.",
+  },
+  {
+    id: "activity-dolphin-point",
+    name: "Dolphin Point Lookout",
+    city: "Wilderness",
+    category: "Nature",
+    subcategory: "نقطة إطلالة",
+    honeymoonFit: "Yes",
+    bestTime: "نهار",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Dolphin+Point+Wilderness",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Dolphin+Point+Wilderness",
+    duration: "15-30 دقيقة",
+    notes: "توقف جميل أثناء الطريق للفندق.",
+  },
+  {
+    id: "activity-wild-oats",
+    name: "Wild Oats Community Farmers' Market",
+    city: "Sedgefield",
+    category: "Shopping",
+    subcategory: "سوق مزارعين",
+    honeymoonFit: "Yes",
+    bestTime: "صباح السبت",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://www.wildoatsmarket.co.za/",
+    bookingUrl: "https://www.wildoatsmarket.co.za/",
+    googleMaps: "https://maps.google.com/?q=Wild+Oats+Community+Farmers+Market",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Wild+Oats+Community+Farmers+Market",
+    duration: "1-2 ساعة",
+    notes: "حساس جدًا لليوم والوقت.",
+  },
+  {
+    id: "activity-knysna-lagoon",
+    name: "Knysna Lagoon Cruise",
+    city: "Knysna",
+    category: "Boat",
+    subcategory: "رحلة بحيرة",
+    honeymoonFit: "Yes",
+    bestTime: "عصر",
+    bookingRequired: false,
+    weatherSensitive: true,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Knysna+Lagoon",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Knysna+Lagoon",
+    duration: "1-1.5 ساعة",
+    notes: "خيار Plan A ليوم كنيسنا.",
+  },
+  {
+    id: "activity-knysna-heads",
+    name: "Knysna Heads",
+    city: "Knysna",
+    category: "Nature",
+    subcategory: "إطلالة",
+    honeymoonFit: "Yes",
+    bestTime: "عصر متأخر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Knysna+Heads",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Knysna+Heads",
+    duration: "30-60 دقيقة",
+    notes: "محطة إطلالة ممتازة.",
+  },
+  {
+    id: "activity-monkeyland",
+    name: "Monkeyland Primate Sanctuary",
+    city: "Plettenberg Bay",
+    category: "Wildlife",
+    subcategory: "محمية قرود",
+    honeymoonFit: "Maybe",
+    bestTime: "صباح",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite: "https://www.monkeyland.co.za/",
+    bookingUrl: "https://www.monkeyland.co.za/",
+    googleMaps: "https://maps.google.com/?q=Monkeyland+Plettenberg+Bay",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Monkeyland+Plettenberg+Bay",
+    duration: "1-1.5 ساعة",
+    notes: "يتكامل مع Birds of Eden.",
+  },
+  {
+    id: "activity-birds-of-eden",
+    name: "Birds of Eden",
+    city: "Plettenberg Bay",
+    category: "Wildlife",
+    subcategory: "محمية طيور",
+    honeymoonFit: "Maybe",
+    bestTime: "صباح / ظهر",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite: "https://www.birdsofeden.co.za/",
+    bookingUrl: "https://www.birdsofeden.co.za/",
+    googleMaps: "https://maps.google.com/?q=Birds+of+Eden",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Birds+of+Eden",
+    duration: "1-1.5 ساعة",
+    notes: "خيار لطيف ضمن يوم المغامرات.",
+  },
+  {
+    id: "activity-bungy",
+    name: "Bloukrans Bungy",
+    city: "Tsitsikamma",
+    category: "Adventure",
+    subcategory: "بانجي",
+    honeymoonFit: "Maybe",
+    bestTime: "عصر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://www.faceadrenalin.com/",
+    bookingUrl: "https://www.faceadrenalin.com/",
+    googleMaps: "https://maps.google.com/?q=Bloukrans+Bridge+Bungy",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Bloukrans+Bridge+Bungy",
+    duration: "1-2 ساعة",
+    notes: "نشاط أدرينالين عالي ويبقى اختياريًا.",
+  },
+  {
+    id: "activity-zipline",
+    name: "Zipline / Canopy Experience",
+    city: "Tsitsikamma",
+    category: "Adventure",
+    subcategory: "زيبلاين",
+    honeymoonFit: "Maybe",
+    bestTime: "عصر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://www.canopytour.co.za/",
+    bookingUrl: "https://www.canopytour.co.za/book-now/",
+    googleMaps: "https://maps.google.com/?q=Tsitsikamma+Canopy+Tour",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Tsitsikamma+Canopy+Tour",
+    duration: "2-2.5 ساعة",
+    notes: "بديل أخف من البانجي.",
+  },
+  {
+    id: "activity-tsitsikamma",
+    name: "Tsitsikamma National Park",
+    city: "Tsitsikamma",
+    category: "Nature",
+    subcategory: "حديقة وطنية",
+    honeymoonFit: "Yes",
+    bestTime: "نهار",
+    bookingRequired: true,
+    weatherSensitive: false,
+    officialWebsite: "https://www.sanparks.org/",
+    bookingUrl: "https://www.sanparks.org/",
+    googleMaps: "https://maps.google.com/?q=Tsitsikamma+National+Park",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Tsitsikamma+National+Park",
+    duration: "2-4 ساعات",
+    notes: "مرساة بصرية جميلة ليوم المغامرات.",
+  },
+  {
+    id: "activity-kayak",
+    name: "Wilderness Kayaking",
+    city: "Wilderness",
+    category: "Activity",
+    subcategory: "كاياك",
+    honeymoonFit: "Yes",
+    bestTime: "صباح",
+    bookingRequired: false,
+    weatherSensitive: true,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Wilderness+Kayaking",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Wilderness+Kayaking",
+    duration: "1-2 ساعة",
+    notes: "مناسب جدًا ليوم الراحة.",
+  },
+  {
+    id: "activity-hermanus-cliff",
+    name: "Hermanus Cliff Walk",
+    city: "Hermanus",
+    category: "Walk",
+    subcategory: "ممشى ساحلي",
+    honeymoonFit: "Yes",
+    bestTime: "عصر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Hermanus+Cliff+Path",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Hermanus+Cliff+Path",
+    duration: "45-90 دقيقة",
+    notes: "خيار رومانسي ممتاز في يوم العودة.",
+  },
+  {
+    id: "activity-hermanus-boat",
+    name: "Hermanus Boat Tour",
+    city: "Hermanus",
+    category: "Boat",
+    subcategory: "جولة بحرية",
+    honeymoonFit: "Maybe",
+    bestTime: "عصر",
+    bookingRequired: true,
+    weatherSensitive: true,
+    officialWebsite: "https://hermanuswhalewatchers.co.za/",
+    bookingUrl: "https://hermanuswhalewatchers.co.za/",
+    googleMaps: "https://maps.google.com/?q=Hermanus+Boat+Tour",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Hermanus+Boat+Tour",
+    duration: "1.5-2 ساعة",
+    notes: "أبريل خارج ذروة موسم الحيتان لذا يبقى خيارًا بصريًا أكثر من كونه مضمونًا.",
+  },
+  {
+    id: "activity-canal-walk",
+    name: "Canal Walk Shopping Centre",
+    city: "كيب تاون",
+    category: "Shopping",
+    subcategory: "مول",
+    honeymoonFit: "Maybe",
+    bestTime: "صباح / ظهر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://canalwalk.co.za/",
+    bookingUrl: "https://canalwalk.co.za/shops",
+    googleMaps: "https://maps.google.com/?q=Canal+Walk+Shopping+Centre",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Canal+Walk+Shopping+Centre",
+    duration: "2-4 ساعات",
+    notes: "خيار قوي للتسوق قبل العودة.",
+  },
+  {
+    id: "activity-greenmarket",
+    name: "Greenmarket Square",
+    city: "كيب تاون",
+    category: "Shopping",
+    subcategory: "سوق",
+    honeymoonFit: "Maybe",
+    bestTime: "صباح / ظهر",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Greenmarket+Square",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Greenmarket+Square+Cape+Town",
+    duration: "45-90 دقيقة",
+    notes: "سوق تقليدي للهدايا.",
+  },
+  {
+    id: "activity-old-biscuit",
+    name: "The Old Biscuit Mill",
+    city: "كيب تاون",
+    category: "Shopping",
+    subcategory: "سوق / مطاعم / تصميم",
+    honeymoonFit: "Yes",
+    bestTime: "صباح / غداء",
+    bookingRequired: false,
+    weatherSensitive: false,
+    officialWebsite: "https://www.theoldbiscuitmill.co.za/",
+    bookingUrl: "https://www.theoldbiscuitmill.co.za/",
+    googleMaps: "https://maps.google.com/?q=The+Old+Biscuit+Mill",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=The+Old+Biscuit+Mill",
+    duration: "1-2 ساعة",
+    notes: "سوق أنيق ومناسب للختام.",
+  },
+];
+
+const restaurants = [
+  {
+    id: "restaurant-gold",
+    name: "Gold Restaurant",
+    city: "كيب تاون",
+    area: "Near Waterfront",
+    category: "Restaurant",
+    subcategory: "تجربة عشاء أفريقية",
+    honeymoonFit: "Yes",
+    bestTime: "عشاء",
+    bookingRequired: true,
+    officialWebsite: "https://goldrestaurant.co.za/",
+    bookingUrl: "https://goldrestaurant.co.za/",
+    googleMaps: "https://maps.google.com/?q=Gold+Restaurant+Cape+Town",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Gold+Restaurant+Cape+Town",
+    notes: "خيار عشاء مميز بطابع تجربة.",
+  },
+  {
+    id: "restaurant-coco-safar",
+    name: "Coco Safar Sea Point",
+    city: "كيب تاون",
+    area: "Sea Point",
+    category: "Cafe",
+    subcategory: "قهوة / فطور",
+    honeymoonFit: "Yes",
+    bestTime: "فطور / قهوة",
+    bookingRequired: false,
+    officialWebsite: "https://www.cocosafar.com/",
+    bookingUrl: "https://www.cocosafar.com/",
+    googleMaps: "https://maps.google.com/?q=Coco+Safar+Sea+Point",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Coco+Safar+Sea+Point",
+    notes: "كوفي فاخر ولطيف لبداية اليوم أو استراحة أنيقة.",
+  },
+  {
+    id: "restaurant-salinas",
+    name: "Salinas Beach Restaurant",
+    city: "Wilderness",
+    area: "Beachfront",
+    category: "Restaurant",
+    subcategory: "عشاء على البحر",
+    honeymoonFit: "Yes",
+    bestTime: "غداء / عشاء",
+    bookingRequired: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Salinas+Beach+Restaurant+Wilderness",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Salinas+Beach+Restaurant+Wilderness",
+    notes: "خيار جميل على البحر.",
+  },
+  {
+    id: "restaurant-bientangs",
+    name: "Bientang's Cave Restaurant",
+    city: "Hermanus",
+    area: "Waterfront",
+    category: "Restaurant",
+    subcategory: "مطعم بإطلالة بحرية",
+    honeymoonFit: "Yes",
+    bestTime: "غداء",
+    bookingRequired: false,
+    officialWebsite: "https://bientangscave.com/",
+    bookingUrl: "https://bientangscave.com/",
+    googleMaps: "https://maps.google.com/?q=Bientang%27s+Cave+Restaurant",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Bientang%27s+Cave+Restaurant",
+    notes: "مرشح قوي لغداء يوم الرجعة.",
+  },
+];
+
+const marketsAndShopping = [
+  {
+    id: "market-canalwalk",
+    name: "Canal Walk",
+    city: "كيب تاون",
+    category: "Shopping",
+    honeymoonFit: "Maybe",
+    bestTime: "نهار",
+    bookingRequired: false,
+    officialWebsite: "https://canalwalk.co.za/",
+    bookingUrl: "https://canalwalk.co.za/mall-map",
+    googleMaps: "https://maps.google.com/?q=Canal+Walk+Shopping+Centre",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Canal+Walk+Shopping+Centre",
+    goodFor: ["هدايا", "أزياء", "تسوق"],
+    notes: "مول داخلي كبير وعملي.",
+  },
+  {
+    id: "market-greenmarket",
+    name: "Greenmarket Square",
+    city: "كيب تاون",
+    category: "Market",
+    honeymoonFit: "Maybe",
+    bestTime: "صباح",
+    bookingRequired: false,
+    officialWebsite: null,
+    bookingUrl: null,
+    googleMaps: "https://maps.google.com/?q=Greenmarket+Square",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Greenmarket+Square+Cape+Town",
+    goodFor: ["هدايا", "سوق شعبي"],
+    notes: "سوق تقليدي تاريخي.",
+  },
+  {
+    id: "market-oldbiscuit",
+    name: "Old Biscuit Mill",
+    city: "كيب تاون",
+    category: "Market",
+    honeymoonFit: "Yes",
+    bestTime: "صباح / غداء",
+    bookingRequired: false,
+    officialWebsite: "https://www.theoldbiscuitmill.co.za/",
+    bookingUrl: "https://www.theoldbiscuitmill.co.za/",
+    googleMaps: "https://maps.google.com/?q=The+Old+Biscuit+Mill",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=The+Old+Biscuit+Mill",
+    goodFor: ["تصميم", "أكل", "تسوق أنيق"],
+    notes: "أنسب سوق أنيق للختام.",
+  },
+  {
+    id: "market-watershed",
+    name: "Watershed",
+    city: "كيب تاون",
+    category: "Shopping",
+    honeymoonFit: "Yes",
+    bestTime: "عصر",
+    bookingRequired: false,
+    officialWebsite: "https://www.waterfront.co.za/shop/watershed/",
+    bookingUrl: "https://www.waterfront.co.za/shop/watershed/",
+    googleMaps: "https://maps.google.com/?q=Watershed+V%26A+Waterfront",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Watershed+V%26A+Waterfront",
+    goodFor: ["هدايا مميزة", "براندات محلية"],
+    notes: "هدايا وتصميم محلي بجودة أعلى.",
+  },
+];
+
+const alternativeRules = [
+  {
+    ifPlace: "activity-table-mountain",
+    ifBlockedBy: ["wind", "cloud", "closure"],
+    suggest: ["activity-waterfront", "activity-kirstenbosch", "activity-sea-point"],
+    reason: "إذا أغلق الجبل أو لم يكن الجو مناسبًا، هذه البدائل أسهل وأهدأ لنفس اليوم.",
+  },
+  {
+    ifPlace: "activity-hermanus-boat",
+    ifBlockedBy: ["season", "weather", "no availability"],
+    suggest: ["activity-hermanus-cliff", "activity-canal-walk"],
+    reason: "القارب اختياري، والمشي الساحلي أو التسوق خياران أكثر استقرارًا.",
+  },
+  {
+    ifPlace: "activity-atlantis",
+    ifBlockedBy: ["fatigue", "wind", "late schedule"],
+    suggest: ["activity-toboggan", "activity-waterfront"],
+    reason: "بديل أخف إذا كان اليوم طويلًا أو الطاقة منخفضة.",
+  },
+  {
+    ifPlace: "activity-bungy",
+    ifBlockedBy: ["mood", "fear", "fatigue"],
+    suggest: ["activity-zipline", "activity-tsitsikamma"],
+    reason: "تحافظون على روح المغامرة بدون الضغط بأقصى تجربة.",
+  },
+];
+
+const dailyPlans = [
+  {
+    id: "day-0",
+    date: "17 أبريل 2026",
+    city: "الرياض",
+    themeEN: "Wedding Night",
+    themeAR: "ليلة الزواج",
+    hotelId: null,
+    energy: "Low",
+    drive: "داخل الرياض",
+    bookingSensitivity: "منخفض",
+    note: "أولوية هذا اليوم للهدوء والخصوصية والراحة.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "—",
+      morningOuting: "—",
+      walk: "وصول للفندق وهدوء",
+      lunch: "—",
+      activity: "استرخاء وعشاء خفيف داخل الغرفة",
+      coffee: "قهوة داخل الفندق",
+      eveningStroll: "مساء خاص وهادئ",
+      dinner: "عشاء داخلي",
+    },
+  },
+  {
+    id: "day-1",
+    date: "18 أبريل 2026",
+    city: "الرياض",
+    themeEN: "Soft Start",
+    themeAR: "بداية هادئة",
+    hotelId: null,
+    energy: "Low",
+    drive: "خفيف",
+    bookingSensitivity: "منخفض",
+    note: "يوم لين قبل السفر، بدون ضغط أو التزامات كثيرة.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "فطور هادئ",
+      morningOuting: "سبا / استرخاء",
+      walk: "تمشية خفيفة بالرياض",
+      lunch: "غداء خفيف",
+      activity: "زيارة أهل",
+      coffee: "كوفي هادئ",
+      eveningStroll: "عودة للفندق",
+      dinner: "عشاء خفيف",
+    },
+  },
+  {
+    id: "day-2",
+    date: "19 أبريل 2026",
+    city: "الرياض",
+    themeEN: "Preparation Day",
+    themeAR: "يوم التجهيز",
+    hotelId: null,
+    energy: "Low",
+    drive: "خفيف",
+    bookingSensitivity: "منخفض",
+    note: "تركيز على الشنط والهدوء والنوم المبكر.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "فطور بسيط",
+      morningOuting: "ترتيب المنزل",
+      walk: "زيارات أهل",
+      lunch: "غداء منزلي",
+      activity: "تجهيز الشنط",
+      coffee: "قهوة خفيفة",
+      eveningStroll: "—",
+      dinner: "عشاء خفيف",
+    },
+  },
+  {
+    id: "day-3",
+    date: "20 أبريل 2026",
+    city: "السفر",
+    themeEN: "Departure",
+    themeAR: "الانطلاق",
+    hotelId: null,
+    energy: "Low",
+    drive: "مطار",
+    bookingSensitivity: "مرتفع",
+    note: "يوم سفر وترانزيت، الأفضل الحفاظ على راحة الجسد.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "—",
+      morningOuting: "—",
+      walk: "المطار",
+      lunch: "حسب توقيت السفر",
+      activity: "رحلات قطرية",
+      coffee: "في المطار",
+      eveningStroll: "—",
+      dinner: "حسب الرحلة",
+    },
+  },
+  {
+    id: "day-4",
+    date: "21 أبريل 2026",
+    city: "كيب تاون",
+    themeEN: "Arrival & First Impressions",
+    themeAR: "الوصول والانبهار",
+    hotelId: "hotel-lions-eye",
+    energy: "Low",
+    drive: "المطار → Camps Bay",
+    bookingSensitivity: "متوسط",
+    note: "اليوم الأول خفيف ومبني على الراحة والانطباع الأول.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "—",
+      morningOuting: "الوصول واستلام السيارة",
+      walk: "تمشية خفيفة في Camps Bay",
+      lunch: "سناك أو غداء بحري خفيف",
+      activity: "دخول الفندق والراحة",
+      coffee: "قهوة خفيفة",
+      eveningStroll: "مشي وقت الغروب",
+      dinner: "عشاء هادئ قريب من الفندق",
+    },
+  },
+  {
+    id: "day-5",
+    date: "22 أبريل 2026",
+    city: "كيب تاون",
+    themeEN: "The City & The View",
+    themeAR: "المدينة والمشهد",
+    hotelId: "hotel-lions-eye",
+    energy: "Medium",
+    drive: "قصير داخل كيب تاون",
+    bookingSensitivity: "مرتفع",
+    note: "الأفضل البدء مبكرًا إذا كان الجو مناسبًا لجبل الطاولة.",
+    linkedPlaceIds: ["activity-table-mountain", "activity-kirstenbosch", "activity-waterfront"],
+    plan: {
+      breakfast: "فطور في الفندق أو كوفي قريب",
+      morningOuting: "جبل الطاولة بالتلفريك",
+      walk: "صور ومشي أعلى الجبل",
+      lunch: "غداء بعد Kirstenbosch",
+      activity: "Kirstenbosch Botanical Garden",
+      coffee: "كوفي في الواجهة البحرية",
+      eveningStroll: "تمشية في Waterfront",
+      dinner: "عشاء بالواجهة البحرية",
+    },
+  },
+  {
+    id: "day-6",
+    date: "23 أبريل 2026",
+    city: "كيب تاون",
+    themeEN: "Luxury Experiences",
+    themeAR: "التجارب الفاخرة",
+    hotelId: "hotel-lions-eye",
+    energy: "Medium",
+    drive: "قصير",
+    bookingSensitivity: "مرتفع",
+    note: "يوم مرن ومناسب لتجربة فاخرة بدون إجهاد.",
+    linkedPlaceIds: ["activity-helicopter", "activity-waterfront", "activity-sea-point"],
+    plan: {
+      breakfast: "فطور في Camps Bay",
+      morningOuting: "التوجه إلى Waterfront",
+      walk: "استكشاف الواجهة البحرية",
+      lunch: "غداء في Waterfront",
+      activity: "هليكوبتر",
+      coffee: "كوفي في Waterfront أو Sea Point",
+      eveningStroll: "Sea Point Promenade",
+      dinner: "عشاء داخل المدينة",
+    },
+  },
+  {
+    id: "day-7",
+    date: "24 أبريل 2026",
+    city: "كيب تاون",
+    themeEN: "Grand Scenic Adventure Day",
+    themeAR: "يوم المغامرة الساحلي الكبير",
+    hotelId: "hotel-lions-eye",
+    energy: "High",
+    drive: "متوسط إلى طويل",
+    bookingSensitivity: "مرتفع",
+    note: "يوم مزدحم، ولو حسيتوا بتعب خففوا Atlantis أولًا.",
+    linkedPlaceIds: [
+      "activity-boulders",
+      "activity-cape-point",
+      "activity-chapmans",
+      "activity-atlantis",
+      "activity-toboggan",
+    ],
+    plan: {
+      breakfast: "فطور مبكر",
+      morningOuting: "Boulders Penguins",
+      walk: "توقفات Cape Point",
+      lunch: "غداء أثناء خط الساحل",
+      activity: "Atlantis Dunes + Toboggan",
+      coffee: "كوفي على الطريق",
+      eveningStroll: "توقف بانورامي في Chapman’s Peak",
+      dinner: "عشاء في كيب تاون",
+    },
+  },
+  {
+    id: "day-8",
+    date: "25 أبريل 2026",
+    city: "كيب تاون → السفاري",
+    themeEN: "Into the Wild",
+    themeAR: "إلى البرية",
+    hotelId: "hotel-botlierskop",
+    energy: "Medium",
+    drive: "طويل نسبيًا",
+    bookingSensitivity: "مرتفع",
+    note: "الهدف الوصول بوقت مريح قبل سفاري الغروب.",
+    linkedPlaceIds: ["activity-safari"],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "خروج من الفندق والطريق",
+      walk: "توقف خفيف على الطريق",
+      lunch: "غداء أثناء الطريق",
+      activity: "سفاري الغروب",
+      coffee: "توقف قهوة",
+      eveningStroll: "داخل المحمية",
+      dinner: "عشاء داخل المحمية",
+    },
+  },
+  {
+    id: "day-9",
+    date: "26 أبريل 2026",
+    city: "السفاري → Wilderness",
+    themeEN: "Sunrise & Soft Drive",
+    themeAR: "شروق وطريق هادئ",
+    hotelId: "hotel-views",
+    energy: "Medium",
+    drive: "متوسط",
+    bookingSensitivity: "متوسط",
+    note: "بعد شروق السفاري الأفضل الحفاظ على يوم ناعم ومرن.",
+    linkedPlaceIds: ["activity-safari", "activity-dolphin-point"],
+    plan: {
+      breakfast: "فطور بعد السفاري",
+      morningOuting: "سفاري الشروق",
+      walk: "توقفات بصرية",
+      lunch: "غداء على الطريق",
+      activity: "دخول Views",
+      coffee: "كوفي أو توقف بحري",
+      eveningStroll: "تمشية خفيفة على الشاطئ",
+      dinner: "عشاء هادئ",
+    },
+  },
+  {
+    id: "day-10",
+    date: "27 أبريل 2026",
+    city: "جاردن روت",
+    themeEN: "Lagoon & Coastal Charm",
+    themeAR: "سحر البحيرة والساحل",
+    hotelId: "hotel-views",
+    energy: "Medium",
+    drive: "متوسط",
+    bookingSensitivity: "متوسط",
+    note: "هذا اليوم فيه Plan A وPlan B حسب الوقت والطاقة.",
+    linkedPlaceIds: ["activity-wild-oats", "activity-knysna-lagoon", "activity-knysna-heads"],
+    plans: {
+      planA: [
+        "فطور",
+        "Wild Oats Market",
+        "Knysna",
+        "رحلة بحيرة Knysna",
+        "غداء",
+        "Knysna Heads",
+        "قهوة",
+        "تمشية الواجهة",
+        "عشاء",
+      ],
+      planB: [
+        "فطور",
+        "Wild Oats Market",
+        "Knysna Waterfront",
+        "غداء",
+        "Knysna Heads",
+        "مشي خفيف",
+        "قهوة",
+        "عشاء",
+      ],
+    },
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "Wild Oats Market",
+      walk: "تمشية كنيسنا",
+      lunch: "غداء في كنيسنا",
+      activity: "رحلة بحيرة اختيارية",
+      coffee: "توقف قهوة",
+      eveningStroll: "Knysna Heads",
+      dinner: "عشاء",
+    },
+  },
+  {
+    id: "day-11",
+    date: "28 أبريل 2026",
+    city: "جاردن روت",
+    themeEN: "Big Adventure Day",
+    themeAR: "يوم المغامرة الكبير",
+    hotelId: "hotel-views",
+    energy: "High",
+    drive: "متوسط إلى طويل",
+    bookingSensitivity: "مرتفع",
+    note: "احتفظوا بالبانجي اختياريًا فقط.",
+    linkedPlaceIds: [
+      "activity-monkeyland",
+      "activity-birds-of-eden",
+      "activity-tsitsikamma",
+      "activity-bungy",
+      "activity-zipline",
+    ],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "Monkeyland",
+      walk: "Birds of Eden / Tsitsikamma",
+      lunch: "غداء",
+      activity: "بانجي أو زيبلاين بشكل اختياري",
+      coffee: "كوفي بإطلالة",
+      eveningStroll: "عودة هادئة",
+      dinner: "عشاء",
+    },
+  },
+  {
+    id: "day-12",
+    date: "29 أبريل 2026",
+    city: "Wilderness",
+    themeEN: "Rest, Beach & Calm",
+    themeAR: "راحة وبحر وهدوء",
+    hotelId: "hotel-views",
+    energy: "Low",
+    drive: "قصير جدًا",
+    bookingSensitivity: "منخفض",
+    note: "يوم استرخاء كامل ولا يحتاج تكديس أنشطة.",
+    linkedPlaceIds: ["activity-kayak"],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "مشي على الشاطئ",
+      walk: "واجهة بحرية",
+      lunch: "غداء",
+      activity: "كاياك + سبا",
+      coffee: "كوفي",
+      eveningStroll: "غروب",
+      dinner: "عشاء رومانسي",
+    },
+  },
+  {
+    id: "day-13",
+    date: "30 أبريل 2026",
+    city: "Wilderness → كيب تاون",
+    themeEN: "The Romantic Return",
+    themeAR: "العودة الرومانسية",
+    hotelId: "hotel-rockefeller",
+    energy: "Medium",
+    drive: "طويل",
+    bookingSensitivity: "متوسط",
+    note: "قارب Hermanus يبقى اختياريًا لأن أبريل خارج ذروة الحيتان.",
+    linkedPlaceIds: ["activity-hermanus-boat", "activity-hermanus-cliff"],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "خروج من الفندق والطريق",
+      walk: "Hermanus Cliff Walk",
+      lunch: "غداء في Hermanus",
+      activity: "قارب اختياري",
+      coffee: "توقف قهوة",
+      eveningStroll: "الوصول إلى كيب تاون",
+      dinner: "عشاء بعد الدخول",
+    },
+  },
+  {
+    id: "day-14",
+    date: "1 مايو 2026",
+    city: "كيب تاون",
+    themeEN: "Shopping & Slow City Day",
+    themeAR: "التسوق ويوم المدينة البطيء",
+    hotelId: "hotel-rockefeller",
+    energy: "Low",
+    drive: "قصير",
+    bookingSensitivity: "منخفض",
+    note: "اليوم مخصص للراحة والتسوق بدون استعجال.",
+    linkedPlaceIds: ["activity-canal-walk", "activity-sea-point"],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "Canal Walk",
+      walk: "تمشية وتسوق",
+      lunch: "غداء",
+      activity: "تسوق",
+      coffee: "استراحة قهوة",
+      eveningStroll: "Sea Point Promenade",
+      dinner: "عشاء",
+    },
+  },
+  {
+    id: "day-15",
+    date: "2 مايو 2026",
+    city: "كيب تاون",
+    themeEN: "Elegant Finale",
+    themeAR: "الختام الأنيق",
+    hotelId: "hotel-rockefeller",
+    energy: "Low",
+    drive: "قصير",
+    bookingSensitivity: "منخفض",
+    note: "ختام خفيف ومناسب للهدايا والتمشية.",
+    linkedPlaceIds: ["activity-greenmarket", "activity-old-biscuit", "activity-waterfront"],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "Greenmarket Square",
+      walk: "Old Biscuit Mill / Waterfront",
+      lunch: "غداء",
+      activity: "آخر تسوق",
+      coffee: "كوفي",
+      eveningStroll: "تمشية أخيرة",
+      dinner: "عشاء أخير",
+    },
+  },
+  {
+    id: "day-16",
+    date: "2 مايو / 3 مايو 2026",
+    city: "العودة",
+    themeEN: "Goodbye",
+    themeAR: "الوداع",
+    hotelId: null,
+    energy: "Low",
+    drive: "الفندق → المطار",
+    bookingSensitivity: "مرتفع",
+    note: "التركيز على تسليم السيارة والوصول المريح للمطار.",
+    linkedPlaceIds: [],
+    plan: {
+      breakfast: "فطور",
+      morningOuting: "Check-out",
+      walk: "إجراءات المطار",
+      lunch: "المطار / الطائرة",
+      activity: "العودة للرياض",
+      coffee: "في المطار",
+      eveningStroll: "—",
+      dinner: "حسب الرحلة",
+    },
+  },
+];
+
+const topSections = [
+  { id: "home", label: "الرئيسية", icon: Sparkles },
+  { id: "itinerary", label: "البرنامج اليومي", icon: CalendarDays },
+  { id: "stay", label: "السكن", icon: BedDouble },
+  { id: "activities", label: "الأنشطة", icon: Compass },
+  { id: "full-program", label: "الخطة الكاملة", icon: Route },
+];
+
+const overviewCards = [
+  { title: "كيب تاون", body: "مدينة وإطلالات ومطاعم وتمشيات ساحلية أنيقة.", image: heroImages.capeTown },
+  { title: "السفاري", body: "غروب وشروق في المحمية بتجربة مختلفة تمامًا.", image: heroImages.safari },
+  { title: "Wilderness", body: "هدوء البحر ونعومة الجاردن روت واسترخاء جميل.", image: heroImages.wilderness },
+  { title: "الختام", body: "تسوق وتمشية وختام أنيق قبل العودة.", image: heroImages.finale },
+];
+
+const pageSections = [
+  {
+    id: "about",
+    title: "About the Honeymoon",
+    titleAr: "عن الرحلة",
+    body: "هذا الدليل بُني خصيصًا لسليمان وإسراء ليكون رفيقًا قبل السفر وأثناءه؛ واضح، أنيق، سريع، ويجمع بين الرومانسية والترتيب العملي.",
+  },
+  {
+    id: "why-sa",
+    title: "Why South Africa",
+    titleAr: "لماذا جنوب أفريقيا",
+    body: "لأنها تجمع بين المدينة والبحر والسفاري والطرق الساحلية في رحلة واحدة متوازنة ومثالية لشهر عسل فاخر بدون إرهاق.",
+  },
+  {
+    id: "about-sa",
+    title: "About South Africa",
+    titleAr: "عن جنوب أفريقيا",
+    body: "أجواء أبريل معتدلة نسبيًا، والقيادة الذاتية مناسبة إذا تم الالتزام بالنهار والتنقلات الواضحة، مع مراعاة طبقات الملابس وتأكيد الحجوزات المسبقة للأنشطة الحساسة.",
+  },
+  {
+    id: "packing",
+    title: "Packing / Notes / Travel Tips",
+    titleAr: "التجهيزات والملاحظات",
+    bullets: [
+      "شرائح eSIM أو SIM محلية قبل أو عند الوصول",
+      "محول كهرباء مناسب",
+      "طبقات ملابس خفيفة + جاكيت للمساء",
+      "حجوزات مبكرة للأنشطة الحساسة: التلفريك، الهليكوبتر، السفاري",
+      "أيام السفاري والجبال أكثر حساسية للوقت والطقس",
+      "الأفضل القيادة نهارًا وتفادي الإرهاق المتراكم",
+    ],
+  },
+];
+
+const quickLinks = [
+  ...hotels.map((h) => ({
+    id: h.id,
+    group: "الفنادق",
+    name: h.name,
+    officialWebsite: h.officialWebsite,
+    bookingUrl: h.bookingUrl,
+    googleMaps: h.googleMaps,
+    directionsUrl: h.directionsUrl,
+  })),
+  ...activities.slice(0, 8).map((a) => ({
+    id: a.id,
+    group: "الأنشطة",
+    name: a.name,
+    officialWebsite: a.officialWebsite,
+    bookingUrl: a.bookingUrl,
+    googleMaps: a.googleMaps,
+    directionsUrl: a.directionsUrl,
+  })),
+];
+
+const iconByCategory = {
+  Nature: Trees,
+  Activity: Camera,
+  Adventure: Compass,
+  Wildlife: Trees,
+  Walk: Waves,
+  Drive: Car,
+  Boat: ShipWheel,
+  Shopping: ShoppingBag,
+  Restaurant: UtensilsCrossed,
+  Cafe: Coffee,
+  Safari: Compass,
+};
+
+const dayPartLabels = {
+  breakfast: "الفطور",
+  morningOuting: "بداية اليوم",
+  walk: "التمشية",
+  lunch: "الغداء",
+  activity: "النشاط الرئيسي",
+  coffee: "القهوة",
+  eveningStroll: "المساء",
+  dinner: "العشاء",
+};
+
+function cls(...names) {
+  return names.filter(Boolean).join(" ");
+}
+
+function Badge({ children, tone = "soft", icon: Icon }) {
+  const tones = {
+    gold: "bg-amber-50 text-amber-900 border-amber-200",
+    dark: "bg-slate-900 text-white border-slate-900",
+    soft: "bg-stone-100 text-stone-700 border-stone-200",
+    blue: "bg-sky-50 text-sky-800 border-sky-200",
+    green: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    rose: "bg-rose-50 text-rose-800 border-rose-200",
+  };
+
+  return (
+    <span className={cls("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold", tones[tone])}>
+      {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
+      {children}
+    </span>
+  );
+}
+
+function SectionTitle({ eyebrow, title, subtitle }) {
+  return (
+    <div className="mb-6 md:mb-8">
+      {eyebrow ? (
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.32em] text-[#a67c2e]" dir="ltr">
+          {eyebrow}
+        </p>
+      ) : null}
+      <h2 className="text-2xl font-extrabold text-slate-900 md:text-4xl">{title}</h2>
+      {subtitle ? <p className="mt-3 max-w-3xl text-sm leading-8 text-slate-600 md:text-base">{subtitle}</p> : null}
+    </div>
+  );
+}
+
+function LinkButton({ href, children, variant = "primary", icon: Icon }) {
+  if (!href) return null;
+  const variants = {
+    primary: "bg-slate-900 text-white hover:opacity-90",
+    secondary: "border border-stone-300 bg-white text-slate-800 hover:bg-stone-50",
+    soft: "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100",
+  };
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={cls(
+        "inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition",
+        variants[variant]
+      )}
+    >
+      {Icon ? <Icon className="h-4 w-4" /> : null}
+      {children}
+    </a>
+  );
+}
+
+function ActionButtons({ map, official, booking, directions, compact = false }) {
+  return (
+    <div className={cls("mt-4 flex flex-wrap gap-2", compact && "mt-3")}> 
+      <LinkButton href={map} variant="primary" icon={MapPin}>الخريطة</LinkButton>
+      <LinkButton href={directions} variant="secondary" icon={Navigation}>الاتجاهات</LinkButton>
+      <LinkButton href={official} variant="secondary" icon={ExternalLink}>الموقع</LinkButton>
+      <LinkButton href={booking} variant="soft" icon={CalendarDays}>الحجز</LinkButton>
+    </div>
+  );
+}
+
+function StatCard({ label, value, icon: Icon }) {
+  return (
+    <div className="rounded-3xl border border-white/20 bg-white/10 p-4 text-center backdrop-blur-sm">
+      {Icon ? <Icon className="mx-auto mb-2 h-5 w-5 text-[#e2c36b]" /> : null}
+      <p className="text-xs text-white/70">{label}</p>
+      <p className="mt-2 text-lg font-bold text-white">{value}</p>
+    </div>
+  );
+}
+
+function HeroOverviewCard({ item }) {
+  return (
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="h-40 overflow-hidden">
+        <img src={item.image} alt={item.title} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+      </div>
+      <div className="p-5">
+        <p className="mb-2 text-xs uppercase tracking-[0.28em] text-[#a67c2e]" dir="ltr">
+          Highlight
+        </p>
+        <h3 className="text-xl font-bold text-slate-900">{item.title}</h3>
+        <p className="mt-3 text-sm leading-7 text-slate-600">{item.body}</p>
+      </div>
+    </div>
+  );
+}
+
+function FlightTimeline() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {flights.map((flight) => (
+        <div key={flight.id} className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex items-center justify-between">
+            <Badge tone="green" icon={CheckCircle2}>{flight.status}</Badge>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500" dir="ltr">
+              {flight.airline}
+            </p>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex-1">
+              <p className="text-sm text-slate-500">من</p>
+              <p className="text-lg font-bold text-slate-900">{flight.from}</p>
+              <p className="text-sm text-slate-600">{flight.departureDateTime}</p>
+            </div>
+            <Plane className="h-5 w-5 text-[#a67c2e]" />
+            <div className="flex-1 text-left md:text-right">
+              <p className="text-sm text-slate-500">إلى</p>
+              <p className="text-lg font-bold text-slate-900">{flight.to}</p>
+              <p className="text-sm text-slate-600">{flight.arrivalDateTime}</p>
+            </div>
+          </div>
+          <div className="mt-4 rounded-2xl bg-stone-50 p-3 text-sm leading-7 text-slate-600">
+            {flight.airportFrom} → {flight.airportTo}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function StayPlanTable() {
+  return (
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm">
+      <div className="overflow-x-auto">
+        <table className="min-w-full text-right text-sm">
+          <thead className="bg-stone-50 text-slate-700">
+            <tr>
+              <th className="px-4 py-4">الفندق</th>
+              <th className="px-4 py-4">المنطقة</th>
+              <th className="px-4 py-4">التواريخ</th>
+              <th className="px-4 py-4">الليالي</th>
+              <th className="px-4 py-4">الوصول السريع</th>
+            </tr>
+          </thead>
+          <tbody>
+            {hotels.map((hotel) => (
+              <tr key={hotel.id} className="border-t border-stone-100 align-top">
+                <td className="px-4 py-4 font-semibold text-slate-900" dir="ltr">{hotel.name}</td>
+                <td className="px-4 py-4 text-slate-600">{hotel.area}</td>
+                <td className="px-4 py-4 text-slate-600">{hotel.stayStart} → {hotel.stayEnd}</td>
+                <td className="px-4 py-4 text-slate-600">{hotel.nights}</td>
+                <td className="px-4 py-4">
+                  <div className="flex flex-wrap gap-2">
+                    <a href={hotel.googleMaps} target="_blank" rel="noreferrer" className="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">الخريطة</a>
+                    <a href={hotel.directionsUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900">الاتجاهات</a>
+                    <a href={hotel.bookingUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">الحجز</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function HotelCard({ hotel }) {
+  return (
+    <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="h-52 w-full overflow-hidden">
+        <img src={hotel.image} alt={hotel.name} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+      </div>
+      <div className="p-5">
+        <div className="mb-3 flex flex-wrap gap-2">
+          <Badge tone="gold" icon={Star}>{hotel.region}</Badge>
+          <Badge tone="soft" icon={MapPin}>{hotel.area}</Badge>
+          <Badge tone="blue" icon={Moon}>{hotel.nights} ليالٍ</Badge>
+        </div>
+        <h3 className="text-lg font-bold text-slate-900" dir="ltr">{hotel.name}</h3>
+        <p className="mt-3 text-sm leading-7 text-slate-600">{hotel.notes}</p>
+        <p className="mt-3 text-sm font-medium text-slate-700">{hotel.stayStart} → {hotel.stayEnd}</p>
+        <ActionButtons map={hotel.googleMaps} official={hotel.officialWebsite} booking={hotel.bookingUrl} directions={hotel.directionsUrl} />
+      </div>
+    </div>
+  );
+}
+
+function PlaceCard({ place }) {
+  const Icon = iconByCategory[place.category] || MapPin;
+  return (
+    <div className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {place.bookingRequired ? <Badge tone="gold" icon={CalendarDays}>يتطلب حجز</Badge> : <Badge tone="green" icon={CheckCircle2}>مرن</Badge>}
+          {place.honeymoonFit === "Yes" ? <Badge tone="rose" icon={Heart}>مناسب لشهر العسل</Badge> : <Badge tone="soft">اختياري</Badge>}
+          {place.bestTime ? <Badge tone="blue" icon={Sun}>{place.bestTime}</Badge> : null}
+        </div>
+        <div className="rounded-2xl bg-stone-100 p-2">
+          <Icon className="h-4 w-4 text-slate-700" />
+        </div>
+      </div>
+      <h3 className="text-lg font-bold text-slate-900" dir="ltr">{place.name}</h3>
+      <p className="mt-1 text-sm text-slate-500">{place.city || place.area || place.category}</p>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{place.notes}</p>
+      <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
+        {place.duration ? <span>المدة: {place.duration}</span> : null}
+        {place.subcategory ? <span>• {place.subcategory}</span> : null}
+      </div>
+      {place.goodFor ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {place.goodFor.map((item) => (
+            <span key={item} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-slate-700">{item}</span>
+          ))}
+        </div>
+      ) : null}
+      <ActionButtons map={place.googleMaps} official={place.officialWebsite} booking={place.bookingUrl} directions={place.directionsUrl} />
+    </div>
+  );
+}
+
+function FullProgramRow({ day, index }) {
+  const hotel = day.hotelId ? hotels.find((h) => h.id === day.hotelId) : null;
+  return (
+    <div className="rounded-[24px] border border-stone-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Badge tone="gold">اليوم {index + 1}</Badge>
+        <Badge tone="soft">{day.date}</Badge>
+        <Badge tone={day.energy === "High" ? "rose" : day.energy === "Medium" ? "blue" : "green"}>
+          {day.energy === "High" ? "نشاط مرتفع" : day.energy === "Medium" ? "نشاط متوسط" : "نشاط خفيف"}
+        </Badge>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
+        <div>
+          <h3 className="text-lg font-bold text-slate-900">{day.themeAR}</h3>
+          <p className="text-sm text-slate-500" dir="ltr">{day.themeEN}</p>
+          <div className="mt-3 space-y-2 text-sm text-slate-600">
+            <div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#a67c2e]" />{day.city}</div>
+            <div className="flex items-center gap-2"><Car className="h-4 w-4 text-[#a67c2e]" />{day.drive}</div>
+            <div className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#a67c2e]" />{day.bookingSensitivity}</div>
+            {hotel ? <div className="flex items-center gap-2"><BedDouble className="h-4 w-4 text-[#a67c2e]" /><span dir="ltr">{hotel.name}</span></div> : null}
+          </div>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {Object.entries(day.plan).map(([key, value]) => (
+            <div key={key} className="rounded-2xl bg-stone-50 p-3">
+              <p className="mb-1 text-[11px] font-semibold text-slate-500">{dayPartLabels[key] || key}</p>
+              <p className="text-sm leading-7 text-slate-800">{value || "—"}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DayCard({ day, index, placeById }) {
+  const linkedPlaces = (day.linkedPlaceIds || []).map((id) => placeById[id]).filter(Boolean);
+  const hotel = day.hotelId ? hotels.find((h) => h.id === day.hotelId) : null;
+
+  return (
+    <details className="group overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-sm open:border-amber-300 open:shadow-lg">
+      <summary className="cursor-pointer list-none p-5 md:p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div>
+            <div className="mb-3 flex flex-wrap gap-2">
+              <Badge tone="gold">اليوم {index + 1}</Badge>
+              <Badge tone="soft">{day.date}</Badge>
+              <Badge tone={day.energy === "High" ? "rose" : day.energy === "Medium" ? "blue" : "green"}>
+                {day.energy === "High" ? "نشاط مرتفع" : day.energy === "Medium" ? "نشاط متوسط" : "نشاط خفيف"}
+              </Badge>
+            </div>
+            <h3 className="text-xl font-bold text-slate-900">{day.themeAR}</h3>
+            <p className="mt-1 text-sm text-slate-500" dir="ltr">{day.themeEN}</p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{day.note}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="rounded-2xl bg-stone-50 px-4 py-3 text-sm leading-7 text-slate-700">
+              <div><span className="font-semibold">المدينة:</span> {day.city}</div>
+              <div><span className="font-semibold">القيادة:</span> {day.drive}</div>
+              <div><span className="font-semibold">الحجوزات:</span> {day.bookingSensitivity}</div>
+            </div>
+            <ChevronDown className="hidden h-5 w-5 text-slate-400 transition group-open:rotate-180 md:block" />
+          </div>
+        </div>
+      </summary>
+
+      <div className="border-t border-stone-100 px-5 pb-6 pt-5 md:px-6">
+        {hotel ? (
+          <div className="mb-5 rounded-2xl bg-stone-50 p-4 text-sm leading-7 text-slate-700">
+            <span className="font-semibold">الإقامة:</span> <span dir="ltr">{hotel.name}</span>
+          </div>
+        ) : null}
+
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {Object.entries(day.plan).map(([key, value]) => (
+            <div key={key} className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+              <p className="mb-2 text-xs font-semibold text-slate-500">{dayPartLabels[key] || key}</p>
+              <p className="text-sm leading-7 text-slate-800">{value || "—"}</p>
+            </div>
+          ))}
+        </div>
+
+        {day.plans ? (
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+              <p className="mb-3 font-bold text-amber-900">الخطة A</p>
+              <ul className="space-y-2 text-sm leading-7 text-amber-950">
+                {day.plans.planA.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+              <p className="mb-3 font-bold text-slate-900">الخطة B</p>
+              <ul className="space-y-2 text-sm leading-7 text-slate-700">
+                {day.plans.planB.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
+
+        {linkedPlaces.length ? (
+          <div className="mt-6">
+            <p className="mb-4 text-sm font-bold text-slate-900">الأماكن المرتبطة بهذا اليوم</p>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {linkedPlaces.map((place) => {
+                const rule = alternativeRules.find((r) => r.ifPlace === place.id);
+                const altPlaces = rule ? rule.suggest.map((id) => placeById[id]).filter(Boolean) : [];
+                return (
+                  <div key={place.id} className="rounded-[24px] border border-stone-200 bg-white p-4">
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      {place.bookingRequired ? <Badge tone="gold" icon={CalendarDays}>يتطلب حجز</Badge> : <Badge tone="green" icon={CheckCircle2}>مرن</Badge>}
+                      {place.weatherSensitive ? <Badge tone="blue" icon={AlertCircle}>حساس للطقس</Badge> : null}
+                      {place.honeymoonFit === "Yes" ? <Badge tone="rose" icon={Heart}>مناسب لشهر العسل</Badge> : <Badge tone="soft">اختياري</Badge>}
+                    </div>
+                    <h4 className="text-base font-bold text-slate-900" dir="ltr">{place.name}</h4>
+                    <p className="mt-1 text-sm text-slate-500">{place.subcategory}</p>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{place.notes}</p>
+                    <p className="mt-3 text-xs font-medium text-slate-500">أفضل وقت: {place.bestTime} • المدة: {place.duration}</p>
+                    <ActionButtons map={place.googleMaps} official={place.officialWebsite} booking={place.bookingUrl} directions={place.directionsUrl} compact />
+                    {rule ? (
+                      <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4">
+                        <p className="mb-2 text-sm font-bold text-sky-900">بدائل ذكية</p>
+                        <p className="mb-3 text-sm leading-7 text-sky-900/80">{rule.reason}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {altPlaces.map((alt) => (
+                            <a key={alt.id} href={alt.directionsUrl || alt.googleMaps || "#"} target="_blank" rel="noreferrer" className="rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs font-semibold text-sky-900">
+                              {alt.name}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
+function QuickJumpBar() {
+  return (
+    <div className="sticky top-[73px] z-30 mb-6 hidden rounded-3xl border border-stone-200 bg-white/90 p-3 shadow-sm backdrop-blur lg:block">
+      <div className="flex flex-wrap gap-2">
+        {topSections.map((item) => {
+          const Icon = item.icon;
+          return (
+            <a key={item.id} href={`#${item.id}`} className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-stone-200">
+              <Icon className="h-4 w-4" />
+              {item.label}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MobileBottomNav() {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-stone-200 bg-white/95 px-3 py-3 backdrop-blur-xl md:hidden">
+      <div className="mx-auto grid max-w-md grid-cols-5 gap-2">
+        {topSections.map((item) => {
+          const Icon = item.icon;
+          return (
+            <a key={item.id} href={`#${item.id}`} className="rounded-2xl bg-stone-100 px-2 py-2 text-center text-[11px] font-semibold text-slate-700">
+              <Icon className="mx-auto mb-1 h-4 w-4" />
+              {item.label}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function SouthAfricaHoneymoonSite() {
+  const [activeRegion, setActiveRegion] = useState("All");
+
+  const placeById = useMemo(
+    () => Object.fromEntries([...activities, ...hotels, ...restaurants, ...marketsAndShopping].map((p) => [p.id, p])),
+    []
+  );
+
+  const activityRegions = ["All", ...new Set(activities.map((a) => a.city))];
+  const filteredActivities = activeRegion === "All" ? activities : activities.filter((a) => a.city === activeRegion);
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-[#f7f4ee] text-slate-900">
+      <div className="sticky top-0 z-40 border-b border-white/10 bg-[#13202b]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-[#e2c36b]" dir="ltr">{tripMeta.heroTitleEN}</p>
+            <p className="text-sm font-semibold text-white">{tripMeta.heroTitleAR} | {tripMeta.coupleNamesAR}</p>
+          </div>
+          <nav className="hidden gap-2 md:flex">
+            {topSections.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a key={item.id} href={`#${item.id}`} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">
+                  <Icon className="h-4 w-4" />
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
+      <section id="home" className="relative overflow-hidden bg-[#13202b]">
+        <div className="absolute inset-0">
+          <img src={heroImages.cover} alt="South Africa" className="h-full w-full object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#13202b]/85 via-[#13202b]/70 to-[#f7f4ee]" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 md:px-6 md:pb-24 md:pt-24">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-xs uppercase tracking-[0.42em] text-[#e2c36b]" dir="ltr">Luxury Mobile-First Honeymoon Planner</p>
+            <h1 className="text-4xl font-extrabold leading-tight text-white md:text-6xl">{tripMeta.heroTitleAR}</h1>
+            <p className="mt-3 text-lg text-white/80" dir="ltr">{tripMeta.heroTitleEN}</p>
+            <p className="mt-2 text-base text-white/75">{tripMeta.coupleNamesAR} • {tripMeta.destinationCountry} 2026</p>
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-white/85 md:text-base">
+              نسخة أكثر هدوءًا ونضجًا في الواجهة، مع بساطة أوضح في الاستعراض، ألوان أنعم، كلمات عربية أقرب للاستخدام، وتنقل سلس بين الأقسام والبرنامج.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#itinerary" className="rounded-2xl bg-[#e2c36b] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-[#edd58d]">ابدأ الرحلة</a>
+              <a href="#full-program" className="rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15">الخطة الكاملة</a>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-4">
+            <StatCard label="المدة" value="17 أبريل → 3 مايو" icon={CalendarDays} />
+            <StatCard label="الطابع" value="فاخر • رومانسي • مريح" icon={Heart} />
+            <StatCard label="التنقل" value="سيارة مستأجرة" icon={Car} />
+            <StatCard label="المسار" value="كيب تاون → سفاري → جاردن روت" icon={Route} />
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-7xl space-y-20 px-4 py-10 md:px-6 md:py-14">
+        <QuickJumpBar />
+
+        <section className="grid gap-4 md:grid-cols-4">
+          {overviewCards.map((item) => (
+            <HeroOverviewCard key={item.title} item={item} />
+          ))}
+        </section>
+
+        <section id="about">
+          <SectionTitle eyebrow="About the Honeymoon" title="عن الرحلة" subtitle={pageSections[0].body} />
+        </section>
+
+        <section id="why-sa">
+          <SectionTitle eyebrow="Why South Africa" title="لماذا جنوب أفريقيا" subtitle={pageSections[1].body} />
+        </section>
+
+        <section id="about-sa">
+          <SectionTitle eyebrow="About South Africa" title="عن جنوب أفريقيا" subtitle={pageSections[2].body} />
+        </section>
+
+        <section id="flight">
+          <SectionTitle eyebrow="Flight Plan" title="خطة الطيران" subtitle="خط زمني واضح للرحلات المؤكدة مع مواعيد المغادرة والوصول." />
+          <FlightTimeline />
+        </section>
+
+        <section id="stay">
+          <SectionTitle eyebrow="Stay Plan" title="خطة السكن" subtitle="الفنادق الأساسية مع التواريخ والخرائط والاتجاهات وروابط الحجز بشكل واضح وسريع." />
+          <StayPlanTable />
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {hotels.map((hotel) => (
+              <HotelCard key={hotel.id} hotel={hotel} />
+            ))}
+          </div>
+        </section>
+
+        <section id="itinerary">
+          <SectionTitle eyebrow="Daily Itinerary" title="البرنامج اليومي" subtitle="كل يوم قابل للفتح بشكل واضح ومريح، مع أهم المعلومات والبدائل الذكية عند الحاجة." />
+          <div className="mb-5 rounded-[28px] border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
+            <p className="mb-2 flex items-center gap-2 font-bold"><Info className="h-4 w-4" /> ملاحظة موسمية</p>
+            يوم Hermanus جميل بصريًا، لكن أبريل خارج ذروة موسم الحيتان، لذلك القارب يبقى اختياريًا ومن أجل المشهد أكثر من ضمان المشاهدة.
+          </div>
+          <div className="space-y-5">
+            {dailyPlans.map((day, idx) => (
+              <DayCard key={day.id} day={day} index={idx} placeById={placeById} />
+            ))}
+          </div>
+        </section>
+
+        <section id="activities">
+          <SectionTitle eyebrow="Activities" title="الأنشطة" subtitle="عرض مبسط وواضح للأنشطة مع فلترة حسب المنطقة وروابط سريعة للخرائط والاتجاهات." />
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-700">
+              <Filter className="h-4 w-4" /> فلترة المنطقة
+            </div>
+            {activityRegions.map((region) => (
+              <button
+                key={region}
+                onClick={() => setActiveRegion(region)}
+                className={cls(
+                  "rounded-full border px-4 py-2 text-sm font-semibold transition",
+                  activeRegion === region ? "border-slate-900 bg-slate-900 text-white" : "border-stone-300 bg-white text-slate-700 hover:bg-stone-50"
+                )}
+              >
+                {region}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {filteredActivities.map((place) => (
+              <PlaceCard key={place.id} place={place} />
+            ))}
+          </div>
+        </section>
+
+        <section id="restaurants">
+          <SectionTitle eyebrow="Restaurants" title="المطاعم والمقاهي" subtitle="خيارات موزعة على المسار مع إبراز الأماكن الأنسب للأجواء الرومانسية أو التوقفات الخفيفة." />
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {restaurants.map((place) => (
+              <PlaceCard key={place.id} place={place} />
+            ))}
+          </div>
+        </section>
+
+        <section id="shopping">
+          <SectionTitle eyebrow="Markets & Shopping" title="الأسواق والتسوق" subtitle="أماكن الهدايا والتسوق النهائي مرتبة بشكل بسيط وواضح." />
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {marketsAndShopping.map((place) => (
+              <PlaceCard key={place.id} place={place} />
+            ))}
+          </div>
+        </section>
+
+        <section id="full-program">
+          <SectionTitle eyebrow="Full Program View" title="عرض كامل البرنامج" subtitle="نسخة تشغيلية متكاملة وسريعة القراءة أثناء التنقل، للاستفادة من الانتقال بين الأيام والبرامج بسهولة." />
+          <div className="space-y-4">
+            {dailyPlans.map((day, idx) => (
+              <FullProgramRow key={day.id} day={day} index={idx} />
+            ))}
+          </div>
+        </section>
+
+        <section id="packing">
+          <SectionTitle eyebrow="Notes & Tips" title="التجهيزات والملاحظات" subtitle="قائمة عملية مختصرة أثناء السفر." />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {pageSections.find((s) => s.id === "packing")?.bullets.map((item) => (
+              <div key={item} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-sm text-sm leading-7 text-slate-700">{item}</div>
+            ))}
+          </div>
+        </section>
+
+        <section id="links">
+          <SectionTitle eyebrow="Useful Links" title="الروابط المفيدة" subtitle="مجموعة مركزة من روابط الفنادق والأنشطة الأساسية لفتحها بسرعة أثناء الرحلة." />
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {quickLinks.map((item) => (
+              <div key={`${item.group}-${item.id}`} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-sm">
+                <Badge tone="soft">{item.group}</Badge>
+                <h3 className="mt-3 text-base font-bold text-slate-900" dir="ltr">{item.name}</h3>
+                <ActionButtons map={item.googleMaps} official={item.officialWebsite} booking={item.bookingUrl} directions={item.directionsUrl} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="memories" className="overflow-hidden rounded-[36px] bg-[#13202b] px-6 py-12 text-white md:px-10">
+          <p className="text-xs uppercase tracking-[0.35em] text-[#e2c36b]" dir="ltr">Final Note</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-5xl">ختام الرحلة الأولى معًا</h2>
+          <p className="mt-5 max-w-3xl text-sm leading-8 text-white/80 md:text-base">
+            تم تبسيط الواجهة وتحسين ألوانها وتكثيف العربية داخلها، مع الحفاظ على الفخامة والوضوح وسلاسة الانتقال بين الأقسام والخطة الكاملة.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#home" className="rounded-2xl bg-[#e2c36b] px-5 py-3 text-sm font-bold text-slate-950">العودة للبداية</a>
+            <a href="#full-program" className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white">فتح الخطة الكاملة</a>
+          </div>
+        </section>
+      </main>
+
+      <MobileBottomNav />
+    </div>
+  );
+}
