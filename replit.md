@@ -29,7 +29,7 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 - **love_messages**: Chat messages between partners with author, content, likes, likedBy array
 
 ## Pages
-1. `/` - **Home**: Scrollable creative showcase with parallax hero, daily quote, trip progress bar, animated stats (6 stat cards), romantic message, full trip map (CartoDB Voyager), interactive station cards, expandable daily schedule, boarding pass flight cards, enhanced footer with quick links to day guide, love messages, flights, and bookings
+1. `/` - **Home**: Premium Arabic travel guide with warm cream (#f7f4ee) background, dark navy (#13202b) hero with Unsplash cover photo, gold (#e2c36b) accents. Sections: hero with stats, 4 destination overview cards, flight timeline (Qatar Airways), hotel cards with images/booking links, expandable daily itinerary with color-coded days (teal/amber/emerald/violet), filterable activities by region, restaurants, quick links, closing banner
 2. `/day/:dayNumber` - **Day Guide**: Mobile-friendly daily itinerary with station-colored header, interactive map, activities/restaurants with completion toggles, hotel info, day navigation arrows
 3. `/dashboard` or `/dashboard/:dayNumber` - **Dashboard/Planning**: Day-by-day management with hotel info, per-day interactive map, activities/restaurants CRUD operations, completion toggles, smart URL detection in notes
 4. `/bookings` - **Bookings**: Track booking status for activities and restaurants that require reservations, PATCH with bookingStatus
@@ -39,16 +39,11 @@ A honeymoon trip planning and documentation web app for Sulaiman & Esraa's trip 
 8. `/admin` - **Admin Panel**: Back-office management with 4 tabs (Days, Itinerary, Places, Hotels). Light theme, clean table layout, inline booking status dropdowns, edit dialogs, places CRUD with search
 
 ## Color Palette
-- **Background**: `#0f1923` (warm dark navy) with gradients to `#162233`
-- **Primary Accent**: `#14b8a6` (teal-500) / `#2dd4bf` (teal-400 for highlights)
-- **Station Colors**:
-  - Adventure (days 1-4): `#14b8a6` teal — gradient `from-[#14b8a6] to-[#0d9488]`
-  - Nature (day 5): `#22c55e` green — gradient `from-[#22c55e] to-[#16a34a]`
-  - Chilling (days 6-9): `#f59e0b` amber — gradient `from-[#f59e0b] to-[#d97706]`
-  - Exploring (days 10-12): `#8b5cf6` violet — gradient `from-[#8b5cf6] to-[#7c3aed]`
-- **Text**: `white/90` primary, `white/60-70` secondary, `white/50` tertiary
-- **Borders/Dividers**: `white/[0.10]` to `white/[0.15]`
-- **Completion green**: `#22c55e` with green glow effects
+- **Home Page Background**: `#f7f4ee` (warm cream)
+- **Hero/Nav/Closing**: `#13202b` (dark navy)
+- **Gold Accent**: `#e2c36b` (highlights, CTAs, badges)
+- **Day Colors**: teal (days 1-4 Cape Town), amber (day 5 safari), emerald (days 6-9 Garden Route), violet (days 10-12 return)
+- **Cards**: White with `border-stone-200`, `rounded-[24px]-[28px]`
 - **Logo**: Invert filter on dark backgrounds
 
 ## API Endpoints
