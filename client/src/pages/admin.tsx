@@ -326,6 +326,7 @@ function ActivitiesTab() {
     nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false,
   });
   const [newDayId, setNewDayId] = useState<string>("");
+  const [activityCategory, setActivityCategory] = useState("");
 
   const createActivity = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -366,6 +367,7 @@ function ActivitiesTab() {
   const openEdit = (item: Activity) => {
     setEditItem(item);
     setIsNew(false);
+    setActivityCategory(item.category || "");
     setFormData({
       nameAr: item.nameAr, name: item.name, time: item.time || "",
       notes: item.notes || "", mapUrl: item.mapUrl || "", directionsUrl: item.directionsUrl || "",
@@ -377,6 +379,7 @@ function ActivitiesTab() {
     setEditItem({} as Activity);
     setIsNew(true);
     setNewDayId(days?.[0]?.id?.toString() || "");
+    setActivityCategory("");
     setFormData({ nameAr: "", name: "", time: "", notes: "", mapUrl: "", directionsUrl: "", officialWebsite: "", bookingUrl: "", bookingRequired: false });
   };
 
@@ -473,6 +476,7 @@ function ActivitiesTab() {
                     bookingUrl: place.bookingUrl || "",
                     bookingRequired: place.bookingRequired || false,
                   }));
+                  setActivityCategory(place.category || "");
                 }} />
               </>
             )}
@@ -487,6 +491,10 @@ function ActivitiesTab() {
             <div>
               <label className="text-sm text-gray-600 mb-1 block">الوقت</label>
               <Input value={formData.time} onChange={(e) => setFormData(p => ({ ...p, time: e.target.value }))} placeholder="09:00 AM" data-testid="input-edit-time" />
+            </div>
+            <div>
+              <label className="text-sm text-gray-600 mb-1 block">الفئة</label>
+              <Input value={activityCategory} onChange={(e) => setActivityCategory(e.target.value)} placeholder="Nature, Safari, Adventure..." dir="ltr" data-testid="input-edit-category" />
             </div>
             <div>
               <label className="text-sm text-gray-600 mb-1 block">ملاحظات</label>
@@ -519,6 +527,7 @@ function ActivitiesTab() {
                   mapUrl: formData.mapUrl || null, directionsUrl: formData.directionsUrl || null,
                   officialWebsite: formData.officialWebsite || null, bookingUrl: formData.bookingUrl || null,
                   bookingRequired: formData.bookingRequired,
+                  category: activityCategory || null,
                 };
                 if (isNew) {
                   data.dayId = parseInt(newDayId);
@@ -842,7 +851,7 @@ function PlacesTab() {
     });
   };
 
-  const categories = [...new Set((places || []).map(p => p.category).filter(Boolean))].sort();
+  const categories = Array.from(new Set((places || []).map(p => p.category).filter(Boolean))).sort();
 
   const filteredPlaces = places?.filter(p => {
     const matchesSearch = !search || p.nameAr.includes(search) || p.name.toLowerCase().includes(search.toLowerCase()) ||
