@@ -253,8 +253,11 @@ export async function registerRoutes(
     const stats = allDays.map(day => {
       const dayActivities = allActivities.filter(a => a.dayId === day.id);
       const dayRestaurants = allRestaurants.filter(r => r.dayId === day.id);
+      const daySchedule = allScheduleItems.filter(s => s.dayId === day.id);
       const coffeeActivities = dayActivities.filter(a => a.category && /كوفي|coffee/i.test(a.category));
       const coffeeRestaurants = dayRestaurants.filter(r => (r.type && /كوفي|coffee/i.test(r.type)) || (r.typeAr && /كوفي|coffee/i.test(r.typeAr)));
+      const completedActivities = dayActivities.filter(a => a.completed).length;
+      const completedSchedule = daySchedule.filter(s => s.completed).length;
       return {
         dayId: day.id,
         dayNumber: day.dayNumber,
@@ -263,7 +266,9 @@ export async function registerRoutes(
         activityCount: dayActivities.length,
         restaurantCount: dayRestaurants.length,
         coffeeCount: coffeeActivities.length + coffeeRestaurants.length,
-        completedCount: dayActivities.filter(a => a.completed).length,
+        scheduleItemCount: daySchedule.length,
+        completedCount: completedActivities + completedSchedule,
+        totalCount: dayActivities.length + daySchedule.length,
       };
     });
     res.json(stats);

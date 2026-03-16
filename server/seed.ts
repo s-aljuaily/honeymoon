@@ -109,145 +109,128 @@ export async function seedDatabase() {
     createdDays.push(created);
   }
 
-  const scheduleData: { dayIdx: number; items: { timeSlot: string; descriptionAr: string }[] }[] = [
-    // Setup Day -3 (idx 0) - Wedding night
+  const scheduleData: { dayIdx: number; items: { timeSlot: string; descriptionAr: string; mapUrl?: string }[] }[] = [
     { dayIdx: 0, items: [
       { timeSlot: "بعد العرس", descriptionAr: "تسجيل دخول الفندق والراحة" },
       { timeSlot: "ليلًا", descriptionAr: "عشاء خفيف داخل الغرفة / خدمة غرف" },
     ]},
-    // Setup Day -2 (idx 1) - Relaxation
     { dayIdx: 1, items: [
       { timeSlot: "صباح", descriptionAr: "فطور بالفندق" },
       { timeSlot: "ظهر", descriptionAr: "سبا أو مساج" },
       { timeSlot: "عصر", descriptionAr: "تمشية خفيفة أو كوفي" },
       { timeSlot: "مساء", descriptionAr: "زيارة أهل والعودة للفندق" },
     ]},
-    // Setup Day -1 (idx 2) - Preparation
     { dayIdx: 2, items: [
       { timeSlot: "صباح", descriptionAr: "فطور خفيف" },
       { timeSlot: "ظهر", descriptionAr: "زيارة أهل" },
       { timeSlot: "عصر", descriptionAr: "تجهيز الشنط" },
       { timeSlot: "ليل", descriptionAr: "نوم مبكر" },
     ]},
-    // Travel Day 0 (idx 3)
     { dayIdx: 3, items: [
       { timeSlot: "مساء", descriptionAr: "التوجه للمطار" },
       { timeSlot: "20:25", descriptionAr: "إقلاع RUH → DOH" },
       { timeSlot: "02:40", descriptionAr: "إقلاع DOH → CPT" },
     ]},
-    // Day 1 (idx 4)
     { dayIdx: 4, items: [
-      { timeSlot: "11:30", descriptionAr: "الوصول إلى مطار كيب تاون" },
+      { timeSlot: "11:30", descriptionAr: "الوصول إلى مطار كيب تاون", mapUrl: "https://www.google.com/maps/search/?api=1&query=Cape%20Town%20International%20Airport" },
       { timeSlot: "بعد الجوازات", descriptionAr: "استلام السيارة والتوجه للفندق" },
       { timeSlot: "العصر", descriptionAr: "Check-in وراحة" },
-      { timeSlot: "المغرب", descriptionAr: "تمشية خفيفة على Camps Bay Beach" },
+      { timeSlot: "المغرب", descriptionAr: "تمشية خفيفة على Camps Bay Beach", mapUrl: "https://www.google.com/maps/search/?api=1&query=Camps%20Bay%20Beach%20Cape%20Town" },
       { timeSlot: "العشاء", descriptionAr: "Paranga أو The Codfather أو Mantra Cafe" },
     ]},
-    // Day 2 (idx 5)
     { dayIdx: 5, items: [
       { timeSlot: "10:00", descriptionAr: "فطور" },
-      { timeSlot: "11:30", descriptionAr: "التوجه إلى Table Mountain" },
-      { timeSlot: "12:00", descriptionAr: "الصعود بالتلفريك" },
-      { timeSlot: "14:00", descriptionAr: "التوجه إلى Kirstenbosch" },
-      { timeSlot: "16:30", descriptionAr: "الوصول إلى V&A Waterfront" },
-      { timeSlot: "20:00", descriptionAr: "عشاء في الووترفرونت" },
+      { timeSlot: "11:30", descriptionAr: "التوجه إلى Table Mountain", mapUrl: "https://www.google.com/maps/search/?api=1&query=Table%20Mountain%20Aerial%20Cableway%20Cape%20Town" },
+      { timeSlot: "12:00", descriptionAr: "الصعود بالتلفريك", mapUrl: "https://www.google.com/maps/search/?api=1&query=Table%20Mountain%20Aerial%20Cableway%20Cape%20Town" },
+      { timeSlot: "14:00", descriptionAr: "التوجه إلى Kirstenbosch", mapUrl: "https://www.google.com/maps/search/?api=1&query=Kirstenbosch%20National%20Botanical%20Garden%20Cape%20Town" },
+      { timeSlot: "16:30", descriptionAr: "الوصول إلى V&A Waterfront", mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town" },
+      { timeSlot: "20:00", descriptionAr: "عشاء في الووترفرونت", mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town" },
     ]},
-    // Day 3 (idx 6)
     { dayIdx: 6, items: [
       { timeSlot: "صباح متأخر", descriptionAr: "فطور في Camps Bay" },
-      { timeSlot: "12:00-14:00", descriptionAr: "رحلة هليكوبتر" },
-      { timeSlot: "بعد الظهر", descriptionAr: "تمشية Waterfront" },
-      { timeSlot: "المغرب", descriptionAr: "Sea Point Promenade" },
-      { timeSlot: "19:00", descriptionAr: "عشاء GOLD" },
+      { timeSlot: "12:00-14:00", descriptionAr: "رحلة هليكوبتر", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sport%20Helicopters%20Cape%20Town%20V%26A%20Waterfront" },
+      { timeSlot: "بعد الظهر", descriptionAr: "تمشية Waterfront", mapUrl: "https://www.google.com/maps/search/?api=1&query=V%26A%20Waterfront%20Cape%20Town" },
+      { timeSlot: "المغرب", descriptionAr: "Sea Point Promenade", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sea%20Point%20Promenade%20Cape%20Town" },
+      { timeSlot: "19:00", descriptionAr: "عشاء GOLD", mapUrl: "https://www.google.com/maps/search/?api=1&query=Gold%20Restaurant%20Cape%20Town" },
     ]},
-    // Day 4 (idx 7)
     { dayIdx: 7, items: [
       { timeSlot: "07:30", descriptionAr: "الاستيقاظ" },
       { timeSlot: "08:00", descriptionAr: "فطور سريع" },
-      { timeSlot: "09:45", descriptionAr: "Boulders Beach" },
-      { timeSlot: "11:45", descriptionAr: "Cape Point" },
-      { timeSlot: "14:30", descriptionAr: "Chapman's Peak Drive" },
-      { timeSlot: "16:00", descriptionAr: "Atlantis Dunes" },
-      { timeSlot: "17:45", descriptionAr: "Cool Runnings Toboggan" },
+      { timeSlot: "09:45", descriptionAr: "Boulders Beach", mapUrl: "https://www.google.com/maps/search/?api=1&query=Boulders%20Penguin%20Colony%20Cape%20Town" },
+      { timeSlot: "11:45", descriptionAr: "Cape Point", mapUrl: "https://www.google.com/maps/search/?api=1&query=Cape%20Point%20Cape%20Town" },
+      { timeSlot: "14:30", descriptionAr: "Chapman's Peak Drive", mapUrl: "https://www.google.com/maps/search/?api=1&query=Chapman%27s%20Peak%20Drive%20Cape%20Town" },
+      { timeSlot: "16:00", descriptionAr: "Atlantis Dunes", mapUrl: "https://www.google.com/maps/search/?api=1&query=Atlantis%20Dunes%20Cape%20Town" },
+      { timeSlot: "17:45", descriptionAr: "Cool Runnings Toboggan", mapUrl: "https://www.google.com/maps/search/?api=1&query=Cool%20Runnings%20Cape%20Town" },
       { timeSlot: "19:30", descriptionAr: "عشاء" },
     ]},
-    // Day 5 (idx 8)
     { dayIdx: 8, items: [
       { timeSlot: "صباح", descriptionAr: "فطور وتسجيل خروج" },
-      { timeSlot: "09:30 تقريبًا", descriptionAr: "الانطلاق إلى Botlierskop" },
+      { timeSlot: "09:30 تقريبًا", descriptionAr: "الانطلاق إلى Botlierskop", mapUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay" },
       { timeSlot: "15:30", descriptionAr: "الوصول وCheck-in" },
-      { timeSlot: "17:00", descriptionAr: "Sunset Safari" },
+      { timeSlot: "17:00", descriptionAr: "Sunset Safari", mapUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay" },
       { timeSlot: "ليلًا", descriptionAr: "عشاء بالمحمية" },
     ]},
-    // Day 6 (idx 9)
     { dayIdx: 9, items: [
-      { timeSlot: "06:30", descriptionAr: "Sunrise Safari" },
+      { timeSlot: "06:30", descriptionAr: "Sunrise Safari", mapUrl: "https://www.google.com/maps/search/?api=1&query=Botlierskop%20Private%20Game%20Reserve%20Mossel%20Bay" },
       { timeSlot: "09:00", descriptionAr: "فطور" },
       { timeSlot: "10:30", descriptionAr: "تسجيل الخروج" },
       { timeSlot: "11:00", descriptionAr: "الانطلاق" },
-      { timeSlot: "ظهر", descriptionAr: "Mossel Bay توقف خفيف" },
-      { timeSlot: "قبل الوصول", descriptionAr: "Dolphin Point" },
-      { timeSlot: "15:00 تقريبًا", descriptionAr: "Check-in في Views" },
+      { timeSlot: "ظهر", descriptionAr: "Mossel Bay توقف خفيف", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mossel%20Bay%20South%20Africa" },
+      { timeSlot: "قبل الوصول", descriptionAr: "Dolphin Point", mapUrl: "https://www.google.com/maps/search/?api=1&query=Dolphin%20Point%20Wilderness%20South%20Africa" },
+      { timeSlot: "15:00 تقريبًا", descriptionAr: "Check-in في Views", mapUrl: "https://www.google.com/maps/search/?api=1&query=Views%20Boutique%20Hotel%20Spa%20Wilderness" },
       { timeSlot: "المساء", descriptionAr: "شاطئ/كوفي/عشاء" },
     ]},
-    // Day 7A (idx 10)
     { dayIdx: 10, items: [
       { timeSlot: "صباح", descriptionAr: "فطور" },
-      { timeSlot: "صباح", descriptionAr: "Wild Oats Market" },
+      { timeSlot: "صباح", descriptionAr: "Wild Oats Market", mapUrl: "https://www.google.com/maps/search/?api=1&query=Wild%20Oats%20Community%20Farmers%20Market%20Sedgefield" },
       { timeSlot: "قبل الظهر", descriptionAr: "التوجه إلى Knysna" },
-      { timeSlot: "الظهر", descriptionAr: "قارب في Knysna Lagoon" },
-      { timeSlot: "العصر", descriptionAr: "Knysna Heads" },
-      { timeSlot: "المساء", descriptionAr: "Waterfront + عشاء" },
+      { timeSlot: "الظهر", descriptionAr: "قارب في Knysna Lagoon", mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Lagoon%20Charters" },
+      { timeSlot: "العصر", descriptionAr: "Knysna Heads", mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Heads" },
+      { timeSlot: "المساء", descriptionAr: "Waterfront + عشاء", mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Waterfront" },
     ]},
-    // Day 7B (idx 11)
     { dayIdx: 11, items: [
       { timeSlot: "صباح", descriptionAr: "فطور" },
-      { timeSlot: "صباح", descriptionAr: "Wild Oats Market" },
-      { timeSlot: "الظهر", descriptionAr: "Knysna Waterfront" },
-      { timeSlot: "العصر", descriptionAr: "Knysna Heads" },
+      { timeSlot: "صباح", descriptionAr: "Wild Oats Market", mapUrl: "https://www.google.com/maps/search/?api=1&query=Wild%20Oats%20Community%20Farmers%20Market%20Sedgefield" },
+      { timeSlot: "الظهر", descriptionAr: "Knysna Waterfront", mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Waterfront" },
+      { timeSlot: "العصر", descriptionAr: "Knysna Heads", mapUrl: "https://www.google.com/maps/search/?api=1&query=Knysna%20Heads" },
       { timeSlot: "المساء", descriptionAr: "كوفي/عشاء ثم العودة" },
     ]},
-    // Day 8 (idx 12)
     { dayIdx: 12, items: [
       { timeSlot: "صباح", descriptionAr: "فطور" },
-      { timeSlot: "10:00", descriptionAr: "Monkeyland" },
-      { timeSlot: "11:30", descriptionAr: "Birds of Eden" },
-      { timeSlot: "13:00", descriptionAr: "غداء في Plettenberg Bay" },
-      { timeSlot: "15:30", descriptionAr: "Bloukrans Bungy / Skywalk" },
-      { timeSlot: "16:30", descriptionAr: "Tsitsikamma Canopy Tour أو نشاط قريب" },
+      { timeSlot: "10:00", descriptionAr: "Monkeyland", mapUrl: "https://www.google.com/maps/search/?api=1&query=Monkeyland%20Primate%20Sanctuary%20Plettenberg%20Bay" },
+      { timeSlot: "11:30", descriptionAr: "Birds of Eden", mapUrl: "https://www.google.com/maps/search/?api=1&query=Birds%20of%20Eden%20Plettenberg%20Bay" },
+      { timeSlot: "13:00", descriptionAr: "غداء في Plettenberg Bay", mapUrl: "https://www.google.com/maps/search/?api=1&query=Plettenberg%20Bay%20South%20Africa" },
+      { timeSlot: "15:30", descriptionAr: "Bloukrans Bungy / Skywalk", mapUrl: "https://www.google.com/maps/search/?api=1&query=Bloukrans%20Bungy%20South%20Africa" },
+      { timeSlot: "16:30", descriptionAr: "Tsitsikamma Canopy Tour أو نشاط قريب", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tsitsikamma%20Canopy%20Tour%20Storms%20River" },
     ]},
-    // Day 9 (idx 13)
     { dayIdx: 13, items: [
       { timeSlot: "صباح", descriptionAr: "فطور" },
-      { timeSlot: "صباح", descriptionAr: "Wilderness Beach Walk" },
-      { timeSlot: "ظهر", descriptionAr: "Kayaking" },
-      { timeSlot: "عصر", descriptionAr: "سبا بالفندق" },
+      { timeSlot: "صباح", descriptionAr: "Wilderness Beach Walk", mapUrl: "https://www.google.com/maps/search/?api=1&query=Wilderness%20Beach%20South%20Africa" },
+      { timeSlot: "ظهر", descriptionAr: "Kayaking", mapUrl: "https://www.google.com/maps/search/?api=1&query=Kaaimans%20Adventures%20Wilderness" },
+      { timeSlot: "عصر", descriptionAr: "سبا بالفندق", mapUrl: "https://www.google.com/maps/search/?api=1&query=Views%20Boutique%20Hotel%20Spa%20Wilderness" },
       { timeSlot: "المغرب", descriptionAr: "غروب" },
       { timeSlot: "العشاء", descriptionAr: "عشاء رومانسي" },
     ]},
-    // Day 10 (idx 14)
     { dayIdx: 14, items: [
       { timeSlot: "09:00", descriptionAr: "فطور وتسجيل خروج" },
       { timeSlot: "10:00", descriptionAr: "الانطلاق" },
-      { timeSlot: "12:30", descriptionAr: "الوصول إلى Hermanus" },
-      { timeSlot: "13:00", descriptionAr: "غداء" },
-      { timeSlot: "14:30", descriptionAr: "Boat Tour" },
-      { timeSlot: "16:00", descriptionAr: "Cliff Walk" },
+      { timeSlot: "12:30", descriptionAr: "الوصول إلى Hermanus", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20South%20Africa" },
+      { timeSlot: "13:00", descriptionAr: "غداء", mapUrl: "https://www.google.com/maps/search/?api=1&query=Bientang%27s%20Cave%20Restaurant%20Hermanus" },
+      { timeSlot: "14:30", descriptionAr: "Boat Tour", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Whale%20Watchers" },
+      { timeSlot: "16:00", descriptionAr: "Cliff Walk", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hermanus%20Cliff%20Path" },
       { timeSlot: "18:00", descriptionAr: "الانطلاق إلى كيب تاون" },
       { timeSlot: "20:00", descriptionAr: "الوصول للفندق" },
     ]},
-    // Day 11 (idx 15)
     { dayIdx: 15, items: [
       { timeSlot: "صباح", descriptionAr: "فطور" },
-      { timeSlot: "صباح", descriptionAr: "Canal Walk" },
+      { timeSlot: "صباح", descriptionAr: "Canal Walk", mapUrl: "https://www.google.com/maps/search/?api=1&query=Canal%20Walk%20Shopping%20Centre%20Cape%20Town" },
       { timeSlot: "ظهر", descriptionAr: "غداء داخل/قرب Canal Walk" },
-      { timeSlot: "عصر", descriptionAr: "Sea Point Promenade" },
+      { timeSlot: "عصر", descriptionAr: "Sea Point Promenade", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sea%20Point%20Promenade%20Cape%20Town" },
       { timeSlot: "المساء", descriptionAr: "عشاء جميل" },
     ]},
-    // Day 12 (idx 16)
     { dayIdx: 16, items: [
       { timeSlot: "قبل الرحلة", descriptionAr: "تأكيد وقت الخروج والتوجه للمطار" },
-      { timeSlot: "في حال توفر وقت فقط", descriptionAr: "Greenmarket أو Waterfront خفيف جدًا" },
+      { timeSlot: "في حال توفر وقت فقط", descriptionAr: "Greenmarket أو Waterfront خفيف جدًا", mapUrl: "https://www.google.com/maps/search/?api=1&query=Greenmarket%20Square%20Cape%20Town" },
     ]},
   ];
 
@@ -258,6 +241,7 @@ export async function seedDatabase() {
         timeSlot: items[i].timeSlot,
         descriptionAr: items[i].descriptionAr,
         sortOrder: i + 1,
+        ...(items[i].mapUrl ? { mapUrl: items[i].mapUrl } : {}),
       });
     }
   }

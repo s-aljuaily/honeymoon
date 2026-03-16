@@ -4,12 +4,25 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation } from "wouter";
 import {
   MapPin, BedDouble, ChevronDown, Ticket, Globe, Clock,
-  CalendarDays, Plus, Pencil, Trash2, Save, X, Settings, Check
+  CalendarDays, Plus, Pencil, Trash2, Save, X, Settings, Check, CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import type { Day, Hotel as HotelType, Activity, ScheduleItem } from "@shared/schema";
+
+interface DayStats {
+  dayId: number;
+  dayNumber: number;
+  dateStr: string;
+  cityAr: string;
+  activityCount: number;
+  restaurantCount: number;
+  coffeeCount: number;
+  scheduleItemCount: number;
+  completedCount: number;
+  totalCount: number;
+}
 
 function getDayRegionColor(dayNumber: number) {
   if (dayNumber <= 0) return { bg: "bg-rose-500/10", text: "text-rose-600", badge: "bg-rose-100 text-rose-700" };
@@ -171,7 +184,7 @@ function InlineScheduleEditor({ day }: { day: Day }) {
   );
 }
 
-function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle, isToday }: {
+function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle, isToday, stats }: {
   day: Day;
   hotel?: HotelType;
   activities: Activity[];
@@ -179,6 +192,7 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
   isExpanded: boolean;
   onToggle: () => void;
   isToday: boolean;
+  stats?: DayStats;
 }) {
   const toggleScheduleComplete = useMutation({
     mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
@@ -186,7 +200,17 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
+    },
+  });
+
+  const toggleActivityComplete = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      await apiRequest("PATCH", `/api/activities/${id}`, { completed });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
     },
   });
 
@@ -223,6 +247,12 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
               {hotel && <span className="text-xs text-slate-400 flex items-center gap-1"><BedDouble className="w-3 h-3" />{hotel.nameAr}</span>}
             </div>
             {day.summaryAr && <p className="text-xs text-slate-500 mt-2 leading-relaxed">{day.summaryAr}</p>}
+            {stats && stats.totalCount > 0 && (
+              <div className="flex items-center gap-1.5 mt-2">
+                <CheckCircle2 className={`w-3.5 h-3.5 ${stats.completedCount === stats.totalCount ? "text-green-500" : "text-slate-400"}`} />
+                <span className={`text-xs ${stats.completedCount === stats.totalCount ? "text-green-600 font-medium" : "text-slate-500"}`}>{stats.completedCount}/{stats.totalCount} منجز</span>
+              </div>
+            )}
           </div>
           <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
         </div>
@@ -286,14 +316,28 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
               </p>
               <div className="space-y-2.5">
                 {activities.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
-                  <div key={act.id} className="rounded-xl border border-stone-100 bg-stone-50/50 p-3.5" data-testid={`itinerary-activity-${act.id}`}>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex-1">
+                  <div key={act.id} className={`rounded-xl border p-3.5 transition ${act.completed ? "border-green-200 bg-green-50/30" : "border-stone-100 bg-stone-50/50"}`} data-testid={`itinerary-activity-${act.id}`}>
+                    <div className="flex items-start gap-2">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); toggleActivityComplete.mutate({ id: act.id, completed: !act.completed }); }}
+                        className={`shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${act.completed ? "bg-green-500 border-green-500 text-white" : "border-gray-300 hover:border-green-400"}`}
+                        data-testid={`toggle-activity-${act.id}`}
+                      >
+                        {act.completed && <Check className="w-3 h-3" />}
+                      </button>
+                      <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-semibold text-slate-800">{act.nameAr}</span>
+                          {act.mapUrl ? (
+                            <a href={act.mapUrl} target="_blank" rel="noreferrer" className={`text-sm font-semibold flex items-center gap-1 ${act.completed ? "line-through text-slate-400" : "text-sky-700 hover:text-sky-800 underline decoration-sky-300 underline-offset-2"}`} data-testid={`activity-name-link-${act.id}`}>
+                              <MapPin className="w-3 h-3 shrink-0 text-sky-500" />
+                              {act.nameAr}
+                            </a>
+                          ) : (
+                            <span className={`text-sm font-semibold ${act.completed ? "line-through text-slate-400" : "text-slate-800"}`}>{act.nameAr}</span>
+                          )}
                           {act.category && <span className="text-[10px] px-2 py-0.5 rounded-full bg-stone-200/60 text-slate-500">{act.category}</span>}
                         </div>
-                        {act.notes && <p className="text-xs text-slate-500 mt-1">{act.notes}</p>}
+                        {act.notes && <p className={`text-xs mt-1 ${act.completed ? "text-slate-400" : "text-slate-500"}`}>{act.notes}</p>}
                       </div>
                       {act.bookingRequired && (
                         <span className={`shrink-0 text-[10px] px-2 py-0.5 rounded-full font-medium ${
@@ -305,12 +349,7 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-2.5 flex-wrap">
-                      {act.mapUrl && (
-                        <a href={act.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-700 font-medium bg-sky-50 px-2 py-1 rounded-lg" data-testid={`itinerary-map-${act.id}`}>
-                          <MapPin className="w-3 h-3" /> الخريطة
-                        </a>
-                      )}
+                    <div className="flex items-center gap-2 mt-2.5 flex-wrap mr-7">
                       {act.officialWebsite && (
                         <a href={act.officialWebsite} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700 font-medium bg-stone-100 px-2 py-1 rounded-lg">
                           <Globe className="w-3 h-3" /> الموقع
@@ -338,6 +377,7 @@ export default function Itinerary() {
   const { data: hotels } = useQuery<HotelType[]>({ queryKey: ["/api/hotels"] });
   const { data: allActivities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
   const { data: allScheduleItems } = useQuery<ScheduleItem[]>({ queryKey: ["/api/schedule-items"] });
+  const { data: dayStats } = useQuery<DayStats[]>({ queryKey: ["/api/stats/days"] });
   const [expandedDay, setExpandedDay] = useState<number | null>(null);
   const [regionFilter, setRegionFilter] = useState("all");
   const dayRefs = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -372,6 +412,9 @@ export default function Itinerary() {
     list.push(s);
     schedByDay.set(s.dayId, list);
   });
+
+  const statsMap = new Map<number, DayStats>();
+  dayStats?.forEach(s => statsMap.set(s.dayId, s));
 
   const sortedDays = days?.slice().sort((a, b) => a.sortOrder - b.sortOrder);
   const filteredDays = regionFilter === "all"
@@ -452,6 +495,7 @@ export default function Itinerary() {
                 isExpanded={expandedDay === day.id}
                 onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
                 isToday={day.dayNumber === todayDayNumber}
+                stats={statsMap.get(day.id)}
               />
             </div>
           ))}
