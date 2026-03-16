@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -115,12 +115,13 @@ function findCoords(name: string): [number, number] | null {
 
 function FitBounds({ markers }: { markers: MarkerData[] }) {
   const map = useMap();
-  useMemo(() => {
+  const boundsKey = markers.map(m => `${m.lat},${m.lng}`).join("|");
+  useEffect(() => {
     if (markers.length > 0) {
       const bounds = L.latLngBounds(markers.map(m => [m.lat, m.lng]));
       map.fitBounds(bounds, { padding: [30, 30] });
     }
-  }, [markers.length]);
+  }, [boundsKey]);
   return null;
 }
 
