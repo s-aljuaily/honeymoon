@@ -314,7 +314,7 @@ export default function Home() {
           <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
             <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-green-500" />
             <p className="text-lg font-bold text-slate-800">
-              {allActivities?.filter(a => a.completed).length || 0}
+              {dayStats ? dayStats.reduce((sum, s) => sum + s.completedCount, 0) : 0}
             </p>
             <p className="text-[10px] text-slate-500">إنجاز</p>
           </div>
