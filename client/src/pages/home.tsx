@@ -19,10 +19,19 @@ const flights = [
 ];
 
 function getDayRegionColor(dayNumber: number) {
+  if (dayNumber <= 0) return { bg: "bg-rose-500/10", text: "text-rose-600", border: "border-rose-200", dot: "bg-rose-500", region: "الرياض / السفر" };
   if (dayNumber <= 4) return { bg: "bg-sky-500/10", text: "text-sky-600", border: "border-sky-200", dot: "bg-sky-500", region: "كيب تاون" };
   if (dayNumber === 5) return { bg: "bg-amber-500/10", text: "text-amber-700", border: "border-amber-200", dot: "bg-amber-500", region: "السفاري" };
   if (dayNumber <= 9) return { bg: "bg-emerald-500/10", text: "text-emerald-700", border: "border-emerald-200", dot: "bg-emerald-500", region: "جاردن روت" };
   return { bg: "bg-violet-500/10", text: "text-violet-600", border: "border-violet-200", dot: "bg-violet-500", region: "كيب تاون" };
+}
+
+function getDayLabel(dayNumber: number): string {
+  if (dayNumber === -3) return "W";
+  if (dayNumber === -2) return "R";
+  if (dayNumber === -1) return "P";
+  if (dayNumber === 0) return "✈";
+  return String(dayNumber);
 }
 
 function CountdownBanner() {
@@ -64,7 +73,7 @@ function DayCard({ day, hotel, activities, scheduleItems, isExpanded, onToggle }
       >
         <div className="flex items-start gap-3">
           <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-bold text-sm ${color.bg} ${color.text}`}>
-            {day.dayNumber}
+            {getDayLabel(day.dayNumber)}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -183,6 +192,8 @@ export default function Home() {
   });
 
   const sortedDays = days?.slice().sort((a, b) => a.sortOrder - b.sortOrder);
+  const setupDays = sortedDays?.filter(d => d.dayNumber <= 0);
+  const tripDays = sortedDays?.filter(d => d.dayNumber > 0);
 
   if (isLoading) {
     return (
@@ -269,34 +280,52 @@ export default function Home() {
         </div>
       </section>
 
+      {setupDays && setupDays.length > 0 && (
+        <section className="mx-auto max-w-2xl px-4 mb-6">
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#a67c2e] font-semibold mb-0.5" dir="ltr">Pre-Trip</p>
+              <h2 className="text-lg font-bold text-slate-900" data-testid="text-pretrip-title">قبل الرحلة</h2>
+            </div>
+            <span className="text-xs text-slate-500">{setupDays.length} أيام</span>
+          </div>
+          <div className="space-y-2.5" data-testid="setup-days-list">
+            {setupDays.map(day => (
+              <DayCard
+                key={day.id}
+                day={day}
+                hotel={day.hotelId ? hotelMap.get(day.hotelId) : undefined}
+                activities={actsByDay.get(day.id) || []}
+                scheduleItems={schedByDay.get(day.id) || []}
+                isExpanded={expandedDay === day.id}
+                onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-2xl px-4">
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="text-[10px] uppercase tracking-[0.3em] text-[#a67c2e] font-semibold mb-0.5" dir="ltr">Daily Itinerary</p>
             <h2 className="text-lg font-bold text-slate-900" data-testid="text-itinerary-title">البرنامج اليومي</h2>
           </div>
-          <span className="text-xs text-slate-500">{sortedDays?.length} يوم</span>
+          <span className="text-xs text-slate-500">{tripDays?.length} يوم</span>
         </div>
 
         <div className="space-y-2.5" data-testid="days-list">
-          {sortedDays?.map(day => {
-            const hotel = day.hotelId ? hotelMap.get(day.hotelId) : undefined;
-            const dayActs = actsByDay.get(day.id) || [];
-            const daySched = schedByDay.get(day.id) || [];
-            const dayKey = `${day.dayNumber}-${day.variant || ""}`;
-
-            return (
-              <DayCard
-                key={day.id}
-                day={day}
-                hotel={hotel}
-                activities={dayActs}
-                scheduleItems={daySched}
-                isExpanded={expandedDay === day.id}
-                onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
-              />
-            );
-          })}
+          {tripDays?.map(day => (
+            <DayCard
+              key={day.id}
+              day={day}
+              hotel={day.hotelId ? hotelMap.get(day.hotelId) : undefined}
+              activities={actsByDay.get(day.id) || []}
+              scheduleItems={schedByDay.get(day.id) || []}
+              isExpanded={expandedDay === day.id}
+              onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
+            />
+          ))}
         </div>
       </section>
     </div>
