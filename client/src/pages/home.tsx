@@ -499,7 +499,7 @@ export default function Home() {
                   <p className="mt-1 text-sm text-slate-600">{act.nameAr}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     {act.duration && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />المدة: {act.duration}</span>}
-                    {act.time && <ToneBadge tone="soft" icon={Sun}>{act.time}</ToneBadge>}
+                    {act.time && <ToneBadge tone="soft" icon={Sun}>أفضل وقت: {act.time}</ToneBadge>}
                   </div>
                   <ActionButtons
                     map={act.mapUrl}
