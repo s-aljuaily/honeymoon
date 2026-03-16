@@ -538,7 +538,7 @@ function ActivitiesTab() {
                   updateItem.mutate({ id: editItem.id, data });
                 }
               }}
-              disabled={createActivity.isPending || updateItem.isPending}
+              disabled={createActivity.isPending || updateItem.isPending || (isNew && !newDayId)}
               data-testid="button-save-activity"
             >
               <Save className="w-4 h-4 ml-1" />
@@ -772,7 +772,7 @@ function RestaurantsTab() {
                   updateItem.mutate({ id: editItem.id, data });
                 }
               }}
-              disabled={createRestaurant.isPending || updateItem.isPending}
+              disabled={createRestaurant.isPending || updateItem.isPending || (isNew && !newDayId)}
               data-testid="button-save-restaurant"
             >
               <Save className="w-4 h-4 ml-1" />
