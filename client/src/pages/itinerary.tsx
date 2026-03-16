@@ -371,7 +371,7 @@ export default function Itinerary() {
         return;
       }
     }
-    if (targetDayNumber === null && lastTargetDay.current === null && todayDayNumber !== null && !expandedDay) {
+    if (targetDayNumber === null && lastTargetDay.current === null && todayDayNumber !== null && expandedDay === null) {
       lastTargetDay.current = -999;
       const todayDay = days.find(d => d.dayNumber === todayDayNumber);
       if (todayDay) setExpandedDay(todayDay.id);
@@ -393,7 +393,7 @@ export default function Itinerary() {
           <CalendarDays className="w-5 h-5 text-[#e2c36b]" />
           <h1 className="text-white font-bold text-sm" data-testid="text-itinerary-page-title">البرنامج التفصيلي</h1>
           <span className="text-xs text-white/40 mr-auto">{filteredDays?.length} يوم</span>
-          {todayDayNumber && <span className="text-[10px] bg-[#e2c36b]/20 text-[#e2c36b] px-2 py-0.5 rounded-full font-bold" data-testid="today-indicator">اليوم: يوم {todayDayNumber}</span>}
+          {todayDayNumber !== null && <span className="text-[10px] bg-[#e2c36b]/20 text-[#e2c36b] px-2 py-0.5 rounded-full font-bold" data-testid="today-indicator">اليوم: يوم {todayDayNumber}</span>}
         </div>
       </div>
 
