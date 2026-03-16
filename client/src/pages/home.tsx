@@ -323,9 +323,9 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div onClick={() => navigate("/itinerary")} className="hover:bg-stone-50/50 transition-colors cursor-pointer" role="button" data-testid="link-medium-activities">
+                  <div className="hover:bg-stone-50/50 transition-colors" data-testid="link-medium-activities">
                     <div className="px-4 py-3">
-                      <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center justify-between mb-2 cursor-pointer" onClick={() => navigate("/itinerary")}>
                         <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold flex items-center gap-1">
                           <Compass className="w-3 h-3" />
                           فعاليات متوسطة مهمة
@@ -333,13 +333,13 @@ export default function Home() {
                         <ChevronLeft className="w-3.5 h-3.5 text-slate-300" />
                       </div>
                       {mediumActivities.length === 0 ? (
-                        <p className="text-xs text-slate-400">جميع الفعاليات مكتملة ✓</p>
+                        <p className="text-xs text-slate-400 cursor-pointer" onClick={() => navigate("/itinerary")}>جميع الفعاليات مكتملة ✓</p>
                       ) : (
                         <div className="space-y-1.5">
                           {mediumActivities.map(act => {
                             const day = dayMap.get(act.dayId);
                             return (
-                              <div key={act.id} className="flex items-center gap-2" data-testid={`medium-activity-${act.id}`}>
+                              <div key={act.id} className="flex items-center gap-2 cursor-pointer hover:bg-stone-100 rounded-lg px-1 py-0.5 -mx-1 transition" onClick={() => navigate(day ? `/itinerary?day=${day.dayNumber}` : "/itinerary")} data-testid={`medium-activity-${act.id}`}>
                                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                                 <span className="text-xs text-slate-700 flex-1">{act.nameAr}</span>
                                 {day && <span className="text-[10px] text-slate-400 shrink-0">يوم {day.dayNumber}</span>}
@@ -351,9 +351,9 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div onClick={() => navigate("/itinerary")} className="hover:bg-stone-50/50 transition-colors cursor-pointer" role="button" data-testid="link-underfilled-days">
+                  <div className="hover:bg-stone-50/50 transition-colors" data-testid="link-underfilled-days">
                     <div className="px-4 py-3">
-                      <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center justify-between mb-2 cursor-pointer" onClick={() => navigate("/itinerary")}>
                         <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
                           أيام تحتاج تعبئة
@@ -361,11 +361,11 @@ export default function Home() {
                         <ChevronLeft className="w-3.5 h-3.5 text-slate-300" />
                       </div>
                       {underfilledDays.length === 0 ? (
-                        <p className="text-xs text-slate-400">جميع الأيام ممتلئة ✓</p>
+                        <p className="text-xs text-slate-400 cursor-pointer" onClick={() => navigate("/itinerary")}>جميع الأيام ممتلئة ✓</p>
                       ) : (
                         <div className="flex flex-wrap gap-2">
                           {underfilledDays.map(s => (
-                            <div key={s.dayId} className="flex items-center gap-1.5 bg-red-50 border border-red-200 rounded-lg px-2 py-1" data-testid={`underfilled-day-${s.dayNumber}`}>
+                            <div key={s.dayId} className="flex items-center gap-1.5 bg-red-50 border border-red-200 rounded-lg px-2 py-1 cursor-pointer hover:bg-red-100 transition" onClick={() => navigate(`/itinerary?day=${s.dayNumber}`)} data-testid={`underfilled-day-${s.dayNumber}`}>
                               <span className="text-xs font-bold text-red-600">يوم {s.dayNumber}</span>
                               <span className="text-[10px] text-red-500">{s.cityAr}</span>
                               <span className="text-[10px] text-red-400">({s.activityCount}/3)</span>

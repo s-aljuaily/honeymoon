@@ -1,6 +1,7 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useLocation } from "wouter";
 import {
   MapPin, BedDouble, ChevronDown, Ticket, Globe, Clock,
   CalendarDays, Plus, Pencil, Trash2, Save, X, Settings, Check
@@ -313,9 +314,21 @@ export default function Itinerary() {
   const { data: allScheduleItems } = useQuery<ScheduleItem[]>({ queryKey: ["/api/schedule-items"] });
   const [expandedDay, setExpandedDay] = useState<number | null>(null);
   const [regionFilter, setRegionFilter] = useState("all");
-  const [, navigate] = useLocation();
+  const dayRefs = useRef<Map<number, HTMLDivElement>>(new Map());
+  const lastTargetDay = useRef<number | null>(null);
+  const [location] = useLocation();
 
   const todayDayNumber = getTodayDayNumber();
+
+  const targetDayNumber = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    const dn = params.get("day");
+    if (dn !== null && dn !== "") {
+      const parsed = parseInt(dn, 10);
+      return Number.isInteger(parsed) ? parsed : null;
+    }
+    return null;
+  }, [location]);
 
   const hotelMap = new Map<number, HotelType>();
   hotels?.forEach(h => hotelMap.set(h.id, h));
@@ -339,12 +352,31 @@ export default function Itinerary() {
     ? sortedDays
     : sortedDays?.filter(d => getRegionKey(d) === regionFilter);
 
+  const setDayRef = useCallback((dayNumber: number, el: HTMLDivElement | null) => {
+    if (el) dayRefs.current.set(dayNumber, el);
+    else dayRefs.current.delete(dayNumber);
+  }, []);
+
   useEffect(() => {
-    if (todayDayNumber && days && !expandedDay) {
+    if (!days) return;
+    if (targetDayNumber !== null && targetDayNumber !== lastTargetDay.current) {
+      lastTargetDay.current = targetDayNumber;
+      const targetDay = days.find(d => d.dayNumber === targetDayNumber);
+      if (targetDay) {
+        setExpandedDay(targetDay.id);
+        setTimeout(() => {
+          const el = dayRefs.current.get(targetDayNumber);
+          el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 200);
+        return;
+      }
+    }
+    if (targetDayNumber === null && lastTargetDay.current === null && todayDayNumber !== null && !expandedDay) {
+      lastTargetDay.current = -999;
       const todayDay = days.find(d => d.dayNumber === todayDayNumber);
       if (todayDay) setExpandedDay(todayDay.id);
     }
-  }, [todayDayNumber, days]);
+  }, [days, todayDayNumber, targetDayNumber]);
 
   if (isLoading) {
     return (
@@ -385,16 +417,17 @@ export default function Itinerary() {
 
         <div className="space-y-3" data-testid="itinerary-days-list">
           {filteredDays?.map(day => (
-            <DetailedDayCard
-              key={day.id}
-              day={day}
-              hotel={day.hotelId ? hotelMap.get(day.hotelId) : undefined}
-              activities={actsByDay.get(day.id) || []}
-              scheduleItems={schedByDay.get(day.id) || []}
-              isExpanded={expandedDay === day.id}
-              onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
-              isToday={day.dayNumber === todayDayNumber}
-            />
+            <div key={day.id} ref={(el) => setDayRef(day.dayNumber, el)}>
+              <DetailedDayCard
+                day={day}
+                hotel={day.hotelId ? hotelMap.get(day.hotelId) : undefined}
+                activities={actsByDay.get(day.id) || []}
+                scheduleItems={schedByDay.get(day.id) || []}
+                isExpanded={expandedDay === day.id}
+                onToggle={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
+                isToday={day.dayNumber === todayDayNumber}
+              />
+            </div>
           ))}
         </div>
       </div>
