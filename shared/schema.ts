@@ -116,6 +116,7 @@ export const scheduleItems = pgTable("schedule_items", {
   timeSlot: text("time_slot").notNull(),
   descriptionAr: text("description_ar").notNull(),
   sortOrder: integer("sort_order").notNull().default(0),
+  mapUrl: text("map_url"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

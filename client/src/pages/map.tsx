@@ -1,12 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useState, useMemo, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
-  MapPin, ExternalLink, Navigation, BedDouble, Ticket, Globe, Utensils
+  MapPin, ExternalLink, Navigation, BedDouble, Ticket, Globe, Utensils,
+  Database, Plus, X, ChevronDown
 } from "lucide-react";
-import type { Day, Hotel, Activity, Restaurant } from "@shared/schema";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import type { Day, Hotel, Activity, Restaurant, Place } from "@shared/schema";
 
 function createTypeIcon(color: string, symbol: string) {
   return L.divIcon({
@@ -26,6 +31,7 @@ function createTypeIcon(color: string, symbol: string) {
 const hotelIcon = createTypeIcon("#f59e0b", "🏨");
 const activityIcon = createTypeIcon("#0ea5e9", "📍");
 const restaurantIcon = createTypeIcon("#e11d48", "🍽");
+const dbIcon = createTypeIcon("#8b5cf6", "🗂");
 
 function getDayColor(dayNumber: number) {
   if (dayNumber <= 0) return "bg-rose-100 text-rose-700";
@@ -41,7 +47,7 @@ interface MarkerData {
   lng: number;
   name: string;
   nameAr: string;
-  type: "hotel" | "activity" | "restaurant";
+  type: "hotel" | "activity" | "restaurant" | "place";
   dayNumber?: number;
   dateStr?: string;
   category?: string | null;
@@ -49,6 +55,7 @@ interface MarkerData {
   bookingUrl?: string | null;
   officialWebsite?: string | null;
   icon: L.DivIcon;
+  placeId?: number;
 }
 
 const coordsDb: Record<string, [number, number]> = {
@@ -103,6 +110,7 @@ const coordsDb: Record<string, [number, number]> = {
   "newmark": [-33.9140, 18.4180],
   "plettenberg": [-34.0580, 23.3720],
   "sedgefield": [-33.8690, 22.8030],
+  "souq": [-33.9210, 18.4230],
 };
 
 function findCoords(name: string): [number, number] | null {
@@ -112,6 +120,28 @@ function findCoords(name: string): [number, number] | null {
   }
   return null;
 }
+
+const restaurantCategories = ["عشاء", "غداء", "كوفي", "سوق/مطاعم"];
+const activityCategories = ["هليكوبتر", "فعالية رئيسية", "بطاريق", "Bungy", "Zipline", "Kayaking", "Toboggan", "محمية/سفاري", "قارب", "دبابات/رمال"];
+const shoppingCategories = ["تسوق", "سوق", "سوق شعبي", "سوق/كوفي", "تمشية/تسوق"];
+const natureCategories = ["شاطئ", "إطلالة", "طريق ساحلي", "حديقة", "حدائق", "طبيعة/إطلالة", "تمشية", "مدينة"];
+
+function getPlaceGroup(category: string | null | undefined): string {
+  if (!category) return "أخرى";
+  if (restaurantCategories.includes(category)) return "المطاعم";
+  if (activityCategories.includes(category)) return "الأنشطة";
+  if (shoppingCategories.includes(category)) return "التسوق";
+  if (natureCategories.includes(category)) return "الطبيعة";
+  return "أخرى";
+}
+
+const dbSubFilters = [
+  { key: "all", label: "الكل" },
+  { key: "المطاعم", label: "المطاعم" },
+  { key: "الأنشطة", label: "الأنشطة" },
+  { key: "التسوق", label: "التسوق" },
+  { key: "الطبيعة", label: "الطبيعة" },
+];
 
 function FitBounds({ markers }: { markers: MarkerData[] }) {
   const map = useMap();
@@ -125,12 +155,147 @@ function FitBounds({ markers }: { markers: MarkerData[] }) {
   return null;
 }
 
+function AddToDayDialog({ place, days, onClose }: { place: Place; days: Day[]; onClose: () => void }) {
+  const { toast } = useToast();
+  const availableDays = days.filter(d => d.dayNumber > 0).sort((a, b) => a.sortOrder - b.sortOrder);
+  const [selectedDayId, setSelectedDayId] = useState<number | "">(availableDays[0]?.id ?? "");
+  const [time, setTime] = useState("");
+  const [addType, setAddType] = useState<"activity" | "restaurant">(
+    restaurantCategories.includes(place.category || "") ? "restaurant" : "activity"
+  );
+
+  const addMutation = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      const url = addType === "activity" ? "/api/activities" : "/api/restaurants";
+      await apiRequest("POST", url, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/activities"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/restaurants"] });
+      toast({ title: `تمت إضافة ${place.nameAr} بنجاح` });
+      onClose();
+    },
+    onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
+  });
+
+  const handleAdd = () => {
+    if (!selectedDayId) return;
+    if (addType === "activity") {
+      addMutation.mutate({
+        dayId: selectedDayId,
+        name: place.name,
+        nameAr: place.nameAr,
+        category: place.category || "",
+        mapUrl: place.googleMapsUrl || "",
+        directionsUrl: place.directionsUrl || "",
+        officialWebsite: place.officialWebsite || "",
+        bookingUrl: place.bookingUrl || "",
+        bookingRequired: place.bookingRequired || false,
+        time: time || null,
+        duration: place.duration || "",
+        notes: place.notesAr || "",
+        sortOrder: 99,
+        priority: "medium",
+      });
+    } else {
+      addMutation.mutate({
+        dayId: selectedDayId,
+        name: place.name,
+        nameAr: place.nameAr,
+        type: place.category || "",
+        typeAr: place.category || "",
+        mapUrl: place.googleMapsUrl || "",
+        directionsUrl: place.directionsUrl || "",
+        officialWebsite: place.officialWebsite || "",
+        bookingUrl: place.bookingUrl || "",
+        bookingRequired: place.bookingRequired || false,
+        notes: place.notesAr || "",
+        sortOrder: 99,
+      });
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl" dir="rtl" onClick={(e) => e.stopPropagation()} data-testid="add-to-day-dialog">
+        <div className="p-4 border-b border-stone-100 flex items-center justify-between">
+          <h3 className="font-bold text-sm text-slate-800">إضافة للبرنامج</h3>
+          <button onClick={onClose} className="p-1 hover:bg-stone-100 rounded-lg" data-testid="close-add-dialog">
+            <X className="w-4 h-4 text-slate-400" />
+          </button>
+        </div>
+        <div className="p-4 space-y-4">
+          <div className="bg-violet-50 rounded-xl p-3">
+            <p className="font-semibold text-sm text-violet-900">{place.nameAr}</p>
+            <p className="text-[11px] text-violet-600" dir="ltr">{place.name}</p>
+            {place.category && <span className="inline-block text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full mt-1">{place.category}</span>}
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-600 mb-1 block">اختر اليوم</label>
+            <select
+              value={selectedDayId}
+              onChange={(e) => setSelectedDayId(Number(e.target.value))}
+              className="w-full text-xs border border-stone-200 rounded-lg px-3 py-2 bg-white"
+              data-testid="select-day"
+            >
+              {availableDays.map(d => (
+                <option key={d.id} value={d.id}>يوم {d.dayNumber} — {d.titleAr} ({d.dateStr})</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-600 mb-1 block">الوقت (اختياري)</label>
+            <Input placeholder="10:00 صباحاً" value={time} onChange={(e) => setTime(e.target.value)} className="text-xs" data-testid="input-time" />
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-600 mb-1 block">نوع الإضافة</label>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setAddType("activity")}
+                className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "activity" ? "bg-sky-100 text-sky-700 border border-sky-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
+                data-testid="type-activity"
+              >
+                📍 نشاط
+              </button>
+              <button
+                onClick={() => setAddType("restaurant")}
+                className={`flex-1 text-xs py-2 rounded-lg font-medium transition ${addType === "restaurant" ? "bg-rose-100 text-rose-700 border border-rose-200" : "bg-stone-50 text-slate-500 border border-stone-200"}`}
+                data-testid="type-restaurant"
+              >
+                🍽 مطعم
+              </button>
+            </div>
+          </div>
+
+          <Button
+            className="w-full text-sm"
+            disabled={!selectedDayId || addMutation.isPending}
+            onClick={handleAdd}
+            data-testid="button-add-to-day"
+          >
+            <Plus className="w-4 h-4 ml-1" />
+            {addMutation.isPending ? "جاري الإضافة..." : "أضف"}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type FilterType = "all" | "hotels" | "activities" | "restaurants" | "database";
+
 export default function MapPage() {
   const { data: days } = useQuery<Day[]>({ queryKey: ["/api/days"] });
   const { data: hotels } = useQuery<Hotel[]>({ queryKey: ["/api/hotels"] });
   const { data: activities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
   const { data: restaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
-  const [filter, setFilter] = useState<"all" | "hotels" | "activities" | "restaurants">("all");
+  const { data: places } = useQuery<Place[]>({ queryKey: ["/api/places"] });
+  const [filter, setFilter] = useState<FilterType>("all");
+  const [dbSubFilter, setDbSubFilter] = useState("all");
+  const [addPlace, setAddPlace] = useState<Place | null>(null);
 
   const sortedDays = days?.slice().sort((a, b) => a.sortOrder - b.sortOrder).filter(d => d.dayNumber > 0);
   const dayMap = new Map<number, Day>();
@@ -139,6 +304,27 @@ export default function MapPage() {
   const markers = useMemo(() => {
     const result: MarkerData[] = [];
     const seen = new Set<string>();
+
+    if (filter === "database") {
+      places?.forEach(p => {
+        const coords = findCoords(p.name);
+        if (!coords) return;
+        const group = getPlaceGroup(p.category);
+        if (dbSubFilter !== "all" && group !== dbSubFilter) return;
+        const key = `${coords[0].toFixed(3)},${coords[1].toFixed(3)}-place-${p.id}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push({
+            id: `place-${p.id}`, lat: coords[0], lng: coords[1],
+            name: p.name, nameAr: p.nameAr, type: "place",
+            category: p.category, mapUrl: p.googleMapsUrl,
+            bookingUrl: p.bookingUrl, officialWebsite: p.officialWebsite,
+            icon: dbIcon, placeId: p.id,
+          });
+        }
+      });
+      return result;
+    }
 
     if (filter === "all" || filter === "hotels") {
       hotels?.forEach(h => {
@@ -206,7 +392,7 @@ export default function MapPage() {
     }
 
     return result;
-  }, [hotels, activities, restaurants, days, filter]);
+  }, [hotels, activities, restaurants, days, places, filter, dbSubFilter]);
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#f7f4ee] pb-24">
@@ -221,25 +407,45 @@ export default function MapPage() {
       <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
         <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" data-testid="map-filter">
           {([
-            { key: "all" as const, label: "الكل" },
-            { key: "hotels" as const, label: "الفنادق" },
-            { key: "activities" as const, label: "الأنشطة" },
-            { key: "restaurants" as const, label: "المطاعم" },
+            { key: "all" as FilterType, label: "الكل", icon: null },
+            { key: "hotels" as FilterType, label: "الفنادق", icon: null },
+            { key: "activities" as FilterType, label: "الأنشطة", icon: null },
+            { key: "restaurants" as FilterType, label: "المطاعم", icon: null },
+            { key: "database" as FilterType, label: "استعراض قاعدة البيانات", icon: <Database className="w-3 h-3" /> },
           ]).map(f => (
             <button
               key={f.key}
-              onClick={() => setFilter(f.key)}
-              className={`shrink-0 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all ${
+              onClick={() => { setFilter(f.key); if (f.key !== "database") setDbSubFilter("all"); }}
+              className={`shrink-0 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
                 filter === f.key
-                  ? "bg-[#13202b] text-[#e2c36b] shadow-sm"
+                  ? f.key === "database" ? "bg-violet-600 text-white shadow-sm" : "bg-[#13202b] text-[#e2c36b] shadow-sm"
                   : "bg-white border border-stone-200 text-slate-600 hover:border-stone-300"
               }`}
               data-testid={`map-filter-${f.key}`}
             >
-              {f.label}
+              {f.icon}{f.label}
             </button>
           ))}
         </div>
+
+        {filter === "database" && (
+          <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide" data-testid="db-sub-filter">
+            {dbSubFilters.map(f => (
+              <button
+                key={f.key}
+                onClick={() => setDbSubFilter(f.key)}
+                className={`shrink-0 text-[11px] font-medium px-3 py-1 rounded-full transition-all ${
+                  dbSubFilter === f.key
+                    ? "bg-violet-100 text-violet-700 border border-violet-200"
+                    : "bg-stone-50 border border-stone-150 text-slate-500 hover:border-stone-300"
+                }`}
+                data-testid={`db-sub-${f.key}`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm" style={{ height: 380 }} data-testid="map-container">
           <MapContainer
@@ -282,6 +488,18 @@ export default function MapPage() {
                         </a>
                       )}
                     </div>
+                    {m.type === "place" && m.placeId && (
+                      <button
+                        onClick={() => {
+                          const p = places?.find(pl => pl.id === m.placeId);
+                          if (p) setAddPlace(p);
+                        }}
+                        className="mt-2 w-full text-[11px] font-medium bg-violet-100 hover:bg-violet-200 text-violet-700 px-3 py-1.5 rounded-lg flex items-center justify-center gap-1 transition"
+                        data-testid={`popup-add-${m.id}`}
+                      >
+                        <Plus className="w-3 h-3" /> أضف لليوم
+                      </button>
+                    )}
                   </div>
                 </Popup>
               </Marker>
@@ -293,98 +511,156 @@ export default function MapPage() {
           <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow flex items-center justify-center text-[8px]">🏨</div> فنادق</div>
           <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow flex items-center justify-center text-[8px]">📍</div> أنشطة</div>
           <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white shadow flex items-center justify-center text-[8px]">🍽</div> مطاعم</div>
+          {filter === "database" && (
+            <div className="flex items-center gap-1.5"><div className="w-3.5 h-3.5 rounded-full bg-violet-500 border-2 border-white shadow flex items-center justify-center text-[8px]">🗂</div> قاعدة البيانات</div>
+          )}
         </div>
 
-        <section>
-          <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
-            <BedDouble className="w-3.5 h-3.5 text-amber-500" /> الفنادق
-          </p>
-          <div className="space-y-2">
-            {hotels?.map(hotel => (
-              <div key={hotel.id} className="rounded-xl border border-stone-200 bg-white p-3 flex items-center justify-between" data-testid={`map-hotel-${hotel.id}`}>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center">
-                    <BedDouble className="w-4 h-4 text-amber-500" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-800">{hotel.nameAr}</p>
-                    <p className="text-[11px] text-slate-500">{hotel.cityAr} • {hotel.stayStart} → {hotel.stayEnd}</p>
-                  </div>
-                </div>
-                <div className="flex gap-1.5">
-                  {hotel.mapUrl && (
-                    <a href={hotel.mapUrl} target="_blank" rel="noreferrer" className="rounded-lg bg-sky-50 p-2 text-sky-600 hover:bg-sky-100 transition" data-testid={`map-hotel-link-${hotel.id}`}>
-                      <Navigation className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {sortedDays?.map(day => {
-          const dayActs = (activities || []).filter(a => a.dayId === day.id && a.mapUrl);
-          const dayRests = (restaurants || []).filter(r => r.dayId === day.id && r.mapUrl);
-          if (dayActs.length === 0 && dayRests.length === 0) return null;
-          const variantLabel = day.variant ? ` (${day.variant})` : "";
-          const dayColor = getDayColor(day.dayNumber);
-
-          return (
-            <section key={day.id}>
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${dayColor}`}>يوم {day.dayNumber}{variantLabel}</span>
-                <span className="text-[11px] text-slate-500">{day.dateStr}</span>
-                <span className="text-[10px] text-slate-400">{dayActs.length + dayRests.length} مكان</span>
-              </div>
-              <div className="space-y-1.5">
-                {dayActs.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
-                  <a
-                    key={`act-${act.id}`}
-                    href={act.mapUrl!}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-sky-200 hover:bg-sky-50/30 transition"
-                    data-testid={`map-activity-${act.id}`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-sky-50 flex items-center justify-center">
-                        <MapPin className="w-3.5 h-3.5 text-sky-500" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-slate-800">{act.nameAr}</p>
-                        {act.category && <p className="text-[10px] text-slate-400">{act.category}</p>}
+        {filter === "database" ? (
+          <section>
+            <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+              <Database className="w-3.5 h-3.5 text-violet-500" /> أماكن من قاعدة البيانات
+              <span className="text-[10px] font-normal text-slate-400 mr-1">({markers.length} مكان)</span>
+            </p>
+            <div className="space-y-1.5">
+              {places?.filter(p => {
+                if (!findCoords(p.name)) return false;
+                if (dbSubFilter === "all") return true;
+                return getPlaceGroup(p.category) === dbSubFilter;
+              }).map(place => (
+                <div
+                  key={place.id}
+                  className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-violet-200 hover:bg-violet-50/30 transition"
+                  data-testid={`db-place-${place.id}`}
+                >
+                  <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                    <div className="w-7 h-7 rounded-lg bg-violet-50 flex items-center justify-center shrink-0">
+                      <Database className="w-3.5 h-3.5 text-violet-500" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-slate-800 truncate">{place.nameAr}</p>
+                      <div className="flex items-center gap-2">
+                        {place.category && <span className="text-[10px] text-slate-400">{place.category}</span>}
+                        {place.city && <span className="text-[10px] text-slate-300">• {place.city}</span>}
                       </div>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
-                ))}
-                {dayRests.sort((a, b) => a.sortOrder - b.sortOrder).map(rest => (
-                  <a
-                    key={`rest-${rest.id}`}
-                    href={rest.mapUrl!}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-rose-200 hover:bg-rose-50/30 transition"
-                    data-testid={`map-restaurant-${rest.id}`}
-                  >
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {place.googleMapsUrl && (
+                      <a href={place.googleMapsUrl} target="_blank" rel="noreferrer" className="rounded-lg bg-sky-50 p-2 text-sky-600 hover:bg-sky-100 transition" data-testid={`db-map-${place.id}`}>
+                        <Navigation className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <button
+                      onClick={() => setAddPlace(place)}
+                      className="rounded-lg bg-violet-50 p-2 text-violet-600 hover:bg-violet-100 transition"
+                      data-testid={`db-add-${place.id}`}
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <>
+            <section>
+              <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                <BedDouble className="w-3.5 h-3.5 text-amber-500" /> الفنادق
+              </p>
+              <div className="space-y-2">
+                {hotels?.map(hotel => (
+                  <div key={hotel.id} className="rounded-xl border border-stone-200 bg-white p-3 flex items-center justify-between" data-testid={`map-hotel-${hotel.id}`}>
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-rose-50 flex items-center justify-center">
-                        <Utensils className="w-3.5 h-3.5 text-rose-500" />
+                      <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center">
+                        <BedDouble className="w-4 h-4 text-amber-500" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-slate-800">{rest.nameAr}</p>
-                        {rest.typeAr && <p className="text-[10px] text-slate-400">{rest.typeAr}</p>}
+                        <p className="text-sm font-semibold text-slate-800">{hotel.nameAr}</p>
+                        <p className="text-[11px] text-slate-500">{hotel.cityAr} • {hotel.stayStart} → {hotel.stayEnd}</p>
                       </div>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                  </a>
+                    <div className="flex gap-1.5">
+                      {hotel.mapUrl && (
+                        <a href={hotel.mapUrl} target="_blank" rel="noreferrer" className="rounded-lg bg-sky-50 p-2 text-sky-600 hover:bg-sky-100 transition" data-testid={`map-hotel-link-${hotel.id}`}>
+                          <Navigation className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>
-          );
-        })}
+
+            {sortedDays?.map(day => {
+              const dayActs = (activities || []).filter(a => a.dayId === day.id && a.mapUrl);
+              const dayRests = (restaurants || []).filter(r => r.dayId === day.id && r.mapUrl);
+              if (dayActs.length === 0 && dayRests.length === 0) return null;
+              const variantLabel = day.variant ? ` (${day.variant})` : "";
+              const dayColor = getDayColor(day.dayNumber);
+
+              return (
+                <section key={day.id}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${dayColor}`}>يوم {day.dayNumber}{variantLabel}</span>
+                    <span className="text-[11px] text-slate-500">{day.dateStr}</span>
+                    <span className="text-[10px] text-slate-400">{dayActs.length + dayRests.length} مكان</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {dayActs.sort((a, b) => a.sortOrder - b.sortOrder).map(act => (
+                      <a
+                        key={`act-${act.id}`}
+                        href={act.mapUrl!}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-sky-200 hover:bg-sky-50/30 transition"
+                        data-testid={`map-activity-${act.id}`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-sky-50 flex items-center justify-center">
+                            <MapPin className="w-3.5 h-3.5 text-sky-500" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-slate-800">{act.nameAr}</p>
+                            {act.category && <p className="text-[10px] text-slate-400">{act.category}</p>}
+                          </div>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                      </a>
+                    ))}
+                    {dayRests.sort((a, b) => a.sortOrder - b.sortOrder).map(rest => (
+                      <a
+                        key={`rest-${rest.id}`}
+                        href={rest.mapUrl!}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3 hover:border-rose-200 hover:bg-rose-50/30 transition"
+                        data-testid={`map-restaurant-${rest.id}`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-rose-50 flex items-center justify-center">
+                            <Utensils className="w-3.5 h-3.5 text-rose-500" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-slate-800">{rest.nameAr}</p>
+                            {rest.typeAr && <p className="text-[10px] text-slate-400">{rest.typeAr}</p>}
+                          </div>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </>
+        )}
       </div>
+
+      {addPlace && days && (
+        <AddToDayDialog place={addPlace} days={days} onClose={() => setAddPlace(null)} />
+      )}
     </div>
   );
 }

@@ -61,9 +61,9 @@ function InlineScheduleEditor({ day }: { day: Day }) {
   });
   const { toast } = useToast();
   const [showAdd, setShowAdd] = useState(false);
-  const [addForm, setAddForm] = useState({ timeSlot: "", descriptionAr: "" });
+  const [addForm, setAddForm] = useState({ timeSlot: "", descriptionAr: "", mapUrl: "" });
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [editForm, setEditForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+  const [editForm, setEditForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0, mapUrl: "" });
 
   const createItem = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -73,7 +73,7 @@ function InlineScheduleEditor({ day }: { day: Day }) {
       queryClient.invalidateQueries({ queryKey: ["/api/days", day.id, "schedule-items"] });
       queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
       setShowAdd(false);
-      setAddForm({ timeSlot: "", descriptionAr: "" });
+      setAddForm({ timeSlot: "", descriptionAr: "", mapUrl: "" });
       toast({ title: "تمت الإضافة" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
@@ -124,9 +124,10 @@ function InlineScheduleEditor({ day }: { day: Day }) {
                 <Input placeholder="08:00 AM" value={editForm.timeSlot} onChange={(e) => setEditForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-sched-time-${item.id}`} />
                 <Input placeholder="الوصف" value={editForm.descriptionAr} onChange={(e) => setEditForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid={`edit-sched-desc-${item.id}`} />
               </div>
+              <Input placeholder="رابط قوقل ماب (اختياري)" value={editForm.mapUrl} onChange={(e) => setEditForm(p => ({ ...p, mapUrl: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-sched-map-${item.id}`} />
               <div className="flex justify-end gap-2">
                 <Button size="sm" variant="ghost" onClick={() => setEditingId(null)} className="text-xs h-7">إلغاء</Button>
-                <Button size="sm" className="text-xs h-7" disabled={updateItem.isPending} onClick={() => updateItem.mutate({ id: item.id, data: { timeSlot: editForm.timeSlot, descriptionAr: editForm.descriptionAr, sortOrder: editForm.sortOrder } })} data-testid={`save-sched-${item.id}`}>
+                <Button size="sm" className="text-xs h-7" disabled={updateItem.isPending} onClick={() => updateItem.mutate({ id: item.id, data: { timeSlot: editForm.timeSlot, descriptionAr: editForm.descriptionAr, sortOrder: editForm.sortOrder, mapUrl: editForm.mapUrl || null } })} data-testid={`save-sched-${item.id}`}>
                   <Save className="w-3 h-3 ml-1" /> حفظ
                 </Button>
               </div>
@@ -136,7 +137,7 @@ function InlineScheduleEditor({ day }: { day: Day }) {
               <Clock className="w-3 h-3 text-[#a67c2e] shrink-0" />
               <span className="text-slate-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
               <span className="flex-1 text-slate-700">{item.descriptionAr}</span>
-              <button onClick={() => { setEditingId(item.id); setEditForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder }); }} className="shrink-0 p-1 text-blue-400 hover:text-blue-600 rounded" data-testid={`edit-sched-btn-${item.id}`}>
+              <button onClick={() => { setEditingId(item.id); setEditForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder, mapUrl: item.mapUrl || "" }); }} className="shrink-0 p-1 text-blue-400 hover:text-blue-600 rounded" data-testid={`edit-sched-btn-${item.id}`}>
                 <Pencil className="w-3 h-3" />
               </button>
               <button onClick={() => deleteItem.mutate(item.id)} className="shrink-0 p-1 text-red-400 hover:text-red-600 rounded" data-testid={`del-sched-btn-${item.id}`}>
@@ -153,9 +154,10 @@ function InlineScheduleEditor({ day }: { day: Day }) {
             <Input placeholder="08:00 AM" value={addForm.timeSlot} onChange={(e) => setAddForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid="add-sched-time" />
             <Input placeholder="الوصف بالعربي" value={addForm.descriptionAr} onChange={(e) => setAddForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid="add-sched-desc" />
           </div>
+          <Input placeholder="رابط قوقل ماب (اختياري)" value={addForm.mapUrl} onChange={(e) => setAddForm(p => ({ ...p, mapUrl: e.target.value }))} className="text-xs" dir="ltr" data-testid="add-sched-map" />
           <div className="flex justify-end gap-2">
             <Button size="sm" variant="ghost" onClick={() => setShowAdd(false)} className="text-xs h-7">إلغاء</Button>
-            <Button size="sm" className="text-xs h-7" disabled={!addForm.timeSlot || !addForm.descriptionAr || createItem.isPending} onClick={() => createItem.mutate({ dayId: day.id, timeSlot: addForm.timeSlot, descriptionAr: addForm.descriptionAr, sortOrder: (sorted.length || 0) + 1 })} data-testid="save-new-sched">
+            <Button size="sm" className="text-xs h-7" disabled={!addForm.timeSlot || !addForm.descriptionAr || createItem.isPending} onClick={() => createItem.mutate({ dayId: day.id, timeSlot: addForm.timeSlot, descriptionAr: addForm.descriptionAr, sortOrder: (sorted.length || 0) + 1, mapUrl: addForm.mapUrl || null })} data-testid="save-new-sched">
               <Save className="w-3 h-3 ml-1" /> إضافة
             </Button>
           </div>
@@ -244,7 +246,14 @@ function DetailedDayCard({ day, hotel, activities, scheduleItems, isExpanded, on
                       <div key={item.id} className="flex items-start gap-3 relative" data-testid={`schedule-${item.id}`}>
                         <div className="absolute right-[-3px] top-1.5 w-2 h-2 rounded-full bg-[#e2c36b] border-2 border-white z-10" />
                         <span className="shrink-0 w-24 text-xs font-medium text-slate-500 text-left pr-4" dir="ltr">{item.timeSlot}</span>
-                        <span className="text-sm text-slate-700">{item.descriptionAr}</span>
+                        {item.mapUrl ? (
+                          <a href={item.mapUrl} target="_blank" rel="noreferrer" className="text-sm text-sky-700 hover:text-sky-800 underline decoration-sky-300 underline-offset-2 flex items-center gap-1" data-testid={`schedule-link-${item.id}`}>
+                            <MapPin className="w-3 h-3 shrink-0 text-sky-500" />
+                            {item.descriptionAr}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-slate-700">{item.descriptionAr}</span>
+                        )}
                       </div>
                     ))}
                   </div>

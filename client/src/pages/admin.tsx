@@ -121,13 +121,13 @@ function DaySchedulePanel({ day }: { day: Day }) {
   const { data: dayRestaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
   const { toast } = useToast();
   const [showAddSchedule, setShowAddSchedule] = useState(false);
-  const [schedForm, setSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+  const [schedForm, setSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0, mapUrl: "" });
   const [editingScheduleId, setEditingScheduleId] = useState<number | null>(null);
-  const [editSchedForm, setEditSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+  const [editSchedForm, setEditSchedForm] = useState({ timeSlot: "", descriptionAr: "", sortOrder: 0, mapUrl: "" });
 
   const openEditSchedule = (item: ScheduleItem) => {
     setEditingScheduleId(item.id);
-    setEditSchedForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder });
+    setEditSchedForm({ timeSlot: item.timeSlot || "", descriptionAr: item.descriptionAr || "", sortOrder: item.sortOrder, mapUrl: item.mapUrl || "" });
   };
 
   const acts = dayActivities?.filter(a => a.dayId === day.id) || [];
@@ -142,7 +142,7 @@ function DaySchedulePanel({ day }: { day: Day }) {
       queryClient.invalidateQueries({ queryKey: ["/api/schedule-items"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats/days"] });
       setShowAddSchedule(false);
-      setSchedForm({ timeSlot: "", descriptionAr: "", sortOrder: 0 });
+      setSchedForm({ timeSlot: "", descriptionAr: "", sortOrder: 0, mapUrl: "" });
       toast({ title: "تمت الإضافة" });
     },
     onError: () => { toast({ title: "حدث خطأ", variant: "destructive" }); },
@@ -256,9 +256,10 @@ function DaySchedulePanel({ day }: { day: Day }) {
                       <Input placeholder="08:00 AM" value={editSchedForm.timeSlot} onChange={(e) => setEditSchedForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-schedule-timeSlot-${item.id}`} />
                       <Input placeholder="الوصف" value={editSchedForm.descriptionAr} onChange={(e) => setEditSchedForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid={`edit-schedule-descriptionAr-${item.id}`} />
                     </div>
+                    <Input placeholder="رابط قوقل ماب (اختياري)" value={editSchedForm.mapUrl} onChange={(e) => setEditSchedForm(p => ({ ...p, mapUrl: e.target.value }))} className="text-xs" dir="ltr" data-testid={`edit-schedule-mapUrl-${item.id}`} />
                     <div className="flex justify-end gap-2">
                       <Button size="sm" variant="ghost" onClick={() => setEditingScheduleId(null)} className="text-xs h-7">إلغاء</Button>
-                      <Button size="sm" className="text-xs h-7" disabled={updateScheduleItem.isPending} onClick={() => updateScheduleItem.mutate({ id: item.id, data: { timeSlot: editSchedForm.timeSlot, descriptionAr: editSchedForm.descriptionAr, sortOrder: editSchedForm.sortOrder } })} data-testid={`save-schedule-${item.id}`}>
+                      <Button size="sm" className="text-xs h-7" disabled={updateScheduleItem.isPending} onClick={() => updateScheduleItem.mutate({ id: item.id, data: { timeSlot: editSchedForm.timeSlot, descriptionAr: editSchedForm.descriptionAr, sortOrder: editSchedForm.sortOrder, mapUrl: editSchedForm.mapUrl || null } })} data-testid={`save-schedule-${item.id}`}>
                         <Save className="w-3 h-3 ml-1" />
                         حفظ
                       </Button>
@@ -268,7 +269,14 @@ function DaySchedulePanel({ day }: { day: Day }) {
                   <div className="flex items-center gap-2 text-xs bg-gray-50 rounded-lg px-3 py-2">
                     <Clock className="w-3 h-3 text-gray-400 shrink-0" />
                     <span className="text-gray-500 w-20 text-left shrink-0" dir="ltr">{item.timeSlot}</span>
-                    <span className="flex-1 text-gray-700">{item.descriptionAr}</span>
+                    {item.mapUrl ? (
+                      <a href={item.mapUrl} target="_blank" rel="noreferrer" className="flex-1 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1" data-testid={`schedule-map-link-${item.id}`}>
+                        <MapPin className="w-3 h-3 shrink-0" />
+                        {item.descriptionAr}
+                      </a>
+                    ) : (
+                      <span className="flex-1 text-gray-700">{item.descriptionAr}</span>
+                    )}
                     <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-blue-400 hover:text-blue-600" onClick={() => openEditSchedule(item)} data-testid={`edit-schedule-${item.id}`}>
                       <Pencil className="w-3 h-3" />
                     </Button>
@@ -296,13 +304,14 @@ function DaySchedulePanel({ day }: { day: Day }) {
             <Input placeholder="08:00 AM" value={schedForm.timeSlot} onChange={(e) => setSchedForm(p => ({ ...p, timeSlot: e.target.value }))} className="text-xs" dir="ltr" data-testid="input-schedule-timeSlot" />
             <Input placeholder="الوصف" value={schedForm.descriptionAr} onChange={(e) => setSchedForm(p => ({ ...p, descriptionAr: e.target.value }))} className="text-xs col-span-2" data-testid="input-schedule-descriptionAr" />
           </div>
+          <Input placeholder="رابط قوقل ماب (اختياري)" value={schedForm.mapUrl} onChange={(e) => setSchedForm(p => ({ ...p, mapUrl: e.target.value }))} className="text-xs" dir="ltr" data-testid="input-schedule-mapUrl" />
           <div className="flex justify-end gap-2">
             <Button size="sm" variant="ghost" onClick={() => setShowAddSchedule(false)} className="text-xs">إلغاء</Button>
             <Button
               size="sm"
               className="text-xs"
               disabled={!schedForm.timeSlot || !schedForm.descriptionAr || createScheduleItem.isPending}
-              onClick={() => createScheduleItem.mutate({ dayId: day.id, timeSlot: schedForm.timeSlot, descriptionAr: schedForm.descriptionAr, sortOrder: (scheduleItems?.length || 0) + 1 })}
+              onClick={() => createScheduleItem.mutate({ dayId: day.id, timeSlot: schedForm.timeSlot, descriptionAr: schedForm.descriptionAr, sortOrder: (scheduleItems?.length || 0) + 1, mapUrl: schedForm.mapUrl || null })}
               data-testid="button-save-schedule"
             >
               <Save className="w-3 h-3 ml-1" />
