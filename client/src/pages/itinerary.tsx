@@ -21,8 +21,8 @@ function getDayRegionColor(dayNumber: number) {
 
 function getDayLabel(dayNumber: number): string {
   if (dayNumber === -3) return "W";
-  if (dayNumber === -2) return "R";
-  if (dayNumber === -1) return "P";
+  if (dayNumber === -2) return "-2";
+  if (dayNumber === -1) return "-1";
   if (dayNumber === 0) return "✈";
   return String(dayNumber);
 }
@@ -51,7 +51,7 @@ function getTodayDayNumber(): number | null {
   const now = new Date();
   if (now < tripStart || now > tripEnd) return null;
   const diff = Math.floor((now.getTime() - tripStart.getTime()) / (1000 * 60 * 60 * 24));
-  return diff + 1;
+  return diff;
 }
 
 function InlineScheduleEditor({ day }: { day: Day }) {
