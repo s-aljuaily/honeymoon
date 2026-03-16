@@ -3,9 +3,22 @@ import { Link } from "wouter";
 import { useState } from "react";
 import {
   MapPin, Plane, BedDouble, Clock, CalendarDays, ChevronDown,
-  ExternalLink, Heart, Settings, Ticket, Globe, Building2, Route
+  ExternalLink, Heart, Settings, Ticket, Globe, Building2, Route,
+  CheckCircle2, AlertTriangle, Compass, Calendar
 } from "lucide-react";
-import type { Day, Hotel as HotelType, Activity, ScheduleItem } from "@shared/schema";
+import type { Day, Hotel as HotelType, Activity, Restaurant, ScheduleItem } from "@shared/schema";
+
+interface DayStats {
+  dayId: number;
+  dayNumber: number;
+  dateStr: string;
+  cityAr: string;
+  activityCount: number;
+  restaurantCount: number;
+  scheduleItemCount: number;
+  completedActivities: number;
+  completedRestaurants: number;
+}
 import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 
 const heroImage = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80";
@@ -166,7 +179,9 @@ export default function Home() {
   const { data: days, isLoading } = useQuery<Day[]>({ queryKey: ["/api/days"] });
   const { data: hotels } = useQuery<HotelType[]>({ queryKey: ["/api/hotels"] });
   const { data: allActivities } = useQuery<Activity[]>({ queryKey: ["/api/activities"] });
+  const { data: allRestaurants } = useQuery<Restaurant[]>({ queryKey: ["/api/restaurants"] });
   const { data: allScheduleItems } = useQuery<ScheduleItem[]>({ queryKey: ["/api/schedule-items"] });
+  const { data: dayStats } = useQuery<DayStats[]>({ queryKey: ["/api/stats/days"] });
   const [expandedDay, setExpandedDay] = useState<number | null>(null);
 
   const hotelMap = new Map<number, HotelType>();
@@ -239,9 +254,11 @@ export default function Home() {
             <p className="text-[10px] text-slate-500">يوم</p>
           </div>
           <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
-            <BedDouble className="w-4 h-4 mx-auto mb-1 text-amber-500" />
-            <p className="text-lg font-bold text-slate-800">{hotels?.length || 4}</p>
-            <p className="text-[10px] text-slate-500">فنادق</p>
+            <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-green-500" />
+            <p className="text-lg font-bold text-slate-800">
+              {(allActivities?.filter(a => a.completed).length || 0) + (allRestaurants?.filter(r => r.completed).length || 0)}
+            </p>
+            <p className="text-[10px] text-slate-500">إنجاز</p>
           </div>
           <div className="rounded-xl bg-white border border-stone-200 p-3 text-center shadow-sm">
             <Building2 className="w-4 h-4 mx-auto mb-1 text-emerald-500" />
@@ -252,6 +269,100 @@ export default function Home() {
             <Heart className="w-4 h-4 mx-auto mb-1 text-rose-500" />
             <p className="text-lg font-bold text-slate-800">∞</p>
             <p className="text-[10px] text-slate-500">ذكريات</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-2xl px-4 mb-5" data-testid="info-dashboard">
+        <div className="rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden">
+          <div className="px-4 py-3 border-b border-stone-100 flex items-center gap-2">
+            <div className="w-6 h-6 rounded-lg bg-[#13202b] flex items-center justify-center">
+              <Compass className="w-3.5 h-3.5 text-[#e2c36b]" />
+            </div>
+            <p className="text-sm font-bold text-slate-800">لوحة المتابعة</p>
+          </div>
+          <div className="divide-y divide-stone-50">
+            {(() => {
+              const pendingHighPriority = allActivities?.filter(a => a.bookingRequired && a.bookingStatus !== "booked" && a.priority === "high") || [];
+              const mediumActivities = allActivities?.filter(a => a.priority === "medium" && !a.completed).slice(0, 3) || [];
+              const underfilledDays = dayStats?.filter(s => s.dayNumber > 0 && s.activityCount < 3) || [];
+              const dayMap = new Map<number, Day>();
+              days?.forEach(d => dayMap.set(d.id, d));
+
+              return (
+                <>
+                  <div className="px-4 py-3">
+                    <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2 flex items-center gap-1">
+                      <AlertTriangle className="w-3 h-3" />
+                      حجوزات عالية الأولوية معلقة
+                    </p>
+                    {pendingHighPriority.length === 0 ? (
+                      <p className="text-xs text-slate-400">لا توجد حجوزات معلقة ✓</p>
+                    ) : (
+                      <div className="space-y-1.5">
+                        {pendingHighPriority.map(act => (
+                          <div key={act.id} className="flex items-center justify-between gap-2" data-testid={`pending-booking-${act.id}`}>
+                            <div className="flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                              <span className="text-xs text-slate-700 font-medium">{act.nameAr}</span>
+                            </div>
+                            {act.bookingUrl && (
+                              <a href={act.bookingUrl} target="_blank" rel="noreferrer" className="shrink-0 flex items-center gap-1 text-[11px] text-amber-600 hover:text-amber-700 font-medium">
+                                <ExternalLink className="w-3 h-3" />
+                                احجز
+                              </a>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="px-4 py-3">
+                    <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2 flex items-center gap-1">
+                      <Compass className="w-3 h-3" />
+                      فعاليات متوسطة مهمة
+                    </p>
+                    {mediumActivities.length === 0 ? (
+                      <p className="text-xs text-slate-400">جميع الفعاليات مكتملة ✓</p>
+                    ) : (
+                      <div className="space-y-1.5">
+                        {mediumActivities.map(act => {
+                          const day = dayMap.get(act.dayId);
+                          return (
+                            <div key={act.id} className="flex items-center gap-2" data-testid={`medium-activity-${act.id}`}>
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                              <span className="text-xs text-slate-700 flex-1">{act.nameAr}</span>
+                              {day && <span className="text-[10px] text-slate-400 shrink-0">يوم {day.dayNumber}</span>}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="px-4 py-3">
+                    <p className="text-[10px] uppercase tracking-widest text-[#a67c2e] font-semibold mb-2 flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      أيام تحتاج تعبئة
+                    </p>
+                    {underfilledDays.length === 0 ? (
+                      <p className="text-xs text-slate-400">جميع الأيام ممتلئة ✓</p>
+                    ) : (
+                      <div className="flex flex-wrap gap-2">
+                        {underfilledDays.map(s => (
+                          <div key={s.dayId} className="flex items-center gap-1.5 bg-red-50 border border-red-200 rounded-lg px-2 py-1" data-testid={`underfilled-day-${s.dayNumber}`}>
+                            <span className="text-xs font-bold text-red-600">يوم {s.dayNumber}</span>
+                            <span className="text-[10px] text-red-500">{s.cityAr}</span>
+                            <span className="text-[10px] text-red-400">({s.activityCount}/3)</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
           </div>
         </div>
       </section>

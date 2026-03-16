@@ -2,6 +2,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { useState } from "react";
+import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar, Hotel, MapPin, Utensils, Compass, Pencil, Save, X,
@@ -639,6 +640,7 @@ function ActivitiesTab() {
   const openEdit = (item: Activity) => {
     setEditItem(item);
     setIsNew(false);
+    setNewDayId(item.dayId.toString());
     setActivityCategory(item.category || "");
     setFormData({
       nameAr: item.nameAr, name: item.name, time: item.time || "",
@@ -1757,19 +1759,20 @@ function BookingsAdminTab() {
 export default function Admin() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <header className="sticky top-0 z-50 bg-[#13202b] border-b border-white/10 shadow-md">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center">
-              <Compass className="w-4 h-4 text-white" />
+            <img src={logoImg} alt="Logo" className="h-7 w-auto invert opacity-80" />
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.35em] text-[#e2c36b]" dir="ltr">Honeymoon Trip</p>
+              <p className="text-sm font-bold text-white">لوحة الإدارة</p>
             </div>
-            <h1 className="text-lg font-bold text-gray-900">لوحة الإدارة</h1>
           </div>
           <Link href="/">
-            <Button variant="outline" size="sm" data-testid="link-back-home">
-              <Home className="w-4 h-4 ml-1" />
-              العودة للرئيسية
-            </Button>
+            <button className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/80 hover:bg-white/20 hover:text-white transition" data-testid="link-back-home">
+              <Home className="w-3.5 h-3.5" />
+              الرئيسية
+            </button>
           </Link>
         </div>
       </header>
