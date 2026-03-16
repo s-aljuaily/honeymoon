@@ -6,7 +6,7 @@ import {
   ExternalLink, Heart, Settings, Ticket, Globe, Building2, Route
 } from "lucide-react";
 import type { Day, Hotel as HotelType, Activity, ScheduleItem } from "@shared/schema";
-import logoImg from "@assets/Sulaiman_and_Esraa-02_1772359174753.png";
+import logoImg from "@assets/Sulaiman_and_Esraa-v02-02_1773658239497.png";
 
 const heroImage = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80";
 
